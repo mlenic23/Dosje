@@ -1,0 +1,492 @@
+[
+  {
+    "day": 1,
+    "title": "Slučaj #01: Nestali ključ od sefa",
+    "story": "Utorak, 18:30. Iz radne sobe u vili nestao je zlatni ključ od sefa. Krađa se dogodila točno između 18:00 i 18:30 dok su u kući bile četiri osobe. Troje govori istinu, jedno laže.",
+    "suspects": [
+      {
+        "id": "ana", "name": "Ana", "role": "Vrtlarica", "color": "#10b981", "avatar": "woman1",
+        "initial": "Od 18:00 do 18:30 sam bila u stražnjem vrtu i orezivala ruže.",
+        "clues": [
+          "Imala sam debele vrtne rukavice cijelo vrijeme, jedva sam držala škare.",
+          "U 18:15 sam kroz prozor dnevnog boravka vidjela Marka kako pije čaj na kauču.",
+          "Kad sam u 18:30 ušla u hodnik, Luka je već bio u kuhinji i prao ruke."
+        ]
+      },
+      {
+        "id": "marko", "name": "Marko", "role": "Brat", "color": "#3b82f6", "avatar": "man1",
+        "initial": "Od 18:00 do 18:30 sam bio u dnevnom boravku i gledao vijesti.",
+        "clues": [
+          "Čuo sam kako ulazna vrata škljocaju oko 18:20 kad je Ivana ušla u kuću.",
+          "Radna soba je odmah pokraj dnevnog boravka, ali njezina vrata su cijelo vrijeme bila zatvorena.",
+          "Moja šalica čaja je još uvijek na stoliću ispred televizora."
+        ]
+      },
+      {
+        "id": "ivana", "name": "Ivana", "role": "Sestra", "color": "#a855f7", "avatar": "woman2",
+        "initial": "Vratila sam se s trčanja u 18:20 i odmah otišla na kat u svoju sobu.",
+        "clues": [
+          "Dok sam se penjala stepenicama u 18:21, čula sam zvuk bušilice iz garaže.",
+          "Nisam ni silazila u prizemlje sve do 18:35.",
+          "Tenisice sam ostavila na otiraču ispred ulaznih vrata."
+        ]
+      },
+      {
+        "id": "luka", "name": "Luka", "role": "Mehaničar", "color": "#f59e0b", "avatar": "man2",
+        "initial": "Od 18:00 do 18:25 sam bio u garaži i popravljao bicikl.",
+        "clues": [
+          "U 18:10 sam otišao do radne sobe uzeti odvijač, ali je bila zaključana.",
+          "Koristio sam aku-bušilicu oko 18:20 da zategnem nosač.",
+          "U 18:25 sam oprao ruke u kuhinji i sreo Anu na hodniku."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Zapisnik o ključevima", "text": "Vrata radne sobe bila su otključana cijelo poslijepodne — nikada se ne zaključavaju iznutra."},
+      {"title": "Raspored alata", "text": "Svi odvijači stoje isključivo na zidu u garaži, u radnoj sobi nema nikakvog alata."}
+    ],
+    "culprit": "luka",
+    "explanation": "Luka tvrdi da je u 18:10 išao u radnu sobu po odvijač i da je bila zaključana — no Marko potvrđuje da su vrata bila samo zatvorena, a odvijači se ni ne drže u radnoj sobi. Luka je zapravo u 18:10 ušao po ključ."
+  },
+  {
+    "day": 2,
+    "title": "Slučaj #02: Sabotaža u galeriji",
+    "story": "Petak, 19:30, pola sata prije otvorenja izložbe. Netko je prolio crnu tintu preko glavne slike u centralnoj dvorani. U zgradi su bila samo četiri člana tima.",
+    "suspects": [
+      {
+        "id": "petra", "name": "Petra", "role": "Kustosica", "color": "#ec4899", "avatar": "woman2",
+        "initial": "Od 19:15 do 19:30 bila sam u uredu na katu i slagala popis govornika.",
+        "clues": [
+          "Vrata ureda su bila otvorena, čula sam kad je netko ušao u centralnu dvoranu.",
+          "U 19:22 sam poslala mail Ivanu da provjeri rasvjetu na ulazu.",
+          "Kad sam sišla niz stepenice u 19:30, Maja je upravo izlazila iz podruma."
+        ]
+      },
+      {
+        "id": "ivan", "name": "Ivan", "role": "Zaštitar", "color": "#3b82f6", "avatar": "man2",
+        "initial": "Bio sam na glavnom ulazu od 19:00 i provjeravao sigurnosne kamere na tabletu.",
+        "clues": [
+          "Petrin mail mi je stigao u 19:22 dok sam stajao pokraj ulaznih vrata.",
+          "Vidio sam Tina kako prolazi hodnikom prema dvorani s aparatom u 19:18.",
+          "Centralna dvorana nema kameru zbog zaštite autorskih prava."
+        ]
+      },
+      {
+        "id": "maja", "name": "Maja", "role": "Restauratorica", "color": "#10b981", "avatar": "woman1",
+        "initial": "U 19:15 sam sišla u podrum po stalke i vratila se gore tek u 19:30.",
+        "clues": [
+          "Podrumska vrata se automatski zaključavaju izvana, morala sam ih poduprijeti kutijom.",
+          "Bočicu s crnom tintom sam spremila u ormarić u dvorani još u 18:30.",
+          "Na stepenicama sam u 19:30 srela Petru."
+        ]
+      },
+      {
+        "id": "tin", "name": "Tin", "role": "Fotograf", "color": "#f59e0b", "avatar": "man1",
+        "initial": "Od 19:15 do 19:30 sam fotografirao praznu centralnu dvoranu za arhivu.",
+        "clues": [
+          "Napravio sam desetak probnih snimaka slike prije nego sam izašao u 19:25.",
+          "Kad sam ja izašao iz dvorane u 19:25, slika je bila potpuno netaknuta.",
+          "Nakon toga sam otišao ravno u dvorište zapaliti cigaretu."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "EXIF podaci fotoaparata", "text": "Zadnja fotografija na Tinovoj memorijskoj kartici snimljena je u 19:12, a ne u 19:25."},
+      {"title": "Tlocrt dvorane", "text": "Iz centralne dvorane jedini izlaz prema dvorištu vodi pokraj glavnog ulaza gdje je stajao Ivan."}
+    ],
+    "culprit": "tin",
+    "explanation": "Tin tvrdi da je u dvorani slikao do 19:25 i izašao u dvorište, ali Ivan je na ulazu vidio kako Tin ulazi u dvoranu u 19:18 i više nije izašao tim putem, a nakon 19:12 nije snimio nijednu fotografiju."
+  },
+  {
+    "day": 3,
+    "title": "Slučaj #03: Ponoćni ekspres",
+    "story": "Noćni vlak, 01:15 ujutro. Iz kupea prvog razreda nestala je aktovka s nacrtima dok je vlasnik bio u vagon-restoranu. U vagonu je bilo četvero putnika.",
+    "suspects": [
+      {
+        "id": "filip", "name": "Filip", "role": "Bankar", "color": "#6366f1", "avatar": "man1",
+        "initial": "Sjedio sam u svom kupeu od 01:00 i rješavao križaljku.",
+        "clues": [
+          "Vrata mog kupea bila su odškrinuta jer je grijanje bilo prejako.",
+          "Vidio sam Elenu kako prolazi hodnikom prema restoranu oko 01:05.",
+          "Čuo sam kako se vrata susjednog kupea otvaraju oko 01:15, ali nisam provirio."
+        ]
+      },
+      {
+        "id": "elena", "name": "Elena", "role": "Arhitektica", "color": "#ec4899", "avatar": "woman1",
+        "initial": "Otišla sam u vagon-restoran po čaj u 01:05 i vratila se u 01:20.",
+        "clues": [
+          "Konobar u restoranu mi je rekao da im je nestalo mente pa sam uzela kamilicu.",
+          "Na povratku sam u hodniku mimoišla Davida koji je išao prema toaletu.",
+          "Vlasnik aktovke je cijelo vrijeme sjedio za stolom u restoranu."
+        ]
+      },
+      {
+        "id": "david", "name": "David", "role": "Novinar", "color": "#10b981", "avatar": "man2",
+        "initial": "Bio sam u svom kupeu do 01:18, a onda sam otišao do toaleta na kraju vagona.",
+        "clues": [
+          "Na putu do toaleta sreo sam Elenu koja je nosila papirnatu čašu.",
+          "Vrata od kupea vlasnika aktovke bila su zatvorena kad sam prošao.",
+          "Sarin kupe je bio potpuno tih, svjetlo ispod njezinih vrata je bilo ugašeno."
+        ]
+      },
+      {
+        "id": "sara", "name": "Sara", "role": "Glazbenica", "color": "#f59e0b", "avatar": "woman2",
+        "initial": "Ugasila sam svjetlo u 01:00 i pokušavala zaspati, ali me budila buka s hodnika.",
+        "clues": [
+          "Kroz tanka vrata sam čula kako netko tiho ulazi u susjedni kupe u 01:14.",
+          "Odmah nakon toga čula sam kako se otvara prozor na kraju vagona.",
+          "Nisam izlazila iz kupea jer sam bila u pidžami."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Kondukterski dnevnik", "text": "Zbog kvara na ventilaciji, grijanje u cijelom prvom razredu bilo je isključeno od ponoći — putnici su se žalili na hladnoću."},
+      {"title": "Inventura restorana", "text": "Čaj od mente rasprodan je još u 22:00 navečer."}
+    ],
+    "culprit": "filip",
+    "explanation": "Elena i David potvrđuju jedno drugo (čaj od mente stvarno je nestao, sreli su se u 01:19), Sara je bila u mraku što David potvrđuje, dok Filip laže da je ostavio vrata odškrinuta jer je grijanje bilo prejako — grijanje uopće nije radilo."
+  },
+  {
+    "day": 4,
+    "title": "Slučaj #04: Tajni recept",
+    "story": "Nedjelja, 11:00 ujutro. Iz zaključane ladice u uredu šefa kuhinje nestala je bilježnica s tajnim receptom. Rezervni ključ stoji na ploči na recepciji.",
+    "suspects": [
+      {
+        "id": "karlo", "name": "Karlo", "role": "Zamjenik kuhara", "color": "#ef4444", "avatar": "man2",
+        "initial": "Od 10:30 do 11:00 sam pripremao umake na štednjaku u glavnoj kuhinji.",
+        "clues": [
+          "Pomoćni kuhari su bili na pauzi, bio sam sam uz štednjak.",
+          "Vidio sam Brunu kako ulazi u kuhinju u 10:48 po pladanj.",
+          "Ured šefa kuhinje je iza staklenih vrata, nisam vidio nikoga unutra."
+        ]
+      },
+      {
+        "id": "nina", "name": "Nina", "role": "Recepcionerka", "color": "#a855f7", "avatar": "woman1",
+        "initial": "Bila sam za pultom recepcije od 10:00 do 11:00 bez prestanka.",
+        "clues": [
+          "Oko 10:45 je zazvonio telefon na stražnjem stolu pa sam se okrenula leđima ploči s ključevima.",
+          "Bruno je prošao pokraj recepcije prema kuhinji oko 10:47.",
+          "Tea je u 10:50 tražila ključ od vinskog podruma s iste ploče."
+        ]
+      },
+      {
+        "id": "bruno", "name": "Bruno", "role": "Konobar", "color": "#3b82f6", "avatar": "man1",
+        "initial": "Postavljao sam stolove u sali i u 10:48 otišao u kuhinju po pladanj.",
+        "clues": [
+          "Karlo je u 10:48 stvarno miješao umak za štednjakom.",
+          "Na povratku iz kuhinje u 10:51 vidio sam Teu kako stoji ispred ureda šefa kuhinje.",
+          "U ruci sam nosio deset teških porculanskih tanjura."
+        ]
+      },
+      {
+        "id": "tea", "name": "Tea", "role": "Sommelierka", "color": "#10b981", "avatar": "woman2",
+        "initial": "U 10:50 sam uzela ključ podruma s recepcije i sišla dolje popisati vina.",
+        "clues": [
+          "Ispred ureda šefa kuhinje sam zastala u 10:51 samo da zavežem vezicu na cipeli.",
+          "Ključ od podruma ima veliki zeleni privjesak, a ključ od ureda crveni.",
+          "Iz podruma sam se vratila tek u 11:05."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Popis radne odjeće", "text": "Sommelierke u restoranu nose isključivo kožne mokasinke bez vezica."},
+      {"title": "Ploča s ključevima", "text": "Ključ od ureda šefa kuhinje visio je točno pokraj ključa za vinski podrum."}
+    ],
+    "culprit": "tea",
+    "explanation": "Bruno je vidio Teu ispred ureda šefa kuhinje u 10:51 (baš nakon što je uzela ključ s recepcije). Tea se opravdava da je vezala vezicu na cipeli, ali ona nosi mokasinke bez vezica — zapravo je otključavala ured."
+  },
+  {
+    "day": 5,
+    "title": "Slučaj #05: Nestali dijamant",
+    "story": "Četvrtak, 22:00, humanitarna aukcija. Tijekom nestanka struje od 20 sekundi, s postolja u sredini dvorane nestao je izložbeni dijamant.",
+    "suspects": [
+      {
+        "id": "viktor", "name": "Viktor", "role": "Kolekcionar", "color": "#f59e0b", "avatar": "man1",
+        "initial": "Stajao sam uz šank na lijevom zidu dvorane i razgovarao s barmenom.",
+        "clues": [
+          "Kad se ugasilo svjetlo, barmen je slučajno prolio tonik po mom rukavu.",
+          "Upalio sam ekran svog pametnog sata da vidim mrlju na sakou.",
+          "Barmen je cijelo vrijeme bio iza šanka sa mnom."
+        ]
+      },
+      {
+        "id": "klara", "name": "Klara", "role": "Novinarka", "color": "#ec4899", "avatar": "woman2",
+        "initial": "Stajala sam pet metara od postolja i pripremala fotoaparat za snimanje.",
+        "clues": [
+          "U mraku sam vidjela slabo plavo svjetlo pametnog sata kod šanka.",
+          "Čula sam kako netko brzo šuška tkaninom pokraj postolja.",
+          "Moj fotoaparat nije bio upaljen jer sam mijenjala bateriju."
+        ]
+      },
+      {
+        "id": "matej", "name": "Matej", "role": "Tehničar", "color": "#3b82f6", "avatar": "man2",
+        "initial": "Stajao sam pokraj miksete uz pozornicu i odmah otrčao u sobu s osiguračima.",
+        "clues": [
+          "Vrata sobe s osiguračima su na suprotnom kraju od postolja s dijamantom.",
+          "Dora je stajala pokraj ulaza u hodnik kad sam protrčao pokraj nje.",
+          "Vratio sam sklopku za točno 20 sekundi."
+        ]
+      },
+      {
+        "id": "dora", "name": "Dora", "role": "Organizatorica", "color": "#10b981", "avatar": "woman1",
+        "initial": "Stajala sam pokraj ulaza u hodnik i provjeravala raspored aukcije na tabletu.",
+        "clues": [
+          "Matej je stvarno protrčao pokraj mene prema osiguračima čim je pao mrak.",
+          "U mraku nisam vidjela ništa jer mi je ekran tableta bio ugašen.",
+          "Postolje s dijamantom je deset metara lijevo od mjesta gdje sam stajala."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Forenzika postolja", "text": "Na rubu staklenog zvona pronađena su vlakna tamnoplave svile s muškog sakoa."},
+      {"title": "Izjava barmena", "text": "Barmen potvrđuje da je prolio tonik po Viktoru, ali tek 5 minuta NAKON što se struja vratila."}
+    ],
+    "culprit": "viktor",
+    "explanation": "Dora potvrđuje Mateja, a Klara potvrđuje da je vidjela svjetlo Viktorovog sata — no Viktor laže da je cijelo vrijeme bio uz šank zbog prolivenog tonika, jer se to dogodilo tek nakon povratka struje."
+  },
+  {
+    "day": 6,
+    "title": "Slučaj #06: Hakirani server",
+    "story": "Ponedjeljak, 09:00. U IT tvrtki je otkriveno da je tijekom subote s uredske mreže obrisana baza klijenata. Svi ulazi bilježe se karticama.",
+    "suspects": [
+      {
+        "id": "leo", "name": "Leo", "role": "Sistem admin", "color": "#3b82f6", "avatar": "man1",
+        "initial": "Bio sam na izletu u Samoboru cijelu subotu, nisam ni prilazio uredu.",
+        "clues": [
+          "Platio sam kremšnite karticom u Samoboru u subotu u 14:30.",
+          "Serverska soba ima dodatnu bravu na otisak prsta.",
+          "Moj službeni laptop je cijeli vikend bio zaključan u ladici."
+        ]
+      },
+      {
+        "id": "mia", "name": "Mia", "role": "Dizajnerica", "color": "#ec4899", "avatar": "woman1",
+        "initial": "Ušla sam u ured u subotu u 14:00 jer sam zaboravila punjač na stolu.",
+        "clues": [
+          "Uzela sam punjač i izašla van za manje od tri minute.",
+          "Dok sam izlazila na hodnik, srela sam Jana koji je ulazio u zgradu.",
+          "Ja nemam administratorske ovlasti za brisanje baze."
+        ]
+      },
+      {
+        "id": "jan", "name": "Jan", "role": "Programer", "color": "#10b981", "avatar": "man2",
+        "initial": "Došao sam u ured u subotu u 14:03 da pokupim dokumente za poreznu.",
+        "clues": [
+          "Mimoišao sam Miju na ulaznim vratima kad je izlazila.",
+          "Zadržao sam se u svom boksu pet minuta i otišao.",
+          "Moj stol je na drugom kraju ureda, daleko od serverske sobe."
+        ]
+      },
+      {
+        "id": "ena", "name": "Ena", "role": "Voditeljica prodaje", "color": "#f59e0b", "avatar": "woman2",
+        "initial": "Bila sam u uredu u subotu od 15:00 do 15:30 i pripremala ponude.",
+        "clues": [
+          "Radila sam na svom računalu koje je spojeno na uredsku mrežu.",
+          "Kad sam došla u 15:00, na stolu u kuhinji stajala je topla šalica kave.",
+          "Bazi klijenata mogu pristupiti, ali samo za čitanje podataka."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Sistemski logovi", "text": "Baza je obrisana u subotu u 14:06 s računala koje ima administratorske ovlasti."},
+      {"title": "Korisničke ovlasti", "text": "Jedini u tvrtki s administratorskim ovlastima na mreži su Leo i Jan."}
+    ],
+    "culprit": "jan",
+    "explanation": "Mia potvrđuje da je Jan ušao u 14:03 (što se poklapa s vremenom brisanja u 14:06), a Jan laže da je uzeo dokumente i otišao — on je jedini admin koji je u tom trenutku bio u uredu."
+  },
+  {
+    "day": 7,
+    "title": "Slučaj #07: Krivotvoreni potpis",
+    "story": "Srijeda, 16:00. U odvjetničkom uredu otkriveno je da je netko nalivperom potpisao ugovor u sali za sastanke između 13:00 i 14:00.",
+    "suspects": [
+      {
+        "id": "tomo", "name": "Tomo", "role": "Pripravnik", "color": "#6366f1", "avatar": "man2",
+        "initial": "Od 13:00 do 14:00 bio sam na pauzi za ručak izvan zgrade.",
+        "clues": [
+          "Vratio sam se u zgradu točno u 14:00 zajedno s Vandom.",
+          "Moj stol je u otvorenom dijelu ureda, nemam ključ od sale.",
+          "Koristim isključivo kemijsku olovku s plavom tintom."
+        ]
+      },
+      {
+        "id": "lara", "name": "Lara", "role": "Tajnica", "color": "#ec4899", "avatar": "woman1",
+        "initial": "Sjedila sam za pultom ispred sale za sastanke cijeli sat, osim kratkog odlaska u arhivu.",
+        "clues": [
+          "U arhivi sam bila od 13:20 do 13:25, tada nikoga nije bilo ispred sale.",
+          "Boris je imao online sastanak u svom uredu, čula sam ga kako govori engleski.",
+          "Ugovor je bio na stolu u sali još od jutra."
+        ]
+      },
+      {
+        "id": "boris", "name": "Boris", "role": "Partner", "color": "#10b981", "avatar": "man1",
+        "initial": "Bio sam u svom uredu na video-pozivu s klijentima iz Londona od 13:00 do 14:00.",
+        "clues": [
+          "Vrata mog ureda su bila pritvorena dok sam pričao na engleskom.",
+          "Nisam izlazio iz ureda sve do 14:05.",
+          "Ugovor je trebao biti potpisan tek sutra ujutro."
+        ]
+      },
+      {
+        "id": "vanda", "name": "Vanda", "role": "Konzultantica", "color": "#f59e0b", "avatar": "woman2",
+        "initial": "Došla sam u ured tek u 14:00 ravno sa sastanka na sudu.",
+        "clues": [
+          "Na ulazu u zgradu sam srela Tomu koji se vraćao s ručka.",
+          "Torbu sam odložila pokraj Larinog pulta u 14:02.",
+          "Nalivpero mi je ostalo u aktovci cijeli dan."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Izvješće iz arhive", "text": "Arhiva se nalazi na drugom katu, a lift nije radio cijeli dan — Lari bi trebalo barem 10 minuta pješice."},
+      {"title": "Analiza tinte", "text": "Potpis je napisan crnom tintom iz nalivpera koje stoji u držaču na Larinom pultu."}
+    ],
+    "culprit": "lara",
+    "explanation": "Tomo i Vanda imaju zajednički alibi, Boris je bio na video-pozivu što Lara i sama potvrđuje, a Lara laže da je bila u arhivi 5 minuta jer bez lifta to nije fizički moguće."
+  },
+  {
+    "day": 8,
+    "title": "Slučaj #08: Slomljeni trofej",
+    "story": "Subota, 17:00, teniski klub. Kristalni pehar iz vitrine u hodniku pronađen je razbijen na podu. U klubu su bile četiri osobe.",
+    "suspects": [
+      {
+        "id": "nikola", "name": "Nikola", "role": "Trener", "color": "#3b82f6", "avatar": "man1",
+        "initial": "Od 16:30 do 17:00 sam bio u svlačionici i slagao raspored treninga.",
+        "clues": [
+          "Vrata svlačionice su na kraju hodnika, nisam vidio vitrinu.",
+          "Dino je u 16:40 pokucao na vrata svlačionice da pita za nove loptice.",
+          "Ključ od vitrine stoji u mojoj ladici, ali je ladica bila zaključana."
+        ]
+      },
+      {
+        "id": "rea", "name": "Rea", "role": "Tenisačica", "color": "#10b981", "avatar": "woman2",
+        "initial": "Istezala sam se na terasi kluba od 16:30 do 17:00.",
+        "clues": [
+          "S terase se kroz staklena vrata vidi hodnik s vitrinom.",
+          "Vidjela sam Taru kako u 16:45 prolazi hodnikom s kantom i krpom.",
+          "Nisam ulazila u hodnik sve dok nisam čula lom stakla."
+        ]
+      },
+      {
+        "id": "dino", "name": "Dino", "role": "Tenisač", "color": "#f59e0b", "avatar": "man2",
+        "initial": "Skupljao sam loptice na terenu i u 16:40 otišao do svlačionice po novu kutiju.",
+        "clues": [
+          "Trener Nikola je stvarno bio u svlačionici u 16:40.",
+          "Vitrina je u 16:40 bila potpuno čitava i zatvorena.",
+          "Nakon toga sam se vratio na teren vježbati servis."
+        ]
+      },
+      {
+        "id": "tara", "name": "Tara", "role": "Spremačica", "color": "#a855f7", "avatar": "woman1",
+        "initial": "Brisala sam pod u hodniku oko 16:45, ali vitrinu nisam ni taknula.",
+        "clues": [
+          "Kad sam brisala pod u 16:45, ključ je već bio u bravici vitrine.",
+          "Mislila sam da ga je trener ostavio pa ga nisam dirala.",
+          "Otišla sam u spremište prije nego se čuo prasak."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Stanje bravice", "text": "Vitrina nije razbijena — vrata su bila otključana, a pehar je pao kad su se vrata naglo otvorila."},
+      {"title": "Ključ u ladici", "text": "Nikola je jedini imao ključ od svoje ladice u kojoj se čuvao ključ vitrine."}
+    ],
+    "culprit": "nikola",
+    "explanation": "Tara je u 16:45 vidjela ključ već utaknut u bravicu vitrine (a do 16:40 je vitrina bila netaknuta). Budući da samo trener Nikola ima ključ od ladice u kojoj se taj ključ čuva, on ga je tamo i stavio."
+  },
+  {
+    "day": 9,
+    "title": "Slučaj #09: Nestala pošiljka",
+    "story": "Četvrtak, 15:00, skladište kurirske službe. Paket s rijetkim satom nestao je s police za hitne dostave između 14:00 i 14:30.",
+    "suspects": [
+      {
+        "id": "goran", "name": "Goran", "role": "Vozač kombija", "color": "#f59e0b", "avatar": "man2",
+        "initial": "Bio sam na utovarnoj rampi i slagao kutije u kombi od 14:00 do 14:30.",
+        "clues": [
+          "Iva je u 14:10 prošla pokraj rampe i provjerila aparat za gašenje u mom kombiju.",
+          "Nisam ni ulazio u dio skladišta gdje je hitna polica.",
+          "Moj kombi je bio parkiran unatrag na rampi."
+        ]
+      },
+      {
+        "id": "lucija", "name": "Lucija", "role": "Dispečerka", "color": "#ec4899", "avatar": "woman1",
+        "initial": "Sjedila sam u staklenom uredu na galeriji i pratila isporuke na ekranu.",
+        "clues": [
+          "U 14:15 sam vidjela Damira kako prolazi pokraj hitne police s kutijom.",
+          "Moja tipkovnica je bila u kvaru pa sam zvala tehničku podršku u 14:20.",
+          "Nisam silazila niz stepenice cijelo poslijepodne."
+        ]
+      },
+      {
+        "id": "damir", "name": "Damir", "role": "Skladištar", "color": "#3b82f6", "avatar": "man1",
+        "initial": "Prošao sam pokraj hitne police u 14:15 noseći praznu kutiju prema preši za karton.",
+        "clues": [
+          "Kutiju sam držao s obje ruke jer je bila glomazna.",
+          "U 14:18 sam ubacio kutiju u prešu i otišao na pauzu.",
+          "Moj ručni skener je cijelo vrijeme bio na punjaču na radnom stolu."
+        ]
+      },
+      {
+        "id": "iva", "name": "Iva", "role": "Inspektorica", "color": "#10b981", "avatar": "woman2",
+        "initial": "Obavljala sam redovni pregled protupožarnih aparata po cijelom objektu.",
+        "clues": [
+          "U 14:10 sam pregledala aparat u Goranovom kombiju na rampi.",
+          "U 14:22 sam bila pokraj radnog stola — Damirov skener nije bio na punjaču.",
+          "Potpisala sam zapisnik na ulazu u 14:30."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Zapisnik skenera", "text": "Paket je zadnji put očitan u 14:16 ručnim skenerom zaduženim na Damirovo ime."},
+      {"title": "Punjač na stolu", "text": "Punjač za skener nije bio uključen u struju cijeli dan."}
+    ],
+    "culprit": "damir",
+    "explanation": "Goran i Iva međusobno potvrđuju svoje kretanje, a Iva otkriva da Damirov skener u 14:22 uopće nije bio na punjaču kako on tvrdi — njime je paket očitan u 14:16."
+  },
+  {
+    "day": 10,
+    "title": "Slučaj #10: Finalni obračun",
+    "story": "Nedjelja, 20:00, planinarski dom na Sljemenu. Zbog mećave su svi gosti unutra. Iz vitrine u blagovaonici nestala je stara kompas-ura.",
+    "suspects": [
+      {
+        "id": "andreja", "name": "Andreja", "role": "Meteorologinja", "color": "#3b82f6", "avatar": "woman2",
+        "initial": "Od 19:30 do 20:00 bila sam na vanjskoj terasi i zapisivala udare vjetra.",
+        "clues": [
+          "Vrata terase su se zalupila za mnom u 19:32, morala sam kucati Zoranu da mi otvori.",
+          "Zoran mi je otvorio vrata tek u 19:58 jer je bio u podrumu.",
+          "Snijeg mi je potpuno zatrpao čizme do koljena."
+        ]
+      },
+      {
+        "id": "zoran", "name": "Zoran", "role": "Domar", "color": "#10b981", "avatar": "man1",
+        "initial": "Bio sam u podrumu i ložio peć na drva od 19:30 do 19:55.",
+        "clues": [
+          "Kad sam se popeo iz podruma u 19:57, čuo sam Andreju kako lupa na vrata terase.",
+          "U podrumu sam bio u radnim cipelama, u blagovaonicu nisam ni ulazio.",
+          "Ključ od vitrine u blagovaonici drži se u kutiji iza šanka."
+        ]
+      },
+      {
+        "id": "monika", "name": "Monika", "role": "Alpinistica", "color": "#ec4899", "avatar": "woman1",
+        "initial": "Sjedila sam u fotelji pokraj kamina u blagovaonici i sušila rukavice.",
+        "clues": [
+          "Gledala sam u vatru leđima okrenuta vitrini i šanku.",
+          "Oko 19:45 sam čula kako škripe drvene stepenice s kata.",
+          "Vitrina je bila zatvorena kad sam sjela u 19:30."
+        ]
+      },
+      {
+        "id": "kristijan", "name": "Kristijan", "role": "Pisac", "color": "#f59e0b", "avatar": "man2",
+        "initial": "Bio sam u svojoj sobi na katu od 19:20 i pisao bilješke uz svijeću.",
+        "clues": [
+          "Nisam ni silazio niz stepenice jer je hodnik bio u potpunom mraku.",
+          "Struja je nestala u 19:20 pa sam odmah zapalio svijeću na stolu.",
+          "U 20:00 sam sišao na večeru zajedno s ostalima."
+        ]
+      }
+    ],
+    "hints": [
+      {"title": "Izvješće o struji", "text": "Struja u planinarskom domu nije nestala u 19:20 — rasvjeta je radila cijelu večer bez prekida."},
+      {"title": "Trag na podu", "text": "Ispred vitrine pronađen je trag voska sa svijeće."}
+    ],
+    "culprit": "kristijan",
+    "explanation": "Andreja i Zoran imaju savršen međusobni alibi (bila je zaključana vani do 19:58), Monika je čula škripanje stepenica s kata u 19:45, a Kristijan laže da je zapalio svijeću jer je nestalo struje — struje je bilo cijelo vrijeme."
+  }
+]
