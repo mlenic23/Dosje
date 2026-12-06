@@ -1,110 +1,136 @@
-import sqlite3
+import os
 import json
-from datetime import date
+import sqlite3
+import hashlib
 from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
-DB_NAME = "dosje.db"
-
-# POSTAVI DATUM KADA IGRA KREĆE (Godina, Mjesec, Dan)
-# Na ovaj datum otključava se Dosje #1, sutra Dosje #2 itd.
-START_DATE = date(2026, 11, 5)
-
-with open("cases.json", "r", encoding="utf-8") as f:
-    ALL_CASES = json.load(f)
-
-def get_unlocked_day():
-    days_passed = (date.today() - START_DATE).days + 1
-    if days_passed < 1:
-        return 1
-    if days_passed > len(ALL_CASES):
-        return len(ALL_CASES)
-    return days_passed
+DB_PATH = "dosje.db"
 
 def init_db():
-    with sqlite3.connect(DB_NAME) as conn:
-        c = conn.cursor()
-        c.execute('''
-            CREATE TABLE IF NOT EXISTS scores (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                nickname TEXT NOT NULL,
-                day_num INTEGER NOT NULL,
-                score INTEGER NOT NULL,
-                time_sec INTEGER NOT NULL,
-                won INTEGER NOT NULL,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                UNIQUE(nickname, day_num)
-            )
-        ''')
-        conn.commit()
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS players (
+            nickname TEXT PRIMARY KEY,
+            password_hash TEXT NOT NULL
+        )
+    """)
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS scores (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nickname TEXT NOT NULL,
+            day_num INTEGER NOT NULL,
+            score INTEGER NOT NULL,
+            time_sec INTEGER NOT NULL,
+            won INTEGER NOT NULL,
+            UNIQUE(nickname, day_num)
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+def hash_pw(pw: str) -> str:
+    return hashlib.sha256(pw.strip().encode("utf-8")).hexdigest()
+
+with open("cases.json", "r", encoding="utf-8") as f:
+    CASES = json.load(f)
 
 @app.route("/")
 def index():
-    max_day = get_unlocked_day()
-    # Šaljemo SAMO slučajeve do današnjeg dana — budući su skriveni na serveru!
-    available_cases = [c for c in ALL_CASES if c["day"] <= max_day]
-    return render_template(
-        "index.html",
-        cases_json=json.dumps(available_cases),
-        current_day=max_day,
-        total_cases=len(ALL_CASES)
-    )
+    return render_template("index.html", cases_json=json.dumps(CASES, ensure_ascii=False))
+
+@app.route("/api/auth", methods=["POST"])
+def auth_player():
+    data = request.json or {}
+    nick = (data.get("nickname") or "").strip()[:18]
+    password = (data.get("password") or "").strip()
+
+    if len(nick) < 2:
+        return jsonify({"ok": False, "error": "Nadimak mora imati barem 2 znaka."}), 400
+    if len(password) < 3:
+        return jsonify({"ok": False, "error": "Lozinka mora imati barem 3 znaka."}), 400
+
+    pw_hash = hash_pw(password)
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("SELECT nickname, password_hash FROM players WHERE LOWER(nickname) = LOWER(?)", (nick,))
+    row = c.fetchone()
+
+    if row is None:
+        c.execute("INSERT INTO players (nickname, password_hash) VALUES (?, ?)", (nick, pw_hash))
+        conn.commit()
+        conn.close()
+        return jsonify({"ok": True, "nickname": nick, "created": True})
+    else:
+        db_nick, db_hash = row
+        conn.close()
+        if db_hash != pw_hash:
+            return jsonify({"ok": False, "error": "Pogrešna lozinka za ovaj detektivski nadimak."}), 401
+        return jsonify({"ok": True, "nickname": db_nick, "created": False})
 
 @app.route("/api/submit", methods=["POST"])
 def submit_score():
-    data = request.json
-    nickname = data.get("nickname", "").strip()
+    data = request.json or {}
+    nick = (data.get("nickname") or "").strip()[:18]
     day_num = int(data.get("day_num", 1))
     score = int(data.get("score", 0))
     time_sec = int(data.get("time_sec", 0))
     won = 1 if data.get("won") else 0
 
-    if day_num > get_unlocked_day():
-        return jsonify({"error": "Slučaj još nije otključan"}), 403
+    if not nick:
+        return jsonify({"error": "Nedostaje nadimak"}), 400
 
-    if not nickname or len(nickname) > 20:
-        return jsonify({"error": "Neispravan nadimak"}), 400
-
-    with sqlite3.connect(DB_NAME) as conn:
-        c = conn.cursor()
-        c.execute('''
-            INSERT OR IGNORE INTO scores (nickname, day_num, score, time_sec, won)
-            VALUES (?, ?, ?, ?, ?)
-        ''', (nickname, day_num, score, time_sec, won))
-        conn.commit()
-
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("""
+        INSERT OR IGNORE INTO scores (nickname, day_num, score, time_sec, won)
+        VALUES (?, ?, ?, ?, ?)
+    """, (nick, day_num, score, time_sec, won))
+    conn.commit()
+    conn.close()
     return jsonify({"status": "ok"})
 
-@app.route("/api/leaderboard", methods=["GET"])
-def get_leaderboard():
+@app.route("/api/leaderboard")
+def leaderboard():
     day_num = int(request.args.get("day", 1))
-    with sqlite3.connect(DB_NAME) as conn:
-        conn.row_factory = sqlite3.Row
-        c = conn.cursor()
-        c.execute('''
-            SELECT nickname, score, time_sec, won
-            FROM scores WHERE day_num = ?
-            ORDER BY score DESC, time_sec ASC LIMIT 15
-        ''', (day_num,))
-        daily = [dict(row) for row in c.fetchall()]
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
 
-        c.execute('''
-            SELECT nickname, SUM(score) as total_score, COUNT(day_num) as games_played, SUM(won) as wins
-            FROM scores GROUP BY nickname
-            ORDER BY total_score DESC, games_played DESC LIMIT 15
-        ''')
-        overall = [dict(row) for row in c.fetchall()]
+    c.execute("""
+        SELECT nickname, score, time_sec, won
+        FROM scores
+        WHERE day_num = ?
+        ORDER BY score DESC, time_sec ASC
+        LIMIT 20
+    """, (day_num,))
+    daily = [{"nickname": r[0], "score": r[1], "time_sec": r[2], "won": bool(r[3])} for r in c.fetchall()]
 
+    c.execute("""
+        SELECT nickname, SUM(score) as total_score, COUNT(*) as games_played
+        FROM scores
+        GROUP BY nickname
+        ORDER BY total_score DESC
+        LIMIT 20
+    """)
+    overall = [{"nickname": r[0], "total_score": r[1], "games_played": r[2]} for r in c.fetchall()]
+
+    conn.close()
     return jsonify({"daily": daily, "overall": overall})
 
-@app.route("/api/player/<nickname>", methods=["GET"])
-def get_player_stats(nickname):
-    with sqlite3.connect(DB_NAME) as conn:
-        conn.row_factory = sqlite3.Row
-        c = conn.cursor()
-        c.execute('SELECT day_num, score, time_sec, won FROM scores WHERE nickname = ? ORDER BY day_num ASC', (nickname,))
-        history = [dict(row) for row in c.fetchall()]
-    return jsonify({"history": history})
+@app.route("/api/player/<nickname>")
+def player_stats(nickname):
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("""
+        SELECT day_num, score, time_sec, won
+        FROM scores
+        WHERE nickname = ?
+        ORDER BY day_num ASC
+    """, (nickname,))
+    history = [{"day_num": r[0], "score": r[1], "time_sec": r[2], "won": bool(r[3])} for r in c.fetchall()]
+    conn.close()
+    return jsonify({"nickname": nickname, "history": history})
 
 if __name__ == "__main__":
     init_db()
