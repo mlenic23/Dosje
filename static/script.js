@@ -209,6 +209,9 @@ async function enterGameAs(nick) {
         const res = await fetch(`/api/player/${encodeURIComponent(nick)}`);
         const data = await res.json();
         if (data && Array.isArray(data.history)) {
+            const dbDays = new Set(data.history.map(h => Number(h.day_num)));
+
+            // 1. Preuzmi iz baze u localStorage ako fali lokalno
             data.history.forEach(h => {
                 const key = getStorageKey(h.day_num);
                 if (!localStorage.getItem(key)) {
@@ -222,11 +225,106 @@ async function enterGameAs(nick) {
                     }));
                 }
             });
+
+            // 2. Pošalji iz localStorage u bazu ako fali u bazi
+            for (const c of CASES) {
+                const localRaw = localStorage.getItem(getStorageKey(c.day));
+                if (localRaw && !dbDays.has(Number(c.day))) {
+                    const p = JSON.parse(localRaw);
+                    await fetch("/api/submit", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            nickname: nick,
+                            day_num: c.day,
+                            score: p.score,
+                            time_sec: p.seconds || 0,
+                            won: p.won
+                        })
+                    });
+                }
+            }
         }
     } catch (e) {}
 
+    await refreshPlayerHeaderStats(nick);
     loadDay(1);
 }
+
+//streak
+const FIRE_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>`;
+
+function getDetectiveRank(winsCount, totalScore) {
+    if (winsCount >= 8 || totalScore >= 7000) return "Šef odjela";
+    if (winsCount >= 5 || totalScore >= 4000) return "Glavni istražitelj";
+    if (winsCount >= 2 || totalScore >= 1500) return "Inspektor";
+    return "Pripravnik";
+}
+
+function calculateStreak(history) {
+    if (!Array.isArray(history) || !history.length) return 0;
+    const sorted = [...history].sort((a, b) => Number(a.day_num) - Number(b.day_num));
+    let streak = 0;
+    for (const item of sorted) {
+        if (item.won) {
+            streak++;
+        } else {
+            streak = 0;
+        }
+    }
+    return streak;
+}
+
+function renderPlayerBadges(history) {
+    const safeHistory = Array.isArray(history) ? history : [];
+    const winsCount = safeHistory.filter(h => h.won).length;
+    const totalScore = safeHistory.reduce((sum, h) => sum + Number(h.score || 0), 0);
+    const rank = getDetectiveRank(winsCount, totalScore);
+    const streak = calculateStreak(safeHistory);
+
+    const streakHtml = streak > 0
+        ? `<span class="streak-badge" title="Niz uzastopnih točnih uhićenja">${FIRE_SVG} ${streak}</span>`
+        : "";
+
+    return `<span class="rank-badge">${rank}</span>${streakHtml}`;
+}
+
+async function refreshPlayerHeaderStats(nick) {
+    if (!nick) return [];
+    const nickEl = document.getElementById("navNick");
+    try {
+        const res = await fetch(`/api/player/${encodeURIComponent(nick)}`);
+        const data = await res.json();
+        const history = Array.isArray(data.history) ? data.history : [];
+        if (nickEl) {
+            nickEl.innerHTML = `${nick} <span class="nav-badges">${renderPlayerBadges(history)}</span>`;
+        }
+        return history;
+    } catch (e) {
+        if (nickEl) nickEl.textContent = nick;
+        return [];
+    }
+}
+
+
+// stoperica
+const SPEED_BONUS_LIMIT_SEC = 120; // 2 minute
+const SPEED_BONUS_POINTS = 50;
+
+function formatTime(sec) {
+    const safeSec = Math.max(0, Number(sec) || 0);
+    const mins = Math.floor(safeSec / 60);
+    const rem = safeSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+}
+
+function updateTimerUI() {
+    const el = document.getElementById("timerDisplay");
+    if (!el) return;
+    el.textContent = formatTime(seconds);
+    el.classList.toggle("urgent", !gameOver && seconds > SPEED_BONUS_LIMIT_SEC);
+}
+
 
 function logoutPlayer() {
     closeModal("nickModal");
@@ -286,6 +384,7 @@ function loadDay(dayNum) {
     });
 
     updateScoreUI();
+    updateTimerUI();
     board.classList.remove("solved");
     document.getElementById("resultBox").style.display = "none";
 
@@ -293,6 +392,7 @@ function loadDay(dayNum) {
     timerInterval = setInterval(() => {
         if (!gameOver) {
             seconds++;
+            updateTimerUI();
         }
     }, 1000);
 
@@ -488,20 +588,27 @@ function confirmAccuse() {
 
     playSound('jail');
     const won = suspectId === currentCase.culprit;
+    let earnedSpeedBonus = false;
     if (!won) {
         score = 0;
         setTimeout(() => playSound('lose'), 220);
         document.getElementById("mainContainer").classList.add("shake-screen");
         setTimeout(() => document.getElementById("mainContainer").classList.remove("shake-screen"), 450);
     } else {
+        if (seconds <= SPEED_BONUS_LIMIT_SEC && score < 1000) {
+            score = Math.min(1000, score + SPEED_BONUS_POINTS);
+            earnedSpeedBonus = true;
+        }
         setTimeout(() => playSound('win'), 250);
         if (typeof confetti === "function") {
             confetti({ particleCount: 85, spread: 65, origin: { y: 0.6 } });
         }
     }
 
+    updateTimerUI();
+
     localStorage.setItem(getStorageKey(currentCase.day), JSON.stringify({
-        won, score, seconds, unlockedClues, accusedId: suspectId
+        won, score, seconds, earnedSpeedBonus, unlockedClues, accusedId: suspectId
     }));
 
     renderCaseDropdown();
@@ -520,7 +627,7 @@ function confirmAccuse() {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({ nickname: currentNick, day_num: currentCase.day, score, time_sec: seconds, won })
-        });
+        }).then(() => refreshPlayerHeaderStats(currentNick));
     }
 }
 
@@ -529,6 +636,15 @@ function showResultBanner(won, accusedId) {
     resBox.style.display = "block";
     resBox.className = "result-box" + (won ? "" : " lost");
 
+    const savedRaw = localStorage.getItem(getStorageKey(currentCase.day));
+    const savedObj = savedRaw ? JSON.parse(savedRaw) : {};
+    const timeStr = formatTime(seconds);
+    const bonusText = won
+        ? (savedObj.earnedSpeedBonus
+            ? `Vrijeme istrage: ${timeStr} • Ostvaren vremenski bonus +${SPEED_BONUS_POINTS} bodova (unutar 02:00).`
+            : `Vrijeme istrage: ${timeStr} • Bonus +${SPEED_BONUS_POINTS} bodova vrijedi za rješavanje unutar 02:00 uz utrošene bodove.`)
+        : `Vrijeme istrage: ${timeStr} • Pogrešna optužba poništava bodove slučaja.`;
+
     const culpritObj = currentCase.suspects.find(x => x.id === currentCase.culprit);
     document.getElementById("resVerdict").textContent = won
         ? "ISPRAVNA OPTUŽBA"
@@ -536,7 +652,7 @@ function showResultBanner(won, accusedId) {
 
     document.getElementById("resTitle").textContent = `Krivac je ${culpritObj.name}`;
     document.getElementById("resScoreNum").textContent = `${score}/1000`;
-    document.getElementById("resDesc").textContent = currentCase.explanation;
+    document.getElementById("resDesc").innerHTML = `${currentCase.explanation}<div class="result-bonus-note">${bonusText}</div>`;
 }
 
 function shareResult() {
@@ -556,26 +672,56 @@ function openProfileModal() {
     document.getElementById("nickModal").style.display = "flex";
 
     const box = document.getElementById("playerHistoryBox");
-    box.innerHTML = "<p style='color:#786c5e; font-size:0.84rem;'>Učitavanje arhive...</p>";
+    box.innerHTML = `<p class="history-empty">Učitavanje arhive...</p>`;
 
     fetch(`/api/player/${encodeURIComponent(currentNick)}`)
         .then(r => r.json())
         .then(data => {
-            if (!data.history.length) {
-                box.innerHTML = "<p style='color:#786c5e; font-size:0.84rem;'>Još nema spremljenih rezultata za ovaj nadimak.</p>";
+            const history = Array.isArray(data.history) ? data.history : [];
+            const winsCount = history.filter(h => h.won).length;
+            const totalScore = history.reduce((sum, h) => sum + Number(h.score || 0), 0);
+            const rank = getDetectiveRank(winsCount, totalScore);
+            const streak = calculateStreak(history);
+
+            document.getElementById("profileNickTitle").innerHTML =
+                `${currentNick} <span class="nav-badges">${renderPlayerBadges(history)}</span>`;
+
+            const summaryHtml = `
+                <div class="profile-stats-bar">
+                    <div class="profile-stat-card">
+                        <div class="profile-stat-label">Čin</div>
+                        <div class="profile-stat-value">${rank}</div>
+                    </div>
+                    <div class="profile-stat-card">
+                        <div class="profile-stat-label">Ukupno bodova</div>
+                        <div class="profile-stat-value">${totalScore}</div>
+                    </div>
+                    <div class="profile-stat-card">
+                        <div class="profile-stat-label">Niz pobjeda</div>
+                        <div class="profile-stat-value ${streak > 0 ? "streak-hot" : ""}">
+                            ${streak > 0 ? `${FIRE_SVG} ${streak}` : "0"}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (!history.length) {
+                box.innerHTML = `${summaryHtml}<p class="history-empty">Još nema spremljenih rezultata za ovaj nadimak.</p>`;
                 return;
             }
-            let rows = data.history.map(h => {
+
+            const rows = history.map(h => {
                 const cObj = CASES.find(x => x.day == h.day_num);
                 const dateStr = cObj ? getCaseDate(cObj) : `Spis #${h.day_num}`;
                 return `
                     <div class="history-row">
-                        <span style="color:#e7dec8; font-weight:700;">${dateStr}</span>
-                        <span style="color:#fbbf24; font-weight:800;">${h.score} BODOVA</span>
+                        <span class="history-date">${dateStr}</span>
+                        <span class="history-score">${h.score} BODOVA</span>
                     </div>
                 `;
             }).join("");
-            box.innerHTML = `<div class="panel-label" style="margin-top:6px;"><span>RIJEŠENI DOSJEI</span><span>${data.history.length} UKUPNO</span></div><div class="history-grid">${rows}</div>`;
+
+            box.innerHTML = `${summaryHtml}<div class="panel-label history-section-label"><span>RIJEŠENI DOSJEI</span><span>${history.length} UKUPNO</span></div><div class="history-grid">${rows}</div>`;
         });
 }
 
@@ -602,11 +748,16 @@ function switchLbTab(tab) {
         return;
     }
 
-    container.innerHTML = list.map((r, i) => {
+container.innerHTML = list.map((r, i) => {
         const rankClass = i === 0 ? "top-1" : (i === 1 ? "top-2" : (i === 2 ? "top-3" : ""));
         const isMe = myNick && r.nickname.toLowerCase() === myNick;
         const pointsText = tab === "daily" ? `${r.score} BOD` : `${r.total_score} BOD`;
-        const subInfo = tab === "overall" ? `<span style="font-size:0.7rem; color:var(--text-dim); display:block;">Riješeno dosjea: ${r.games_played}</span>` : "";
+        const timeBadgeHtml = tab === "daily" && typeof r.time_sec === "number"
+            ? `<span class="lb-time-pill" title="Vrijeme rješavanja">${formatTime(r.time_sec)}</span>`
+            : "";
+        const subInfo = tab === "overall"
+            ? `<div class="lb-meta">Riješeno dosjea: ${r.games_played}</div>`
+            : "";
 
         return `
             <div class="lb-row ${rankClass} ${isMe ? 'is-me' : ''}">
@@ -617,7 +768,10 @@ function switchLbTab(tab) {
                         ${subInfo}
                     </div>
                 </div>
-                <div class="lb-score-pill">${pointsText}</div>
+                <div class="lb-right">
+                    ${timeBadgeHtml}
+                    <div class="lb-score-pill">${pointsText}</div>
+                </div>
             </div>
         `;
     }).join("");

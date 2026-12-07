@@ -1293,3 +1293,161 @@ header {
     text-decoration: underline;
     padding: 0;
 }
+
+
+/* DETEKTIVSKI ČINOVI I STREAK (NIZ POBJEDA) */
+.nav-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.rank-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(220, 38, 38, 0.16);
+    color: #f97316;
+    border: 1px solid rgba(249, 115, 22, 0.45);
+}
+
+.profile-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.profile-stat-card {
+    background: rgba(12, 9, 7, 0.8);
+    border: 1px solid var(--border-warm);
+    border-radius: 8px;
+    padding: 9px 10px;
+    text-align: center;
+}
+
+.profile-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.profile-stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #fbbf24;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.profile-stat-value.streak-hot {
+    color: #f97316;
+}
+
+.history-empty {
+    color: #786c5e;
+    font-size: 0.84rem;
+}
+
+.history-section-label {
+    margin-top: 6px;
+}
+
+.history-date {
+    color: #e7dec8;
+    font-weight: 700;
+}
+
+.history-score {
+    color: #fbbf24;
+    font-weight: 800;
+}
+
+/* CSS ZA STOPERICU */
+
+.score-unit {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+}
+
+.hud-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--border-warm);
+}
+
+.timer-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #e7dec8;
+    letter-spacing: 0.5px;
+    min-width: 44px;
+    text-align: center;
+}
+
+.timer-val.urgent {
+    color: #f97316;
+}
+
+.result-bonus-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 14px;
+}
+
+.lb-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+.lb-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lb-time-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #d6cbb9;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-warm);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
