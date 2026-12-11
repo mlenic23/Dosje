@@ -1,720 +1,3536 @@
 [
   {
-    "day": 1,
-    "date": "01.12.2026.",
-    "title": "Nestanak zlatne medalje u vili Kovač",
-    "story": "Tijekom obiteljske večere u vili na Tuškancu nestala je rijetka zlatna medalja iz 19. stoljeća, zaključana u sefu u radnoj sobi na katu. Sef nije obijen, već je otvoren točno u 20:32, dvije minute nakon što je u cijeloj kući iznenada nestalo struje. Vani je padala jaka kiša, a ulazna vrata vile bila su zaključana iznutra.",
+    "month": 12,
+    "day": 11,
+    "title": "Nestali adventski vijenac na Zrinjevcu",
+    "story": "Uoči večernjeg koncerta na Zrinjevcu iz zaključanog paviljona nestala je unikatna srebrna zvijezda s vrha gradskog vijenca. Na ogradi je ostala zakvačena nit crvenog baršuna i trag voska.",
     "culprit": "s2",
-    "explanation": "Nika je jedina znala da se pri nestanku struje gasi čitač kartica i da se sef tada može otvoriti samo unosom šifre na tipkovnici. Iskoristila je pad napona u 20:30 kako sustav ne bi zabilježio čija je kartica upotrijebljena.",
+    "explanation": "Davor je tvrdio da nije prilazio paviljonu i da ne pali svijeće, no UV skener je na njegovim rukavicama otkrio tragove pčelinjeg voska i crvenog baršuna s ukrasne vrpce.",
     "hints": [
       {
-        "title": "Sigurnosni sustav sefa",
-        "text": "Kad nestane struje, čitač magnetskih kartica se isključuje i sef se otvara isključivo unosom šesteroznamenkaste šifre."
+        "title": "UV analiza voska s ograde",
+        "text": "Na metalu paviljona pronađen je prirodni pčelinji vosak s aromom cimeta i nit crvenog baršuna."
       },
       {
-        "title": "Tragovi na stubištu",
-        "text": "Na tepihu prema katu nema mokrih otisaka cipela izvana, ali su na rukohvatu pronađeni tragovi hidratantne kreme."
-      },
-      {
-        "title": "Pregled razvodne kutije",
-        "text": "Glavna sklopka u podrumu nije iskočila sama od preopterećenja, već je ručno spuštena, a na poklopcu je ostao miris lavande."
+        "title": "Vrijeme nestanka",
+        "text": "Zvijezda je skinuta u 18:10 tijekom probe razglasa."
       }
     ],
     "suspects": [
       {
         "id": "s1",
-        "name": "Bruno Kovač",
-        "role": "Nećak i voditelj logistike",
-        "avatar": "man1",
-        "color": "#f59e0b",
-        "initial": "Bio sam dolje za šankom, a kad je nestalo struje izašao sam na terasu zapaliti cigaretu. Svoju karticu od radne sobe sam ionako izgubio još prekjučer.",
+        "name": "Petra Kovač",
+        "role": "Dekoraterka adventa",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Ukrasila sam paviljon u 16:00 i predala ključ organizatoru. U 18:10 bila sam u hotelu preko puta.",
         "clues": [
-          "Nisam se penjao na kat cijelu večer, niti znam šesteroznamenkastu šifru od sefa.",
-          "Dobro, priznajem da nisam izlazio na terasu po onoj kiši, stajao sam u hodniku i pričao na mobitel."
+          "Imam račun iz kavane u 18:12.",
+          "Zvijezda je bila dio zbirke koju godinama traži tajanstveni kolekcionar 'Arhitekt'."
         ]
       },
       {
         "id": "s2",
-        "name": "Nika Horvat",
-        "role": "Izvršna direktorica tvrtke",
-        "avatar": "woman1",
-        "color": "#ef4444",
-        "initial": "Kad se ugasilo svjetlo u 20:30, ostala sam u salonu smirivati goste. Samo stric i ja znamo šifru sefa, ali moja je kartica cijelo vrijeme bila u torbici.",
-        "clues": [
-          "Spustila sam se u podrum neposredno prije 20:30 jer sam mislila da je iskočila sklopka od grijanja.",
-          "Uvijek mažem ruke kremom od lavande, ali nisam jedina žena u kući koja to koristi."
-        ]
-      },
-      {
-        "id": "s3",
-        "name": "Dario Babić",
-        "role": "Vanjski procjenitelj starina",
-        "avatar": "man2",
-        "color": "#38bdf8",
-        "initial": "Medalju sam pregledao u 19:45 pred direktorom i vratio je u sef. Za vrijeme mraka stajao sam pokraj klavira u prizemlju.",
-        "clues": [
-          "Pijanist i ja smo cijelo vrijeme trajanja mraka pričali o akustici dvorane, nismo se pomaknuli.",
-          "Nikada nisam ni dobio šifru niti karticu za radnu sobu, uvijek me netko drugi puštao unutra."
-        ]
-      },
-      {
-        "id": "s4",
-        "name": "Klara Jurić",
-        "role": "Obiteljska arhivistica",
-        "avatar": "woman2",
-        "color": "#10b981",
-        "initial": "U 20:15 otišla sam u knjižnicu u prizemlju složiti stare fotografije. Kad je nestalo struje, upalila sam svjetiljku na mobitelu i čekala.",
-        "clues": [
-          "Cijelo to vrijeme bila sam na chatu s kolegicom, lako se vidi po porukama da nisam mrdnula iz knjižnice.",
-          "Imam jaku klaustrofobiju i nema šanse da bih se po potpunom mraku penjala uskim stubištem na kat."
-        ]
-      }
-    ]
-  },
-  {
-    "day": 2,
-    "date": "02.12.2026.",
-    "title": "Ukradena receptura u destileriji",
-    "story": "U poznatoj samoborskoj destileriji ujutro je otkriveno da iz zaključanog laboratorija nedostaje bilježnica s tajnom recepturom likera. Alarm se upalio u 22:00 i nije se oglasio sve do jutra, a visoki prozor prema dvorištu ostao je otvoren, iako na vanjskoj prozorskoj dasci sloj prašine nije bio ni taknut.",
-    "culprit": "s3",
-    "explanation": "Netaknuta prašina izvana dokazuje da nitko nije ušao kroz prozor, već ga je netko otvorio iznutra da zavara istragu. Budući da se alarm aktivirao u 22:00, bilježnica je uzeta prije toga — jedino je Marta bila u laboratoriju do 21:50.",
-    "hints": [
-      {
-        "title": "Forenzika prozora",
-        "text": "Prozor je otključan iznutra, a prašina i pelud na vanjskoj dasci su potpuno netaknuti."
-      },
-      {
-        "title": "Ispis alarma",
-        "text": "Senzori pokreta u laboratoriju bili su aktivni od 22:00 i nisu zabilježili nikakvo kretanje tijekom noći."
-      },
-      {
-        "title": "Otisci na ormariću",
-        "text": "Brava drvenog ormarića u kojem stoji bilježnica nije obijena, a na kvaki su pronađeni tragovi korektora za papir."
-      }
-    ],
-    "suspects": [
-      {
-        "id": "s1",
-        "name": "Stjepan Kralj",
-        "role": "Noćni čuvar",
-        "avatar": "man1",
-        "color": "#38bdf8",
-        "initial": "Obilazio sam dvorište svaka dva sata i oko ponoći vidio otvoren prozor laboratorija, ali nisam ulazio jer je alarm bio uključen.",
-        "clues": [
-          "Nemam šifru za gašenje alarma u laboratoriju, moj je zadatak samo obilaziti vanjski krug.",
-          "Moja smjena počinje tek u 22:00, kad preuzmem ključeve na porti svi su već otišli kući."
-        ]
-      },
-      {
-        "id": "s2",
-        "name": "Luka Novak",
-        "role": "Glavni tehnolog",
-        "avatar": "man2",
-        "color": "#f59e0b",
-        "initial": "Laboratorij sam napustio u 19:30, zaključao bilježnicu u ormarić i predao ključ portiru. Recepturu ionako znam napamet.",
-        "clues": [
-          "Portir me zapisao na izlazu točno u 19:33, nakon toga sam bio s obitelji na večeri.",
-          "Ja sam sudjelovao u stvaranju tog recepta, zašto bih krao vlastiti rad?"
-        ]
-      },
-      {
-        "id": "s3",
-        "name": "Marta Radić",
-        "role": "Vanjska kemijska savjetnica",
-        "avatar": "woman1",
-        "color": "#ef4444",
-        "initial": "Ostala sam u laboratoriju do 21:50 završiti analizu uzoraka. Kad sam izlazila, sve je bilo na mjestu, očito je netko kasnije ušao kroz prozor.",
-        "clues": [
-          "Da, prozor je bio zagušljiv pa sam ga možda ostavila na kip, ali bilježnicu nisam ni pogledala.",
-          "Ta posjetnica konkurentske destilerije u mom autu je sa starog sajma vina, nemam ništa s njima."
-        ]
-      },
-      {
-        "id": "s4",
-        "name": "Ivana Matić",
-        "role": "Voditeljica nabave",
-        "avatar": "woman2",
-        "color": "#10b981",
-        "initial": "Cijelo popodne bila sam u upravnoj zgradi na drugom katu. U laboratorij nisam ušla već mjesec dana jer nemam karticu za taj dio.",
-        "clues": [
-          "Otišla sam s posla u 17:05, snimila me kamera na izlazu iz upravne zgrade.",
-          "Moja kartica otvara samo skladište ambalaže i ured na katu, nikad nisam bila u laboratoriju."
-        ]
-      }
-    ]
-  },
-  {
-    "day": 3,
-    "date": "03.12.2026.",
-    "title": "Pljačka vitrine u Muzeju urarstva",
-    "story": "Uoči otvorenja izložbe u Muzeju grada, iz staklene vitrine u središnjoj dvorani nestao je rijetki džepni sat iz 1912. godine. Staklo nije razbijeno, nego je precizno izrezano u krug i premazano gustim uljem da ne zveckne. Nadzorne kamere nisu radile samo 4 minute — od 18:12 do 18:16.",
-    "culprit": "s4",
-    "explanation": "Za izrezati debelo staklo u 4 minute i namazati ga specijalnim uljem za finu mehaniku potrebna je urarska preciznost. Filip je jedini u 18:12 bio u središnjoj dvorani i jedini ima dijamantni rezač i urarsko mazivo.",
-    "hints": [
-      {
-        "title": "Analiza ulja na staklu",
-        "text": "Na rubu izrezanog stakla pronađeno je specijalno sintetičko ulje za podmazivanje mehanizama satova."
-      },
-      {
-        "title": "Prekid videonadzora",
-        "text": "Mrežni kabel kamera ručno je izvučen u 18:12 iz ormarića iza zavjese u središnjoj dvorani."
-      },
-      {
-        "title": "Mikroskopski trag reza",
-        "text": "Staklo je izrezano ručnim dijamantnim rezačem kakav se koristi isključivo u finom urarstvu, a ne građevinskim alatom."
-      }
-    ],
-    "suspects": [
-      {
-        "id": "s1",
-        "name": "Goran Perić",
+        "name": "Davor Babić",
         "role": "Tehničar rasvjete",
         "avatar": "man1",
-        "color": "#38bdf8",
-        "initial": "Od 18:00 do 18:25 bio sam na ljestvama u predvorju i namještao reflektore iznad ulaznih vrata. Zaštitari su me cijelo vrijeme gledali.",
+        "color": "#ef4444",
+        "initial": "Spajao sam kablove kod fontane. Nisam se ni penjao u paviljon niti imam veze sa svijećama.",
         "clues": [
-          "Nisam se ni približio središnjoj dvorani nakon 17:45, gore sam mijenjao žarulje.",
-          "U mom alatu imam samo kliješta i odvijače, nemam nikakav rezač za staklo."
-        ]
-      },
-      {
-        "id": "s2",
-        "name": "Elena Vuković",
-        "role": "Kustosica izložbe",
-        "avatar": "woman1",
-        "color": "#f59e0b",
-        "initial": "U 18:10 sišla sam u podrum po kataloge za goste. Imam originalni ključ te vitrine — zašto bih pobogu rezala staklo?",
-        "clues": [
-          "Na stubištu podruma postoji kamera koja me snimila kako nosim tešku kutiju kataloga.",
-          "Ključ vitrine je cijelo vrijeme bio u mom džepu, nitko mi ga nije mogao uzeti."
+          "Na mojim crnim rukavicama vide se mrlje žutog voska i crvene niti.",
+          "Dobio sam anonimnu uplatu da skinem zvijezdu prije nastupa."
         ]
       },
       {
         "id": "s3",
-        "name": "Tonči Marinović",
-        "role": "Zaštitar na ulazu",
-        "avatar": "man2",
-        "color": "#10b981",
-        "initial": "Stajao sam na glavnom ulazu i provjeravao pozivnice uzvanika. Nitko nije ušao niti izašao iz muzeja dok su kamere bile ugašene.",
+        "name": "Martina Jurić",
+        "role": "Prodavačica fritula",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Cijelo vrijeme sam pekla fritule u svojoj kućici uz rub parka.",
         "clues": [
-          "Svaku pozivnicu skeniram ručnim čitačem, u sustavu se točno vidi da sam u 18:14 pustio troje gostiju.",
-          "Od glavnog ulaza do središnje dvorane ima pedeset metara, ne bih stigao ni doći onamo."
+          "Vidjela sam Davora kako u 18:08 ulazi u paviljon s velikom platnenom vrećom.",
+          "Nosim isključivo bijelu pregaču."
         ]
       },
       {
         "id": "s4",
-        "name": "Filip Knez",
-        "role": "Restaurator satova",
+        "name": "Luka Horvat",
+        "role": "Čuvar parka",
         "avatar": "man2",
-        "color": "#ef4444",
-        "initial": "U središnjoj dvorani sam brisao prašinu s postolja do 18:15, a onda otišao oprati ruke. Nisam ni znao da su kamere stale.",
+        "color": "#3b82f6",
+        "initial": "Obilazio sam kućice na južnoj strani Zrinjevca oko 18:10.",
         "clues": [
-          "Dijamantni rezač u mojoj kutiji služi za zamjenu stakalaca na ručnim satovima, nosim ga svugdje.",
-          "Mrlja na rukavu košulje mi je ostala još od jutros kad sam čistio mehanizam jednog zidnog sata."
+          "Brava paviljona nije bila obijena, netko ju je otvorio rezervnim ključem.",
+          "Na tlu pokraj stuba našao sam komadić crvene vrpce."
         ]
       }
     ]
   },
   {
-    "day": 4,
-    "date": "04.12.2026.",
-    "title": "Sabotaža na jedrilici prije regate",
-    "story": "U marini u Splitu ujutro je uočeno da je na natjecateljskoj jedrilici 'Bura' prerezano glavno podigačko uže od kevlara, zbog čega posada nije mogla isploviti na finalnu regatu. Gat je pod ključem od ponoći, a jedrilica je bila vezana na samom kraju mola okrenutog prema otvorenom moru.",
+    "month": 12,
+    "day": 12,
+    "title": "Pljačka urarske radnje u Tkalčićevoj",
+    "story": "Iz izloga stare urarske radnje u Tkalčićevoj ulici nestao je astronomski stolni sat iz 1890. godine. Staklo je otvoreno iznutra, a na pultu je ostao trag kave.",
     "culprit": "s1",
-    "explanation": "Kevlarsko uže ne može se prerezati običnim džepnim nožićem, već isključivo nazubljenom oštricom za konope. Roko je jedini pristupio brodu s morske strane gumenjakom nakon ponoći dok su vrata gata bila zaključana.",
+    "explanation": "Iva je tvrdila da nije ulazila u radnju jer ima alergiju na prašinu, no UV skener je na podlozi sata otkrio trag njenog laka za kosu s mirisom jasmina.",
     "hints": [
       {
-        "title": "Presjek kevlarskog užeta",
-        "text": "Vlakna kevlara prerezana su nazubljenim nautičkim nožem, a na boku trupa vidljiv je svježi trag crne gume od gumenjaka."
+        "title": "UV trag na podlozi sata",
+        "text": "Na baršunastom postolju sata pronađene su mikrokapljice laka za kosu s ekstraktom jasmina."
       },
       {
-        "title": "Brava na ulazu u gat",
-        "text": "Elektronička brava gata bilježi svaki prolazak karticom — nitko nije prošao kroz vrata od 23:40 do 06:30."
-      },
-      {
-        "title": "Trag na palubi",
-        "text": "Pokraj jarbola je ostao mokar otisak potplata jedriličarske cipele veličine 45 s tragovima crne gume s gumenjaka."
+        "title": "Otvaranje izloga",
+        "text": "Izlog je otključan u 13:45 dok je urar bio u stražnjem dvorištu."
       }
     ],
     "suspects": [
       {
         "id": "s1",
-        "name": "Roko Jelić",
-        "role": "Skiper konkurentske posade",
-        "avatar": "man1",
+        "name": "Iva Matić",
+        "role": "Trgovkinja starinama",
+        "avatar": "woman1",
         "color": "#ef4444",
-        "initial": "Moja je jedrilica na susjednom gatu i nemam karticu za njihov mol. Cijelu noć sam spavao na svom brodu i spremao se za start.",
+        "initial": "Samo sam prošla Tkalčićevom ulicom. Nikad ne ulazim u male radnje zbog prašine.",
         "clues": [
-          "Imam mali gumenjak s električnim motorom, ali sinoć ga nisam ni spuštao u more.",
-          "Svaki jedriličar nosi nazubljeni nautički nož za pojasom, to nije nikakav dokaz protiv mene."
+          "Koristim lak za kosu s mirisom jasmina i danas sam u 13:45 bila ispred radnje.",
+          "Taj sat sadrži skriveni mehanizam koji naručitelj 'Arhitekt' želi proučiti."
         ]
       },
       {
         "id": "s2",
-        "name": "Tea Bilić",
-        "role": "Mornarka na jedrilici Bura",
-        "avatar": "woman1",
-        "color": "#38bdf8",
-        "initial": "Zadnja sam otišla s gata u 23:35 i osobno provjerila sve konope. Zašto bih sabotirala vlastiti brod uoči finala za koje treniramo godinu dana?",
+        "name": "Josip Novak",
+        "role": "Vlasnik urarnice",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Izašao sam u dvorište po drva u 13:40. Kad sam se vratio za pet minuta, sat je nestao.",
         "clues": [
-          "Čim sam prošla kroz vrata gata, ušla sam u taksi i otišla u apartman u centru grada.",
-          "Na tom užetu sam osobno radila upletku prekjučer, bilo je potpuno novo."
+          "Ključ izloga bio je u bravi s unutarnje strane.",
+          "Ne koristim nikakve parfeme ni lakove."
         ]
       },
       {
         "id": "s3",
-        "name": "Marin Šarić",
-        "role": "Lučki redar",
-        "avatar": "man2",
-        "color": "#f59e0b",
-        "initial": "Dežurao sam u kućici na ulazu u marinu cijelu noć. Vrata gata nitko nije otključavao nakon što je posada Bure otišla.",
+        "name": "Karlo Šimić",
+        "role": "Konobar iz susjednog lokala",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Stajao sam na ulazu lokala i vidio ženu plave kose kako brzo izlazi iz urarnice s kutijom.",
         "clues": [
-          "S moje pozicije vidi se ulaz na gat, ali kraj mola je zaklonjen velikim katamaranima.",
-          "Oko dva ujutro čuo sam tiho zujanje električnog motora iz smjera lukobrana, mislio sam da je ribar."
+          "Odmah sam primijetio intenzivan miris jasmina kad je prošla pokraj mene.",
+          "Cijelo vrijeme sam bio pred gostima na terasi."
         ]
       },
       {
         "id": "s4",
-        "name": "Nina Kovačević",
-        "role": "Sponzorica regate",
+        "name": "Ana Babić",
+        "role": "Poštarica",
         "avatar": "woman2",
         "color": "#10b981",
-        "initial": "Bila sam na večeri u restoranu marine do ponoći, a onda otišla u hotel. Meni je u interesu da sve najbolje posade jedre u finalu.",
+        "initial": "Podijelila sam poštu u ulici još u 11:30 i nastavila prema Kaptolu.",
         "clues": [
-          "Recepcioner u hotelu me vidio kad sam preuzela ključ sobe u 00:15.",
-          "Nemam ni karticu za gat niti se razumijem u brodsku opremu."
+          "Moj GPS uređaj za poštu potvrđuje da u 13:45 nisam bila u Tkalčićevoj.",
+          "Znam da se Josip jutros hvalio vrijednošću tog sata."
         ]
       }
     ]
   },
   {
-    "day": 5,
-    "date": "05.12.2026.",
-    "title": "Krađa rukopisa u Gradskoj knjižnici",
-    "story": "Iz zaključane staklene komore u odjelu rijetkih knjiga nestao je izvorni rukopis iz 17. stoljeća. Komora je otvorena između 14:00 i 14:30 dok je knjižničarka bila na pauzi, a sustav klimatizacije unutar same komore zabilježio je nagli pad vlage u 14:18 kada su se vratašca otvorila.",
-    "culprit": "s2",
-    "explanation": "Vratašca komore otključana su rezervnim ključem bez ikakvog oštećenja brave, a na polici je ostao trag crvene tinte za pečate. Petar je jedini u 14:18 imao pristup uredu s rezervnim ključem i koristi upravo tu tintu u arhivu.",
+    "month": 12,
+    "day": 13,
+    "title": "Nestali ključ gradske vijećnice",
+    "story": "Tijekom prijema u Staroj gradskoj vijećnici nestao je ceremonialni ključ grada i mapa podzemnih prolaza Gornjeg grada.",
+    "culprit": "s4",
+    "explanation": "Branko je tvrdio da nije bio na katu gdje je izložena vitrina, no UV lampa je na bravi vitrine otkrila otisak s tragom tinte za tonere kakvu je mijenjao u fotokopiraonici.",
     "hints": [
       {
-        "title": "Zapis senzora vlage",
-        "text": "Vratašca komore otvorena su u 14:18 točno na 25 sekundi, a na rubu police ostao je svježi otisak crvene arhivske tinte."
+        "title": "UV analiza brave vitrine",
+        "text": "Na mesinganoj bravi pronađen je crni prah magnetskog tonera iz laserskog pisača."
       },
       {
-        "title": "Ormarić s ključevima",
-        "text": "Rezervni ključ komore stoji u otključanoj ladici u uredu voditelja smjene u prizemlju."
-      },
-      {
-        "title": "Ispis ulaza na kat",
-        "text": "Senzor na protupožarnim vratima kata zabilježio je prolazak u 14:17, a na kvaki nije bilo tragova ljepila ni prašine iz podruma."
+        "title": "Vrijeme nestanka",
+        "text": "Ključ je nestao u 19:20 za vrijeme govora gradonačelnika."
       }
     ],
     "suspects": [
       {
         "id": "s1",
-        "name": "Maja Vidović",
-        "role": "Knjižničarka na odjelu",
+        "name": "Helena Kovač",
+        "role": "Protokol vijećnice",
         "avatar": "woman1",
-        "color": "#38bdf8",
-        "initial": "Zaključala sam odjel u 14:00 i otišla u pekarnicu prekoputa po sendvič. Moj ključ je cijelo vrijeme bio na vezici oko mog vrata.",
+        "color": "#10b981",
+        "initial": "Stajala sam uz govornicu u glavnoj dvorani i pratila raspored govornika.",
         "clues": [
-          "Imam račun iz pekarnice s vremenom 14:16, a tamo sam još srela poznanicu i pričala deset minuta.",
-          "Kad sam se vratila u 14:30, vrata odjela su i dalje bila zaključana, netko je ušao s rezervnim ključem."
+          "Deseci uzvanika i kamera potvrdili su moju prisutnost u dvorani.",
+          "Mapa podzemnih prolaza pokazuje put do starog trezora ispod Kamenitih vrata."
         ]
       },
       {
         "id": "s2",
-        "name": "Petar Tomić",
-        "role": "Arhivist i voditelj smjene",
-        "avatar": "man1",
-        "color": "#ef4444",
-        "initial": "Bio sam u svom uredu u prizemlju od 14:00 i sređivao popis novih knjiga. Nisam se ni penjao na kat gdje su rijetki rukopisi.",
+        "name": "Mladen Horvat",
+        "role": "Zaštitar",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Čuvao sam glavni ulaz u prizemlju. Nitko izvana nije ušao u zgradu nakon 19:00.",
         "clues": [
-          "Da, rezervni ključ stoji u mojoj ladici, ali nitko nije ulazio u moj ured dok sam bio tamo.",
-          "Crvenu tintu koristim za ovjeru starih kartica, vjerojatno mi je ostala na prstima još od jutra."
+          "Kradljivac je netko od osoblja ili uzvanika koji su već bili unutra.",
+          "Ne diram fotokopirne strojeve."
         ]
       },
       {
         "id": "s3",
-        "name": "Lovro Barišić",
+        "name": "Sanja Perić",
+        "role": "Novinarka",
+        "avatar": "woman2",
+        "color": "#3b82f6",
+        "initial": "Snimala sam govor u dvorani i radila bilješke na mobitelu.",
+        "clues": [
+          "Vidjela sam Branka kako u 19:18 izlazi iz hodnika s vitrinom.",
+          "Na mojim rukama nema nikakvog praha."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Branko Vukić",
+        "role": "Domar vijećnice",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Bio sam u podrumu i pazio na grijanje. Nisam se ni penjao na kat.",
+        "clues": [
+          "Prije prijema mijenjao sam toner u uredu na katu i zaprljao prste crnim prahom.",
+          "Imam glavni ključ koji otvara i tu izložbenu vitrinu."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 14,
+    "title": "Tajna pošiljka na Dolcu",
+    "story": "U rano jutro na tržnici Dolac u sanduku s jabukama pronađena je šifrirana bilježnica s popisom kupaca ukradenih umjetnina. Netko ju je sakrio neposredno prije dolaska inspekcije.",
+    "culprit": "s3",
+    "explanation": "Mirko je tvrdio da nije bio blizu voćarskog dijela tržnice, no UV skener je na koricama bilježnice otkrio tragove riblje krljušti i soli iz ribarnice gdje on radi.",
+    "hints": [
+      {
+        "title": "UV trag na bilježnici",
+        "text": "Na kožnom uvezu bilježnice pronađeni su tragovi morske soli i sitne krljušti srdele."
+      },
+      {
+        "title": "Skrivanje paketa",
+        "text": "Bilježnica je gurnuta u sanduk oko 06:15 prije otvaranja štandova."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Kata Babić",
+        "role": "Prodavačica jabuka",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Došla sam na svoj štand u 06:30 i pri slaganju gajbi odmah našla crnu bilježnicu.",
+        "clues": [
+          "Odmah sam je predala komunalnom redaru.",
+          "Radim samo s voćem iz svog voćnjaka."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Stjepan Kralj",
+        "role": "Dostavljač peciva",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Istovario sam kruh u pekaru na rubu tržnice u 06:10 i odmah otišao dalje.",
+        "clues": [
+          "Na mojoj odjeći ima samo tragova brašna.",
+          "Vidio sam muškarca u bijeloj gumenoj pregači kako se penje iz smjera ribarnice."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Mirko Šarić",
+        "role": "Prodavač u ribarnici",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Čistio sam ribu dolje u ribarnici od 05:30. Nisam se uopće penjao na gornji plato tržnice.",
+        "clues": [
+          "Na mojim rukama i pregači nalaze se tragovi soli i krljušti srdele.",
+          "Kurir 'Arhitekata' mi je rekao da sakrijem bilježnicu u prvu praznu gajbu ako vidim policiju."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Ivana Horvat",
+        "role": "Cvjećarica",
+        "avatar": "woman1",
+        "color": "#3b82f6",
+        "initial": "Složila sam cvijeće na stubama kod Splavnice u 06:15.",
+        "clues": [
+          "Nisam prilazila štandovima s voćem.",
+          "Primijetila sam da je Mirko bio jako nervozan kad je vidio policijski auto."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 15,
+    "title": "Sabotaža na uspinjači",
+    "story": "Zagrebačka uspinjača iznenada je stala na pola puta jer je netko u upravljačnicu ubacio metalni novčić u pogonski prekidač kako bi zadržao kurira u kabini.",
+    "culprit": "s2",
+    "explanation": "Nika je tvrdila da nije bila u blizini upravljačkog pulta, no UV skener je na novčiću otkrio tragove kreme za ruke s mirisom badema kakvu ona koristi.",
+    "hints": [
+      {
+        "title": "UV analiza novčića",
+        "text": "Na metalnom novčiću pronađen je trag hidratantne kreme s uljem slatkog badema."
+      },
+      {
+        "title": "Prekid vožnje",
+        "text": "Uspinjača je zaustavljena u 15:10 na gornjoj postaji."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Zvonko Kovač",
+        "role": "Strojovođa uspinjače",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Okrenuo sam se na deset sekundi da pogledam kartu grada za jednog turista, a prekidač je zaiskrio.",
+        "clues": [
+          "Nosim pamučne radne rukavice tijekom cijele smjene.",
+          "U kabini se nalazio čovjek s kožnom aktovkom."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Nika Jurić",
+        "role": "Turistička pratiteljica",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Stajala sam uz ogradu vidikovca i čekala sljedeću vožnju. Ne koristim nikakve kreme.",
+        "clues": [
+          "U mojoj torbici nalazi se krema za ruke s uljem badema.",
+          "Dobila sam zadatak zaustaviti uspinjaču dok moji suradnici ne dočekaju kurira na dnu."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Tomislav Babić",
+        "role": "Prodavač karata",
+        "avatar": "man1",
+        "color": "#10b981",
+        "initial": "Bio sam u kabini za prodaju karata na donjoj postaji u Tomićevoj.",
+        "clues": [
+          "Nisam mogao biti na gornjoj postaji u 15:10.",
+          "Vidio sam dva muškarca u crnim kaputima kako čekaju na izlazu."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Maja Horvat",
+        "role": "Fotografkinja",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Slikala sam kulu Lotrščak s vanjske strane šetališta.",
+        "clues": [
+          "Moje fotografije imaju točno vrijeme snimanja u 15:10.",
+          "Vidjela sam Niku kako se naginje kroz otvorena vrata gornje upravljačnice."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 16,
+    "title": "Krađa u Muzeju grada Zagreba",
+    "story": "Iz zbirke starih cehovskih predmeta nestao je srebrni pečatnjak zlatarskog ceha. Alarm se nije upalio jer je netko magnetom blokirao kontakt na vitrini.",
+    "culprit": "s4",
+    "explanation": "Goran je tvrdio da nije bio u toj dvorani i da nema nikakav magnet, no UV skener je na njegovoj jakni otkrio metalnu prašinu kakva se lijepi za jake neodimijske magnete.",
+    "hints": [
+      {
+        "title": "Trag na staklu vitrine",
+        "text": "Uz gornji rub vitrine pronađene su ogrebotine od snažnog neodimijskog magneta i tragovi željezne prašine."
+      },
+      {
+        "title": "Vrijeme krađe",
+        "text": "Pečatnjak je nestao u 16:20 neposredno prije zatvaranja muzeja."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Dr. Vedrana Šimić",
+        "role": "Kustosica",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Bila sam u arhivu na drugom katu i pripremala izložbu o starom Zagrebu.",
+        "clues": [
+          "Taj pečatnjak otvara tajni pretinac u jednoj od gradskih palača.",
+          "Kamera na stubištu potvrđuje da nisam silazila u prizemlje."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Ivan Kovač",
+        "role": "Čuvar dvorane",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "U 16:20 otišao sam otključati izlazna vrata za zadnje posjetitelje.",
+        "clues": [
+          "Sustav nije javio nikakav alarm jer je magnet držao senzor zatvorenim.",
+          "Primijetio sam da je Goran ostao zadnji u dvorani."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Lucija Babić",
+        "role": "Restauratorica metala",
+        "avatar": "woman2",
+        "color": "#3b82f6",
+        "initial": "Završila sam smjenu u 15:30 i otišla kući.",
+        "clues": [
+          "Moj odlazak je zabilježen na porti u 15:32.",
+          "Ne koristim jake magnete pri restauraciji srebra."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Goran Horvat",
+        "role": "Posjetitelj",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Razgledavao sam maketu grada u prizemlju i izašao u 16:25. Nemam nikakav magnet.",
+        "clues": [
+          "U mom džepu nalaze se dva jaka neodimijska magneta prekrivena sitnom željeznom prašinom.",
+          "Angažiran sam da nabavim pečatnjak za 'Arhitekta'."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 17,
+    "title": "Nestali spis u Knjižnici na Starčevićevom trgu",
+    "story": "Iz rijetke zbirke Gradske knjižnice istrgnuta je stranica iz kronike iz 17. stoljeća na kojoj je nacrtan tlocrt tajne kripte. Na stolu je ostao trag zelene tinte.",
+    "culprit": "s1",
+    "explanation": "Klara je tvrdila da je pisala samo grafitnom olovkom, no UV skener je na njezinom kažiprstu otkrio mrlju smaragdno-zelene tinte identične onoj na stolu.",
+    "hints": [
+      {
+        "title": "UV analiza mrlje na stolu",
+        "text": "Na rubu drvenog stola nalazi se svježa kapljica smaragdno-zelene tinte iz kemijske olovke."
+      },
+      {
+        "title": "Korištenje knjige",
+        "text": "Knjiga je bila izdana na čitanje između 11:00 i 12:30."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Klara Novak",
+        "role": "Istraživačica arhitekture",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Proučavala sam tu kroniku u 11:15, ali sam je vratila cijelu. Koristim isključivo grafitnu olovku.",
+        "clues": [
+          "Na mom desnom kažiprstu nalazi se mrlja zelene tinte.",
+          "Tlocrt kripte pokazuje gdje se nalazi skriveno spremište 'Arhitekata'."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Dario Babić",
+        "role": "Knjižničar u čitaonici",
+        "avatar": "man1",
+        "color": "#10b981",
+        "initial": "Preuzeo sam knjigu u 12:30 i tek pri spremanju u trezor vidio da nedostaje 48. stranica.",
+        "clues": [
+          "U čitaonici koristimo isključivo plave kemijske olovke.",
+          "Klara je sjedila za stolom broj 4 gdje je pronađena mrlja."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Filip Horvat",
         "role": "Student povijesti",
         "avatar": "man2",
-        "color": "#f59e0b",
-        "initial": "Proučavao sam stare novine u velikoj čitaonici cijelo popodne. Onaj odjel s rijetkim knjigama je bio zaključan kad sam prošao pokraj njega.",
+        "color": "#3b82f6",
+        "initial": "Sjedio sam za susjednim stolom i učio za ispit iz latinskog.",
         "clues": [
-          "Sjedio sam točno ispred pulta za posudbu, kolega za susjednim stolom može potvrditi da nisam odlazio.",
-          "Nemam pojma gdje se uopće nalaze uredi zaposlenika niti rezervni ključevi."
+          "Vidio sam Klaru kako pažljivo savija papir i sprema ga u fascikl.",
+          "Nisam ni dotaknuo tu kroniku."
         ]
       },
       {
         "id": "s4",
-        "name": "Ana Lončar",
-        "role": "Knjigoveža i restauratorica",
+        "name": "Vesna Kovač",
+        "role": "Restauratorica papira",
         "avatar": "woman2",
-        "color": "#10b981",
-        "initial": "Radila sam u podrumskoj radionici na uvezu časopisa. Taj rukopis sam ionako prošli tjedan imala na svom stolu i mogla sam ga uzeti tada da sam htjela.",
-        "clues": [
-          "U 14:15 zvala sam dostavljača ljepila sa fiksnog telefona u radionici, poziv je trajao osam minuta.",
-          "U radionici koristim isključivo bezbojno ljepilo i konac, nikakvu crvenu tintu."
-        ]
-      }
-    ]
-  },
-  {
-    "day": 6,
-    "date": "06.12.2026.",
-    "title": "Nestanak tartufa iz restorana u Motovunu",
-    "story": "Uoči svečane gala večere u poznatom istarskom restoranu, iz zaključane rashladne vitrine u podrumu nestao je kapitalni bijeli tartuf težak gotovo kilogram. Vitrina nije obijena, a digitalni termometar zabilježio je nagli porast temperature u 17:42 kada su vratašca bila otvorena trideset sekundi.",
-    "culprit": "s4",
-    "explanation": "Rezervni ključ rashladne vitrine bio je skriven u kutiji sa začinima u kuhinji, a na unutarnjoj ručki vitrine ostao je trag plave flomaster tinte za označavanje vakuumiranih vrećica. Jedino je Karlo u 17:42 bio sam u kuhinji i jedini koristi taj vodootporni plavi marker.",
-    "hints": [
-      {
-        "title": "Zapis termometra",
-        "text": "Vratašca rashladne vitrine otvorena su u 17:42, a na unutarnjoj ručki ostao je trag plavog vodootpornog markera."
-      },
-      {
-        "title": "Pristup podrumu",
-        "text": "Vrata podruma iz dvorišta bila su zaključana iznutra zasunom, što znači da je počinitelj došao stubištem iz kuhinje."
-      },
-      {
-        "title": "Rezervni ključ",
-        "text": "Vlasnik uvijek nosi glavni ključ oko vrata, dok rezervni stoji u limenci za šafran na kuhinjskoj polici."
-      }
-    ],
-    "suspects": [
-      {
-        "id": "s1",
-        "name": "Marko Bernobić",
-        "role": "Vlasnik i glavni kuhar",
-        "avatar": "man1",
-        "color": "#38bdf8",
-        "initial": "Od 17:30 do 18:00 bio sam na terasi s novinarima i davao intervju o večerašnjem jelovniku. Moj ključ vitrine cijelo je vrijeme bio na lančiću oko mog vrata.",
-        "clues": [
-          "Snimatelj lokalne televizije snimio je cijeli intervju bez prekida od 17:28 do 18:02.",
-          "Za rezervni ključ u limenci sa šafranom znaju samo ljudi koji rade u kuhinji."
-        ]
-      },
-      {
-        "id": "s2",
-        "name": "Sara Božić",
-        "role": "Sommelierka",
-        "avatar": "woman1",
         "color": "#f59e0b",
-        "initial": "Sišla sam u vinski podrum oko 17:15 po tri sanduka malvazije, ali rashladna vitrina s tartufima tada je bila zaključana i tartuf je bio unutra.",
+        "initial": "Radila sam u radionici u podrumu cijelo prijepodne.",
         "clues": [
-          "U 17:40 već sam bila u sali i brisala čaše za stolom broj četiri, vidjela su me dva konobara.",
-          "U podrumu imam svoj ključ samo za vinski stalak, nikad ne diram kuhinjske zalihe."
-        ]
-      },
-      {
-        "id": "s3",
-        "name": "Ivan Cukon",
-        "role": "Dobavljač tartufa",
-        "avatar": "man2",
-        "color": "#10b981",
-        "initial": "Tartuf sam predao vlasniku još u podne, dobio isplatu i otišao kući u Buzet. Zašto bih krao robu za koju sam već pošteno plaćen?",
-        "clues": [
-          "U 17:45 plaćao sam gorivo karticom na benzinskoj postaji u Buzetu, imam račun.",
-          "Nikad nisam ni silazio u podrum ovog restorana, robu uvijek predajem na stražnjem ulazu."
-        ]
-      },
-      {
-        "id": "s4",
-        "name": "Karlo Meden",
-        "role": "Pomoćni kuhar",
-        "avatar": "man2",
-        "color": "#ef4444",
-        "initial": "Bio sam u kuhinji i pripremao umake, a u 17:40 sam nakratko izašao na dvorište baciti kartonske kutije. Nisam silazio u podrum.",
-        "clues": [
-          "Plavi vodootporni marker nosim u džepu pregače jer njime pišem datume na vrećice za sous-vide.",
-          "Znao sam da u limenci sa šafranom stoji neki ključ, ali nisam znao od čega je."
+          "Stranica je izrezana vrlo oštrim skalpelom.",
+          "Nisam ulazila u čitaonicu cijeli dan."
         ]
       }
     ]
   },
   {
-    "day": 7,
-    "date": "07.12.2026.",
-    "title": "Zamjena pehara u veslačkom klubu",
-    "story": "Uoči svečane dodjele nagrada na Jarunu otkriveno je da je u staklenoj vitrini u klupskom salonu pravi srebrni prijelazni pehar zamijenjen jeftinom posrebrenom replikom. Salon je bio prazan samo deset minuta između 19:05 i 19:15 dok je trajao sastanak uprave u susjednoj prostoriji, a na postolju pehara ostao je trag bijelog praha.",
-    "culprit": "s1",
-    "explanation": "Bijeli prah na postolju je magnezij za ruke kakav koriste gimnastičari i veslači na ergometru. Budući da je brava vitrine bila otključana, jedino je Lana između 19:05 i 19:15 prošla pokraj salona na putu iz teretane s magnezijem na rukama.",
-    "hints": [
-      {
-        "title": "Trag na postolju",
-        "text": "Na drvenom postolju u vitrini pronađeni su sitni tragovi bijelog magnezijevog karbonata za sušenje dlanova."
-      },
-      {
-        "title": "Stanje vitrine",
-        "text": "Klupska vitrina nije bila zaključana jer se pokvarila bravica, ali teški srebrni pehar teži gotovo četiri kilograma."
-      },
-      {
-        "title": "Hodnik ispred salona",
-        "text": "Na svježe opranom podu hodnika zabilježeni su otisci sportskih tenisica s ravnim potplatom iz smjera teretane."
-      }
-    ],
-    "suspects": [
-      {
-        "id": "s1",
-        "name": "Lana Rukavina",
-        "role": "Veslačica i trenerica juniora",
-        "avatar": "woman1",
-        "color": "#ef4444",
-        "initial": "Do 19:10 vježbala sam na ergometru u teretani, a zatim sam prošla kroz hodnik do svlačionice. Nisam ni ulazila u klupski salon.",
-        "clues": [
-          "Koristim magnezij u prahu kad radim duge serije na ergometru da mi drška ne klizi iz ruku.",
-          "Moja velika sportska torba je uvijek sa mnom kad idem iz teretane prema parkiralištu."
-        ]
-      },
-      {
-        "id": "s2",
-        "name": "Damir Horvat",
-        "role": "Tajnik kluba",
-        "avatar": "man1",
-        "color": "#38bdf8",
-        "initial": "Od 19:00 do 19:30 vodio sam zapisnik na sastanku uprave u susjednoj sobi. Svi članovi odbora mogu potvrditi da nisam izašao ni na sekundu.",
-        "clues": [
-          "Zapisnik sam tipkao izravno na laptopu, vidi se vremenska oznaka svake izmjene dokumenta.",
-          "Ja sam taj pehar osobno polirao u 18:45 i tada je sigurno bio original."
-        ]
-      },
-      {
-        "id": "s3",
-        "name": "Krešimir Varga",
-        "role": "Domar kluba",
-        "avatar": "man2",
-        "color": "#f59e0b",
-        "initial": "U 19:00 sam oprao pod u hodniku i otišao u kotlovnicu u podrumu provjeriti tlak grijanja. Nosio sam gumene radne čizme.",
-        "clues": [
-          "U kotlovnici sam ostao sve do 19:25 jer sam odzračivao radijatore.",
-          "Nikad ne koristim sportski magnezij, ruke su mi bile masne od ventila u kotlovnici."
-        ]
-      },
-      {
-        "id": "s4",
-        "name": "Petra Milić",
-        "role": "Novinarka sportskog portala",
-        "avatar": "woman2",
-        "color": "#10b981",
-        "initial": "Došla sam u klub tek u 19:20 i čekala u predvorju da završi sastanak uprave. Kad sam ušla u salon fotografirati pehar, odmah sam vidjela da je mutan.",
-        "clues": [
-          "Na porti sam se upisala u knjigu posjetitelja točno u 19:20, zaštitar je upisao vrijeme.",
-          "Sa sobom sam imala samo malu torbicu za fotoaparat, u nju ne bi stala ni šalica, a kamoli veliki pehar."
-        ]
-      }
-    ]
-  },
-  {
-    "day": 8,
-    "date": "08.12.2026.",
-    "title": "Izbrisani nacrti u arhitektonskom studiju",
-    "story": "Ujutro je u zagrebačkom arhitektonskom uredu otkriveno da su s lokalnog poslužitelja trajno izbrisani natječajni 3D nacrti novog kulturnog centra, i to s računala glavnog partnera u 21:14. Ured je nakon 20:00 bio zaključan, a sustav ulaznih kartica zabilježio je samo jedan ulazak u zgradu te večeri.",
+    "month": 12,
+    "day": 18,
+    "title": "Incident na klizalištu Šalata",
+    "story": "Tijekom večernjeg treninga iz svlačionice je ukradena torba s nacrtima obnove stare gradske vijećnice u kojoj se skrivaju šifre za trezor. Na klupi je ostao trag pudera za ruke.",
     "culprit": "s3",
-    "explanation": "Iako je računalo bilo otključano, datoteke su obrisane naredbom iz terminala, a pokraj tipkovnice ostao je trag pepela od cigarete i miris mentola. Vedran je ušao u ured u 21:05 svojom karticom pod izlikom da je zaboravio punjač i jedini puši cigarete s mentolom.",
+    "explanation": "Luka je tvrdio da nije ulazio u svlačionicu i da se bavi samo brzim klizanjem, no UV lampa je na bravi torbe otkrila gimnastičku magneziju kakvu on koristi za utege.",
     "hints": [
       {
-        "title": "Trag na stolu glavnog partnera",
-        "text": "Pokraj tipkovnice pronađena je mrvica pepela s mirisom mentola, iako u cijelom uredu nitko ne puši za stolom."
+        "title": "UV trag na bravi ormarića",
+        "text": "Na ručki ormarića pronađen je bijeli prah magnezijevog karbonata koji koriste dizači utega."
       },
       {
-        "title": "Evidencija ulaznih kartica",
-        "text": "Čitač na glavnim vratima ureda zabilježio je ulazak karticom #04 u 21:05 i izlazak u 21:18."
-      },
-      {
-        "title": "Način brisanja",
-        "text": "Nacrti nisu bačeni u koš za smeće, već su trajno uklonjeni putem sistemskog terminala, što zahtijeva napredno znanje rada na računalu."
+        "title": "Vrijeme krađe",
+        "text": "Torba je nestala u 20:15 dok su svi bili na ledu."
       }
     ],
     "suspects": [
       {
         "id": "s1",
-        "name": "Zrinka Pavić",
-        "role": "Glavna arhitektica i partnerica",
-        "avatar": "woman1",
-        "color": "#38bdf8",
-        "initial": "Ured sam napustila u 19:50 i otišla izravno u kazalište s mužem. Priznajem da sam u žurbi zaboravila zaključati svoje računalo.",
+        "name": "Hrvoje Matić",
+        "role": "Arhitekt",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Ostavio sam torbu u ormariću u 19:45 prije nego što sam izašao na rekreacijsko klizanje.",
         "clues": [
-          "Imam digitalne ulaznice za predstavu koja je počela u 20:00, a nakon toga smo bili na večeri.",
-          "Nikad u životu nisam zapalila cigaretu, ne podnosim miris duhana."
+          "U nacrtima su označene tajne prostorije koje 'Arhitekt' želi prisvojiti.",
+          "Ne dizem utege i ne koristim magneziju."
         ]
       },
       {
         "id": "s2",
-        "name": "Mirjana Stipić",
-        "role": "Večernja spremačica",
-        "avatar": "woman2",
+        "name": "Tea Babić",
+        "role": "Blagajnica na Šalati",
+        "avatar": "woman1",
         "color": "#10b981",
-        "initial": "Moj je raspored čišćenja ovog kata od 18:00 do 19:30. U 21:14 već sam bila kod kuće na Trešnjevci.",
+        "initial": "Bila sam na ulazu i izdavala klizaljke gostima.",
         "clues": [
-          "Moja kartica ima broj #09 i na izlazu sam je prislonila točno u 19:32.",
-          "Ne znam ni upaliti ta njihova složena računala, brišem samo prašinu oko monitora."
+          "Nitko izvana nije prošao pokraj mene bez karte.",
+          "Vidjela sam Luku kako izlazi iz teretane prema svlačionicama."
         ]
       },
       {
         "id": "s3",
-        "name": "Vedran Kovač",
-        "role": "IT administrator i 3D modelar",
+        "name": "Luka Šarić",
+        "role": "Trener kondicije",
         "avatar": "man1",
         "color": "#ef4444",
-        "initial": "Vratio sam se u ured oko 21:05 jer sam na svom stolu u drugom dijelu sobe zaboravio punjač za laptop. Nisam prilazio Zrinkinom stolu.",
+        "initial": "Bio sam u teretani na katu cijelo vrijeme. Nisam silazio u svlačionice klizališta.",
         "clues": [
-          "Da, moja je kartica #04, ali bio sam unutra jedva desetak minuta i samo pokupio svoje stvari.",
-          "Pušim isključivo električne cigarete s mentolom, ali vani na ulici, nikad unutra."
+          "Na mojim dlanovima i trenirci nalaze se tragovi bijele magnezije iz teretane.",
+          "Dobio sam zadatak uzeti arhitektovu torbu dok je on na ledu."
         ]
       },
       {
         "id": "s4",
-        "name": "Toma Radić",
-        "role": "Mlađi projektant",
-        "avatar": "man2",
+        "name": "Maja Kovač",
+        "role": "Klizačica",
+        "avatar": "woman2",
         "color": "#f59e0b",
-        "initial": "Radio sam na tom projektu tri mjeseca i ostao sam u uredu do 20:00 kad smo svi zajedno izašli. Moja kartica uopće ne radi vikendom i navečer.",
+        "initial": "Klizala sam na ledu s Hrvojem od 19:50 do 20:30.",
         "clues": [
-          "Od 20:30 do ponoći igrao sam društvene igre s prijateljima, imamo i zajedničke fotografije.",
-          "Zašto bih obrisao vlastiti rad na kojem sam trebao dobiti prvi veliki bonus?"
+          "Hrvoje nijednom nije napustio led tijekom tog vremena.",
+          "Primijetila sam da vrata svlačionice nisu bila zaključana."
         ]
       }
     ]
   },
   {
-    "day": 9,
-    "date": "09.12.2026.",
-    "title": "Nestanak violine u koncertnoj dvorani",
-    "story": "Tijekom petnaestominutne stanke večernjeg koncerta u glazbenoj školi, iz garderobe solista na prvom katu nestala je vrijedna majstorska violina. Vrata garderobe nemaju bravu, a jedini pristup katu je preko glavnog stubišta koje nadzire portir, osim uskog teretnog dizala iza pozornice.",
+    "month": 12,
+    "day": 19,
+    "title": "Pljačka u antikvarijatu na Britancu",
+    "story": "Iz zaključane ladice antikvarijata na Britanskom trgu ukraden je stari kompas s ugraviranim koordinatama. Staklo izloga je čitavo, ali je na podu ostao trag crvene boje za cipele.",
     "culprit": "s2",
-    "explanation": "Portir potvrđuje da nitko sa strane nije prošao glavnim stubištem, a kutija od violine ne stane u običan ruksak. Jedino je Domagoj tijekom stanke koristio teretno dizalo iza pozornice kako bi prevezao stalak za note i pritom sakrio violinu u veliku torbu za stalke.",
+    "explanation": "Sanja je tvrdila da nosi samo crne čizme i da nije ulazila u stražnji dio lokala, no UV skener je na njezinim potplatima otkrio svježi trag crvenog laštila za kožu.",
     "hints": [
       {
-        "title": "Dnevnik teretnog dizala",
-        "text": "Teretno dizalo iza pozornice pokrenuto je tijekom stanke u 20:42 s prizemlja na prvi kat i natrag."
+        "title": "UV trag na parketu",
+        "text": "Pokraj radnog stola pronađen je otisak ženske cipele s tragom crvenog voska za poliranje kože."
       },
       {
-        "title": "Velika torba",
-        "text": "Violinu nije moguće iznijeti neprimjetno u ruci; potrebna je torba ili sanduk duljine najmanje 80 centimetara."
+        "title": "Nestanak kompasa",
+        "text": "Kompas je nestao u 12:15 tijekom gužve subotnjeg sajma."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Antun Horvat",
+        "role": "Vlasnik antikvarijata",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Razgovarao sam s kupcima ispred radnje na trgu u 12:15. Vrata su bila odškrinuta.",
+        "clues": [
+          "Kompas je pripadao graditelju tunela ispod Gornjeg grada.",
+          "Nosim stare smeđe cipele."
+        ]
       },
       {
-        "title": "Glavno stubište",
-        "text": "Portir je sjedio u podnožju glavnog stubišta cijelu stanku i nitko nije silazio s većim predmetom."
+        "id": "s2",
+        "name": "Sanja Kovačević",
+        "role": "Kolekcionarka",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Pogledala sam samo knjige na vanjskom štandu. Nikad ne nosim crvenu obuću.",
+        "clues": [
+          "Moje bordo gležnjače jutros su premazane svježim crvenim laštilom.",
+          "U 12:15 ušla sam unutra dok je vlasnik pričao s kupcima i uzela kompas za 'Arhitekta'."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Borna Jurić",
+        "role": "Prodavač slika",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Stajao sam na svom štandu tri metra dalje i slagao okvire.",
+        "clues": [
+          "Vidio sam Sanju kako ulazi u antikvarijat kad se Antun okrenuo.",
+          "Nosim gumene radne čizme."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Elena Babić",
+        "role": "Turistkinja",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Kupovala sam razglednice ispred radnje i pitala vlasnika za cijenu jednog sata.",
+        "clues": [
+          "Ja sam nenamjerno zadržala vlasnika ispred ulaza nekoliko minuta.",
+          "Nosim bijele platnene tenisice."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 20,
+    "title": "Tajni sastanak u hotelu Palace",
+    "story": "U knjižnici hotela Palace netko je zamijenio mapu s ugovorima o obnovi gradskih palača lažnim papirima. Pravi dokumenti otkrivaju identitet 'Arhitekta'.",
+    "culprit": "s4",
+    "explanation": "Marko je tvrdio da nije pio čaj i da nije dirao mapu, no UV skener je na rubu lažnih papira otkrio mrlju čaja od hibiskusa kakav je on naručio za susjednim stolom.",
+    "hints": [
+      {
+        "title": "UV analiza mrlje na papiru",
+        "text": "Na donjem kutu lažnog ugovora nalazi se osušena kapljica crvenog čaja od hibiskusa."
+      },
+      {
+        "title": "Zamjena mape",
+        "text": "Mapa je zamijenjena u 17:30 dok je vlasnik nakratko izašao na recepciju."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Odvjetnik Perić",
+        "role": "Pravni zastupnik",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Ostavio sam mapu na fotelji u 17:28 da preuzmem ključ sobe na recepciji.",
+        "clues": [
+          "U mapi je bio ugovor potpisan rukom 'Arhitekata'.",
+          "Pijem isključivo crnu kavu bez šećera."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Dijana Horvat",
+        "role": "Konobarica",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Poslužila sam čaj od hibiskusa gospodinu u plavom odijelu u 17:25.",
+        "clues": [
+          "Vidjela sam tog istog gosta kako se prebacuje na fotelju odvjetnika čim je ovaj izašao.",
+          "Nosim pamučne rukavice kad poslužujem u salonu."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Petra Kovač",
+        "role": "Recepcionerka",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Bila sam za pultom na recepciji i izdala karticu odvjetniku Periću u 17:30.",
+        "clues": [
+          "Nisam ulazila u knjižnicu hotela.",
+          "Primijetila sam da je gost u plavom odijelu brzo napustio hotel u 17:33."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Marko Šimić",
+        "role": "Poslovni posrednik",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Sjedio sam u predvorju i čitao novine. Nikad ne pijem voćne čajeve niti sam prilazio toj fotelji.",
+        "clues": [
+          "Na mom računu iz hotelskog bara piše '1x čaj od hibiskusa'.",
+          "Imao sam spremnu identičnu kožnu mapu s praznim papirima."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 21,
+    "title": "Krađa u Tehničkom muzeju",
+    "story": "Iz kabineta Nikole Tesle nestala je originalna bilježnica sa skicama prijenosa energije koju je 'Arhitekt' želio ugraditi u svoj sustav. Staklo vitrine nije razbijeno.",
+    "culprit": "s1",
+    "explanation": "Tin je tvrdio da nije bio u kabinetu i da nema ključ, no UV skener je na bravi otkrio tragove paste za lemljenje koju je koristio na radionici sat vremena ranije.",
+    "hints": [
+      {
+        "title": "UV trag na bravi vitrine",
+        "text": "Na metalu brave pronađen je trag kositrene paste za lemljenje elektronike."
+      },
+      {
+        "title": "Nestanak bilježnice",
+        "text": "Bilježnica je izvađena u 14:50 tijekom demonstracije Teslinog transformatora."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Tin Kovač",
+        "role": "Student elektrotehnike",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Bio sam samo u dvorištu muzeja. Nisam ni ušao u zgradu niti sam išta lemio danas.",
+        "clues": [
+          "Na mojim prstima nalaze se tragovi paste za lemljenje s jutarnje radionice.",
+          "Dobio sam novac da izvučem bilježnicu dok su svi gledali iskre u kabinetu."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Prof. Dario Babić",
+        "role": "Demonstrator pokusa",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Vodio sam demonstraciju pred trideset posjetitelja u 14:50.",
+        "clues": [
+          "Svi posjetitelji gledali su mene i transformator u mraku dvorane.",
+          "Bilježnica je bila u vitrini iza leđa publike."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Maja Horvat",
+        "role": "Vodičica muzeja",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Stajala sam uz prekidač rasvjete i pazila na sigurnost grupe.",
+        "clues": [
+          "Vidjela sam mladića kako se u mraku iskrada prema vitrini.",
+          "Moj ključ od vitrine nestao je iz ureda jutros."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Nataša Jurić",
+        "role": "Blagajnica",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Radila sam na glavnom ulazu i prodavala ulaznice.",
+        "clues": [
+          "Tin je ušao u muzej u 14:35, iako tvrdi da nije ulazio.",
+          "Izašao je užurbano u 14:53 s ruksakom na prsima."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 22,
+    "title": "Nestali ornament s katedrale",
+    "story": "S restauratorske skele ispred zagrebačke katedrale nestao je kameni grb s uklesanim simbolom koji označava ulaz u podzemni kaptolski tunel.",
+    "culprit": "s3",
+    "explanation": "Krešo je tvrdio da se boji visine i da nije prilazio skeli, no UV skener je na njegovim hlačama otkrio svježu kamenu prašinu vapnenca kakva se nalazi samo na trećoj razini skele.",
+    "hints": [
+      {
+        "title": "Analiza kamene prašine",
+        "text": "Na dasci skele pronađen je sitni prah bijelog litotamnijskog vapnenca i trag ulja za lance dizalice."
+      },
+      {
+        "title": "Spuštanje tereta",
+        "text": "Teretna dizalica na skeli pokrenuta je u 17:40 nakon odlaska radnika."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Stjepan Vukić",
+        "role": "Voditelj obnove",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Zaključao sam ogradu gradilišta u 17:00 i otišao na sastanak na Kaptol.",
+        "clues": [
+          "Samo četvero ljudi ima ključ lokota na ogradi skele.",
+          "Kameni grb težak je dvadeset kilograma i morao je biti spušten dizalicom."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Ivana Babić",
+        "role": "Konzervatorica",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Fotografirala sam kamene blokove u 15:00 i predala izvješće u uredu.",
+        "clues": [
+          "U 17:40 bila sam u tramvaju prema Novom Zagrebu.",
+          "Na tom grbu je uklesan grb starog graditelja Kaptola."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Krešo Horvat",
+        "role": "Pomoćni radnik",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Otišao sam kući u 16:45 jer se bojim visine i nikad se ne penjem na skelu.",
+        "clues": [
+          "Na mojim radnim hlačama nalazi se svježi bijeli prah vapnenca s treće razine skele.",
+          "Vratio sam se u 17:35 rezervnim ključem i spustio kamen za kupca."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Domagoj Kovač",
+        "role": "Čuvar gradilišta",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Otišao sam u pekarnicu preko puta u 17:35 po večeru na deset minuta.",
+        "clues": [
+          "Kad sam se vratio u 17:45, čuo sam zvuk dizalice kako se zaustavlja.",
+          "Vidio sam kombi kako odlazi prema Ribnjaku."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 23,
+    "title": "Trovanje punča na adventu",
+    "story": "Na dobrotvornom domjenku u Klovićevim dvorima pozlilo je donatoru koji je obećao financirati istragu protiv 'Arhitekata'. Netko je u njegovu šalicu punča ubacio tabletu za spavanje.",
+    "culprit": "s2",
+    "explanation": "Tea je tvrdila da nije prilazila stolu s punčem i da ne pije tople napitke, no UV skener je na kutiji tableta u njenoj torbi otkrio tragove cimeta i klinčića s kotlića za punč.",
+    "hints": [
+      {
+        "title": "UV trag na rubu kotlića",
+        "text": "Pokraj kotlića s punčem pronađen je trag bijelog praha smrvljene tablete i ulja naranče."
+      },
+      {
+        "title": "Posluživanje pića",
+        "text": "Šalica je predana donatoru u 20:40."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Bojan Kovač",
+        "role": "Ugostitelj",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Točio sam punč gostima od 19:00. Okrenuo sam se samo da uzmem nove šalice u 20:38.",
+        "clues": [
+          "Sve sastojke pripremio sam sam i probao punč prije početka.",
+          "Primijetio sam da je Tea stajala tik uz stol s pićem dok sam bio okrenut."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Tea Šarić",
+        "role": "Organizatorica domjenka",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Bila sam na pozornici i najavljivala aukciju. Nisam ni prišla stolu s punčem.",
+        "clues": [
+          "U mojoj torbici nalazi se kutija jakih tableta za spavanje s mrljom od cimeta.",
+          "Dobila sam prijetnju da moram zaustaviti donatora prije nego što potpiše ček."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Luka Babić",
+        "role": "Glazbenik",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Svirao sam gitaru na drugom kraju dvorišta od 20:15 do 21:00.",
+        "clues": [
+          "Cijela publika gledala je naš nastup.",
+          "Nisam pio punč prije svirke."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Sara Horvat",
+        "role": "Novinarka",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Razgovarala sam s donatorom minutu prije nego što je popio gutljaj.",
+        "clues": [
+          "Šalicu mu je donijela upravo Tea uz osmijeh.",
+          "Odmah sam pozvala pomoć kad mu se zavrtjelo."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 24,
+    "title": "Badnja večer u vili Tuškanac",
+    "story": "Tijekom obiteljske večere na Badnjak iz radne sobe nestala je oporuka i zlatni ključ trezora starog arhitekta. Struja je nakratko nestala u 21:00.",
+    "culprit": "s4",
+    "explanation": "Viktor je tvrdio da nije silazio u podrum do osigurača i da ne voli čokoladu, no UV skener je na sklopki osigurača otkrio tragove tamne čokolade s lješnjacima kakvu je on jeo.",
+    "hints": [
+      {
+        "title": "UV trag na kutiji osigurača",
+        "text": "Na ručki glavnog osigurača u podrumu pronađen je trag rastopljene tamne čokolade i praha lješnjaka."
+      },
+      {
+        "title": "Nestanak oporuke",
+        "text": "Sef u radnoj sobi otvoren je tijekom petominutnog mraka u 21:00."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Elena Kovač",
+        "role": "Kći domaćina",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Sjedila sam za klavirom u salonu i svirala božićne pjesme kad su se ugasila svjetla.",
+        "clues": [
+          "Svi gosti u salonu čuli su kako sviram do samog nestanka struje.",
+          "Zbog alergije ne jedem orašaste plodove ni lješnjake."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Marta Horvat",
+        "role": "Domaćica kuće",
+        "avatar": "woman2",
+        "color": "#3b82f6",
+        "initial": "Donosila sam kolače iz kuhinje kad je pao mrak. Odmah sam upalila svijeće.",
+        "clues": [
+          "Vidjela sam Viktora kako se penje iz podruma minutu nakon što se vratila struja.",
+          "Nisam znala šifru sefa u radnoj sobi."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Dario Novak",
+        "role": "Obiteljski odvjetnik",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Razgovarao sam s domaćinom uz kamin u dnevnom boravku cijelo vrijeme.",
+        "clues": [
+          "Domaćin je cijelo vrijeme bio pokraj mene dok je trajao mrak.",
+          "Oporuka je trebala zakladu ostaviti gradu, a ne rodbini."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Viktor Babić",
+        "role": "Nećak domaćina",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Bio sam na terasi i gledao snijeg. Ne jedem slatko i nemam pojma gdje su osigurači.",
+        "clues": [
+          "U mom džepu nalazi se omot pralina od tamne čokolade s lješnjacima.",
+          "Znao sam šifru sefa jer sam je vidio prošlog ljeta."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 25,
+    "title": "Božićna krađa u katedralnoj riznici",
+    "story": "Na sam Božić iz zaključane vitrine riznice nestao je srebrni relikvijar iz 15. stoljeća. Staklo je premazano sapunicom kako se ne bi čulo rezanje.",
+    "culprit": "s1",
+    "explanation": "Luka je tvrdio da nije bio u riznici i da nema nikakav alat, no UV skener je na njegovom kaputu otkrio tragove tekućeg sapuna s mirisom bora kakav je korišten na staklu.",
+    "hints": [
+      {
+        "title": "UV analiza stakla vitrine",
+        "text": "Uz rub izrezanog stakla pronađen je trag zelenog tekućeg sapuna s mirisom borovih iglica."
+      },
+      {
+        "title": "Vrijeme krađe",
+        "text": "Relikvijar je nestao u 11:30 tijekom svečane mise."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Luka Jurić",
+        "role": "Pomoćnik u sakristiji",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Cijelu misu bio sam uz oltar. Uostalom, nemam nikakav sapun ni rezač kod sebe.",
+        "clues": [
+          "Na rukavu mog kaputa nalazi se mrlja zelenog tekućeg sapuna od bora.",
+          "Dobio sam zadatak iznijeti relikvijar kroz sporedni izlaz dok traje propovijed."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Katarina Horvat",
+        "role": "Vodičica riznice",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Riznica je bila zatvorena za posjetitelje zbog blagdana. Zaključala sam je u 10:00.",
+        "clues": [
+          "Moj ključ je cijelo vrijeme bio kod mene kod kuće.",
+          "Samo sakristan i njegov pomoćnik imaju rezervni ključ."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Stjepan Kovač",
+        "role": "Orguljaš",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Svirao sam orgulje na koru od 10:30 do 12:15 bez prekida.",
+        "clues": [
+          "Cijela crkva čula je orgulje tijekom cijele mise.",
+          "Nisam silazio s kora do završetka."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Marija Babić",
+        "role": "Čistačica",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Danas nisam radila zbog Božića. Bila sam na misi u prvim redovima.",
+        "clues": [
+          "U mom ormariću za čišćenje stoji taj zeleni sapun od bora.",
+          "Vidjela sam Luku kako izlazi iz spremišta za čišćenje prije mise."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 26,
+    "title": "Bijeg preko savskog mosta",
+    "story": "Na Štefanje je policija zaustavila automobil na Savskom mostu i u prtljažniku našla prazan kovčeg za umjetnine. Vozač tvrdi da mu je netko podmetnuo kovčeg na parkiralištu.",
+    "culprit": "s3",
+    "explanation": "Filip je tvrdio da nije bio na parkiralištu i da ne poznaje vozača, no UV skener je na ručki kovčega otkrio tragove katrana s ceste koju je on popravljao tog jutra.",
+    "hints": [
+      {
+        "title": "UV trag na ručki kovčega",
+        "text": "Na metalnoj ručki pronađen je svježi bitumenski katran za krpanje asfalta."
+      },
+      {
+        "title": "Ubacivanje kovčega",
+        "text": "Kovčeg je stavljen u prtljažnik u 14:20 kod restorana uz Savu."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Damir Kovač",
+        "role": "Vozač automobila",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Bio sam na ručku u restoranu. Brava prtljažnika mi je pokvarena i ne zaključava se.",
+        "clues": [
+          "Nisam imao pojma da je kovčeg unutra dok me policija nije zaustavila.",
+          "Radim kao knjigovođa i nemam doticaja s asfaltom."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Ivana Šimić",
+        "role": "Konobarica restorana",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Posluživala sam goste u dvorani cijelo popodne. Nisam izlazila na parkiralište.",
+        "clues": [
+          "Damir je sjedio u restoranu od 13:30 do 14:35.",
+          "Vidjela sam radnika u narančastom prsluku kako se mota oko auta."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Filip Babić",
+        "role": "Radnik cestarske službe",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Popravljao sam rupe na cesti sto metara dalje. Nisam prilazio parkiralištu restorana.",
+        "clues": [
+          "Moje rukavice i čizme prekrivene su svježim katranom.",
+          "Dobio sam zadatak prebaciti kovčeg u prtljažnik kako bi ga prevezli preko rijeke."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Petra Horvat",
+        "role": "Šetačica uz nasip",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Šetala sam psa uz savski nasip i vidjela čovjeka s radnim prslukom kako nosi crni kovčeg.",
+        "clues": [
+          "Ubacio ga je u prtljažnik srebrnog auta u 14:20 i brzo se vratio prema kamionu cestarima.",
+          "Odmah sam dojavila policiji opis vozila."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 27,
+    "title": "Nestali dnevnik u hotelu Esplanade",
+    "story": "Iz sefa u sobi gosta koji istražuje 'Arhitekta' nestao je kožni rokovnik s bilješkama. Sef je otvoren glavnom karticom uprave.",
+    "culprit": "s2",
+    "explanation": "Nina je tvrdila da nije izlazila iz ureda uprave, no UV skener je na tipkovnici sefa otkrio tragove kreme od nevena kakvu ona koristi.",
+    "hints": [
+      {
+        "title": "UV trag na tipkama sefa",
+        "text": "Na brojevima 4 i 9 pronađen je trag masne biljne kreme od nevena."
+      },
+      {
+        "title": "Ulazak u sobu",
+        "text": "Soba je otvorena glavnom karticom u 16:05."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Goran Matić",
+        "role": "Gost hotela",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Bio sam u sauni od 15:30 do 16:30. Kad sam se vratio u sobu, rokovnik je nestao.",
+        "clues": [
+          "U rokovniku su bili dokazi da 'Arhitekt' i vođa 'Sive mreže' surađuju.",
+          "Ne koristim nikakve biljne kreme."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Nina Horvat",
+        "role": "Pomoćnica direktora",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Cijelo popodne sam pisala izvješća u uredu. Glavna kartica je stalno u ladici.",
+        "clues": [
+          "Na mom stolu stoji kutijica masti od nevena za ruke.",
+          "Uzela sam karticu u 16:00 i izvadila rokovnik po nalogu naručitelja."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Luka Kovač",
+        "role": "Nosač prtljage",
+        "avatar": "man1",
+        "color": "#10b981",
+        "initial": "Bio sam u predvorju i dočekivao nove goste cijelo poslijepodne.",
+        "clues": [
+          "Nemam pristup glavnoj kartici uprave.",
+          "Vidio sam Ninu kako izlazi iz lifta s 3. kata u 16:10."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Mirjana Babić",
+        "role": "Sobarica",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Pospremila sam taj kat još u 11:00 ujutro.",
+        "clues": [
+          "Moja kartica otvara samo vrata soba, ali ne i elektroničke sefove.",
+          "Nosim zaštitne rukavice tijekom cijele smjene."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 28,
+    "title": "Sabotaža u tiskari plakata",
+    "story": "Uoči novogodišnje izložbe o starom Zagrebu netko je uništio sve plakate prolivši crnu tintu po stroju. Na jednom plakatu nacrtan je znak šestara i kvadrata — potpis 'Arhitekata'.",
+    "culprit": "s4",
+    "explanation": "Borna je tvrdio da nije bio u pogonu i da ne pije kavu iz automata, no UV skener je na boci tinte otkrio tragove šećera i mlijeka u prahu s njegovih dlanova.",
+    "hints": [
+      {
+        "title": "UV trag na boci tinte",
+        "text": "Na plastičnom čepu boce s crnom tintom pronađeni su tragovi karameliziranog šećera i mlijeka u prahu."
+      },
+      {
+        "title": "Vrijeme prolijevanja",
+        "text": "Tinta je prolivena u 18:50 nakon odlaska voditelja smjene."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Klara Babić",
+        "role": "Dizajnerica izložbe",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Otišla sam iz tiskare u 18:30 kad su probni plakati bili savršeni.",
+        "clues": [
+          "Na tim plakatima bila je karta koja otkriva tajni prolaz ispod Zrinjevca.",
+          "Pijem samo vodu iz bočice."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Željko Horvat",
+        "role": "Voditelj tiska",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Završio sam smjenu u 18:45 i zaključao pogon. Ostao je samo noćni čuvar.",
+        "clues": [
+          "Plakati su bili posloženi i spremni za isporuku.",
+          "Ne koristim automat za kavu."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Sara Kovač",
+        "role": "Knjigoveža",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Radila sam u susjednoj hali na uvezivanju kataloga do 19:15.",
+        "clues": [
+          "Čula sam lupanje vrata iz pogona u 18:50.",
+          "Vidjela sam Bornu kako baca praznu čašu iz automata u koš."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Borna Jurić",
+        "role": "Noćni čuvar tiskare",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Sjedio sam na porti od 18:45 i nisam ni ušao u pogon. Nikad ne pijem kavu iz automata.",
+        "clues": [
+          "Na mom stolu stoji napola popijena slatka kava s mlijekom iz automata.",
+          "Dobio sam novac da uništim karte na plakatima i nacrtam upozorenje."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 29,
+    "title": "Klopka u vili na Pantovčaku",
+    "story": "Istražitelji su ušli u napuštenu vilu na Pantovčaku za koju se sumnja da je skrovište 'Arhitekata', ali su dokumenti iz sefa netom spaljeni u kaminu. Ostao je samo komadić nagorenog papira.",
+    "culprit": "s1",
+    "explanation": "Dora je tvrdila da nije bila u vili i da se boji vatre, no UV skener je na njezinom kaputu otkrio tragove tekućine za potpalu roštilja kakvom su papiri zapaljeni.",
+    "hints": [
+      {
+        "title": "UV analiza pepela u kaminu",
+        "text": "Papiri su poliveni parafinskom tekućinom za potpalu vatre kako bi izgorjeli u nekoliko sekundi."
+      },
+      {
+        "title": "Vrijeme požara",
+        "text": "Dim iz dimnjaka primijećen je u 20:10, pet minuta prije dolaska policije."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Dora Šimić",
+        "role": "Agentica za nekretnine",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Bila sam u uredu u centru grada cijelu večer. Uostalom, užasno se bojim vatre i šibica.",
+        "clues": [
+          "Na mojim rukavicama i kaputu nalaze se kapljice parafinske tekućine za potpalu.",
+          "Ja sam vodila prodaju te vile i dobila nalog da spalim ugovore prije pretresa."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Mislav Kovač",
+        "role": "Susjed iz ulice",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Šetao sam psa u 20:10 i vidio ženu kako izlazi iz dvorišta vile i sjeda u crveni auto.",
+        "clues": [
+          "Odmah sam nazvao policiju kad sam vidio gusti crni dim iz dimnjaka.",
+          "Nisam ulazio u dvorište."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Ivan Babić",
+        "role": "Vrtlar",
+        "avatar": "man1",
+        "color": "#10b981",
+        "initial": "Održavam vrt jednom mjesečno, zadnji put sam bio tamo prije dva tjedna.",
+        "clues": [
+          "Nemam ključ same kuće, samo ulaznih vrata dvorišta.",
+          "Dora jedina ima ključeve od unutrašnjosti vile."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Petra Horvat",
+        "role": "Procjeniteljica",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Pregledala sam vilu još prošli tjedan i tada su u sefu bile stare građevinske mape.",
+        "clues": [
+          "Dora me zamolila da ne spominjem taj sef u službenom izvješću.",
+          "U 20:10 bila sam na večeri s obitelji."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 30,
+    "title": "Tajni trezor ispod Kamenitih vrata",
+    "story": "U kasnim večernjim satima netko je pokušao otvoriti staru željeznu rešetku u prolazu kod Kamenitih vrata pomoću ukradenog cehovskog pečatnjaka.",
+    "culprit": "s3",
+    "explanation": "Tomislav je tvrdio da nije bio na Gornjem gradu i da nema nikakav alat, no UV skener je na bravi rešetke otkrio tragove ulja za podmazivanje bicikla i plavu boju s njegovog ruksaka.",
+    "hints": [
+      {
+        "title": "UV trag na željeznoj rešetki",
+        "text": "Na bravi je ostao trag teflonskog ulja za lance i ogrebotina plave vodootporne tkanine."
+      },
+      {
+        "title": "Vrijeme pokušaja provale",
+        "text": "Zveckanje metala čulo se u 22:15."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Marija Kovač",
+        "role": "Prodavačica svijeća",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Zatvorila sam štand u 20:00 i otišla kući na Trešnjevku.",
+        "clues": [
+          "Moja susjeda može potvrditi da sam bila kod kuće cijelu večer.",
+          "Znam da se iza te rešetke nalazi stari tunel prema Kaptolu."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Franjo Horvat",
+        "role": "Noćni redar",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Čuo sam metalni zvuk u 22:15 i potrčao prema prolazu, ali je osoba već pobjegla niz Radićevu.",
+        "clues": [
+          "Vidio sam da nosi plavi sportski ruksak na leđima.",
+          "U bravi je ostao zaglavljen komadić voštanog otiska."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Tomislav Jurić",
+        "role": "Dostavljač",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Završio sam dostave u 21:00 i otišao spavati. Nemam nikakav ruksak.",
+        "clues": [
+          "U mom hodniku stoji plavi ruksak s ogrebotinom i tragom hrđe s rešetke.",
+          "Pokušao sam otvoriti prolaz kako bih preuzeo pošiljku za 'Arhitekte'."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Lucija Babić",
+        "role": "Stanarka iz Radićeve",
+        "avatar": "woman1",
+        "color": "#f59e0b",
+        "initial": "Gledala sam kroz prozor u 22:16 i vidjela mladića kako juri niz ulicu na biciklu.",
+        "clues": [
+          "Imao je plavi ruksak i skrenuo prema Trgu bana Jelačića.",
+          "Odmah sam javila policiji."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 12,
+    "day": 31,
+    "title": "Silvestarsko razotkrivanje 'Arhitekta'",
+    "story": "Na Staru godinu u tornju Lotrščak okuplja se četvero ljudi koji su vodili tajne operacije u prosincu. Jedan od njih je tajanstveni 'Arhitekt' koji priprema predaju ukradenih relikvija 'Sivoj mreži' u siječnju.",
+    "culprit": "s2",
+    "explanation": "Dr. Vedran je tvrdio da nikad nije bio u podzemnim tunelima i da ne koristi tintu za crtanje, no UV skener je na njegovom štapu otkrio vapnenac iz tunela i srebrnu tintu za tehničke nacrte.",
+    "hints": [
+      {
+        "title": "UV analiza nacrta na stolu",
+        "text": "Na pergamentu s planom tunela nalazi se potpis 'Arhitekt' ispisan rijetkom srebrnom arhitektonskom tintom."
+      },
+      {
+        "title": "Sastanak prije ponoći",
+        "text": "Dogovor o predaji blaga 'Sivoj mreži' zakazan je za 23:30 na vrhu kule."
       }
     ],
     "suspects": [
       {
         "id": "s1",
         "name": "Helena Kralj",
-        "role": "Klavirska pratnja",
+        "role": "Vlasnica galerija",
         "avatar": "woman1",
-        "color": "#38bdf8",
-        "initial": "Cijelu stanku provela sam u dvorani za klavirom i vježbala teški prijelaz iz drugog stavka pred publikom u prvim redovima.",
+        "color": "#a855f7",
+        "initial": "Došla sam otkupiti predmete, ali vođu operacije nikad nisam vidjela bez maske.",
         "clues": [
-          "Najmanje dvadeset posjetitelja stajalo je oko klavira i slušalo me dok sam vježbala.",
-          "Moja garderoba je u prizemlju, na kat se nisam ni penjala."
+          "Sve upute stizale su nacrtane srebrnom tintom na paus papiru.",
+          "Ne nosim nikakav pribor za crtanje."
         ]
       },
       {
         "id": "s2",
-        "name": "Domagoj Šimić",
-        "role": "Inspicijent i scenski radnik",
-        "avatar": "man1",
+        "name": "Dr. Vedran Kovač",
+        "role": "Povjesničar arhitekture",
+        "avatar": "man2",
         "color": "#ef4444",
-        "initial": "Tijekom stanke sam pospremao note i stalke s pozornice u spremište. Nisam ulazio u garderobu solista.",
+        "initial": "Ja sam ovdje samo kao stručni savjetnik. Nikad nisam silazio u tunele niti koristim srebrnu tintu.",
         "clues": [
-          "Koristio sam teretno dizalo u 20:42 da odvezem teške metalne stalke u spremište na katu.",
-          "Imam dugačku platnenu vreću za transport stalaka i kabela, uvijek je nosim sa sobom."
+          "U mom džepu nalazi se tehničko pero napunjeno srebrnom tintom.",
+          "Godinama sam koristio svoje znanje o tajnim prolazima grada da bih skupljao relikvije za 'Sivu mrežu'."
         ]
       },
       {
         "id": "s3",
-        "name": "Iva Novak",
-        "role": "Učenica violine",
-        "avatar": "woman2",
-        "color": "#f59e0b",
-        "initial": "Sišla sam glavnim stubištem u predvorje čim je počela stanka kako bih kupila vodu na automatu i pozdravila roditelje.",
+        "name": "Stjepan Babić",
+        "role": "Čuvar kule",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Otključao sam kulu jer mi je rečeno da se priprema novogodišnji vatromet.",
         "clues": [
-          "Portir me pozdravio kad sam sišla, a sa sobom sam imala samo mali novčanik i mobitel.",
-          "Cijelu stanku stajala sam s mamom i tatom pokraj ulaznih vrata dvorane."
+          "Dr. Vedran je došao prvi još u 22:30 s velikim kovčegom.",
+          "Nemam veze s ukradenim starinama."
         ]
       },
       {
         "id": "s4",
-        "name": "Stanko Babić",
-        "role": "Ugađač klavira",
-        "avatar": "man2",
+        "name": "Marta Horvat",
+        "role": "Posrednica",
+        "avatar": "woman2",
         "color": "#10b981",
-        "initial": "Svoj posao sam završio još u 18:30 prije početka koncerta i sjedio sam u zadnjem redu gledališta kao gost.",
+        "initial": "Trebala sam preuzeti kovčeg i predati ga predstavniku 'Sive mreže' 1. siječnja u hotelu Esplanade.",
         "clues": [
-          "Tijekom stanke izašao sam ispred zgrade zapaliti cigaretu s ravnateljem škole.",
-          "Moj kofer s alatom je mali i kvadratnog oblika, u njega violina fizički ne može stati."
+          "Sve naloge dobivala sam izravno od dr. Vedrana.",
+          "Spremna sam surađivati s policijom."
         ]
       }
     ]
   },
   {
-    "day": 10,
-    "date": "10.12.2026.",
-    "title": "Tajna pošiljka u antikvarijatu",
-    "story": "Iz zaključane ladice pisaćeg stola u splitskom antikvarijatu poslijepodne je nestala zbirka rijetkih starih razglednica iz 1905. godine. Vlasnik je izišao iz trgovine samo na sedam minuta između 16:10 i 16:17 kako bi preuzeo paket na ulici, a brava ladice otvorena je bez oštećenja.",
-    "culprit": "s4",
-    "explanation": "Ladica je otključana originalnim ključem koji je vlasnik ostavio u šalici za olovke na stolu, a na rubu ladice ostao je svježi otisak ljubičaste tinte od pečata. Jedino je Maja u 16:12 bila u trgovini i jedina je netom prije toga u pošti ovjeravala preporučene pošiljke ljubičastim jastučićem.",
+    "month": 1,
+    "day": 1,
+    "title": "Ponoćni vatromet u hotelu Esplanade",
+    "story": "Tijekom novogodišnjeg dočeka u 00:05 iz privatnog apartmana na 4. katu nestala je unikatna ogrlica s crnim dijamantom. Na balkonu je pronađen opušak skupocjene cigarete s tragom plave tinte.",
+    "culprit": "s2",
+    "explanation": "Marko je tvrdio da nije bio na balkonu i da ne puši, no UV laboratorij je otkrio tragove nikotina na njegovim rukavicama, a tinta na opušku potječe iz njegovog nalivpera.",
     "hints": [
       {
-        "title": "Trag na rubu ladice",
-        "text": "Na drvenom rubu ladice ostao je svježi otisak prsta umrljan ljubičastom tintom iz jastučića za pečate."
+        "title": "Analiza opuška s balkona",
+        "text": "Na filtru cigarete nalaze se mikroskopske mrlje rijetke plave tinte kakvu koriste samo kaligrafi i potpisnici kolekcionarskih certifikata."
       },
       {
-        "title": "Gdje je bio ključ",
-        "text": "Vlasnik je priznao da je u žurbi ostavio mali mjedeni ključ ladice u keramičkoj šalici na samom stolu."
-      },
-      {
-        "title": "Zvonce na vratima",
-        "text": "Mehaničko zvonce iznad ulaznih vrata oglasilo se samo jednom u 16:11 dok je vlasnik bio pred zgradom."
+        "title": "Zapis s pametne brave",
+        "text": "Vrata apartmana otvorena su karticom osoblja u 00:03, točno u trenutku najjačeg vatrometa."
       }
     ],
     "suspects": [
       {
         "id": "s1",
-        "name": "Ante Perić",
-        "role": "Vlasnik antikvarijata",
-        "avatar": "man1",
-        "color": "#38bdf8",
-        "initial": "Izašao sam pred ulaz u 16:10 jer me dostavljač zvao da ne može parkirati. Vratio sam se u 16:17 i primijetio da je ladica odškrinuta.",
+        "name": "Klara Vukić",
+        "role": "Vlasnica ogrlice",
+        "avatar": "woman1",
+        "color": "#f59e0b",
+        "initial": "U ponoć sam bila na terasi s čašom šampanjca. Ogrlicu sam skinula u 23:45 jer me žuljala kopča.",
         "clues": [
-          "Dostavljač mi je dao da potpišem dostavnicu u 16:14, vidi se točno vrijeme u njegovom uređaju.",
-          "U mom antikvarijatu koristimo isključivo crnu tintu za nalivpera, nemamo ljubičasti pečat."
+          "Osiguranje mi pokriva samo pola vrijednosti ogrlice, nemam razloga inscenirati krađu.",
+          "Vidjela sam Marka kako u 23:55 ulazi u službeni hodnik s karticom sobarice."
         ]
       },
       {
         "id": "s2",
-        "name": "Lovre Jurić",
-        "role": "Kolekcionar razglednica",
-        "avatar": "man2",
-        "color": "#f59e0b",
-        "initial": "Bio sam u antikvarijatu ujutro oko 11:00 i razgledavao te razglednice, ali su mi bile preskupe. Poslijepodne nisam ni dolazio u centar.",
+        "name": "Marko Šarić",
+        "role": "Procjenitelj dragulja",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Cijelu večer sam bio u glavnoj dvorani. Nikad u životu nisam zapalio cigaretu, a kamoli izašao na hladni balkon.",
         "clues": [
-          "Od 15:30 do 17:00 bio sam na pregledu kod zubara, imam potvrdu o terminu.",
-          "Da sam ih htio ukrasti, pokušao bih to dok sam ih držao u ruci ujutro."
+          "U džepu sakoa nosim staro nalivpero s plavom tintom za potpisivanje procjena.",
+          "Prije ponoći sam otišao do toaleta na katu, ali nisam ulazio u apartmane."
         ]
       },
       {
         "id": "s3",
-        "name": "Niko Matić",
-        "role": "Susjed iz urarske radnje",
-        "avatar": "man2",
+        "name": "Nina Kovač",
+        "role": "Glavna organizatorica",
+        "avatar": "woman2",
         "color": "#10b981",
-        "initial": "Stajao sam na vratima svoje radnje prekoputa i vidio Antu kako preuzima paket na ulici, ali nisam prelazio cestu.",
+        "initial": "Od 23:50 do 00:15 bila sam u režiji rasvjete i koordinirala vatromet s krova susjedne zgrade.",
         "clues": [
-          "U 16:12 ušla mi je mušterija zamijeniti bateriju na satu i zadržala se desetak minuta.",
-          "S Antom sam prijatelj dvadeset godina, nikad ne bih ušao iza njegovog pulta."
+          "Moja kartica osoblja nestala je iz garderobe oko 23:30.",
+          "Ogrlicu je naručio anonimni kupac preko posrednika koji se potpisuje kao 'Siva mreža'."
         ]
       },
       {
         "id": "s4",
-        "name": "Maja Vukić",
-        "role": "Knjigovotkinja",
+        "name": "Tomislav Babić",
+        "role": "Šef osiguranja",
+        "avatar": "man2",
+        "color": "#a855f7",
+        "initial": "Stajao sam kod lifta u prizemlju. Nitko od gostiju nije išao na četvrti kat nakon 23:40.",
+        "clues": [
+          "Pušim isključivo elektronske cigarete bez duhana.",
+          "Kamere na 4. katu bile su zamagljene zbog pare iz kuhinjskog ventilatora."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 2,
+    "title": "Otrov u šalici espressa",
+    "story": "Urednik portala 'Kronika' pronađen je bez svijesti u 08:30 u svom uredu pored aparata za kavu. Na stolu je ostao nedovršeni članak o tajnim financijerima 'Sive mreže'.",
+    "culprit": "s3",
+    "explanation": "Petar je tvrdio da aparat za kavu nije radio od jučer i da ga nije dirao, ali UV skener je na tipki za espresso pronašao prah sedativa koji se otapa samo u vrućoj vodi, a jedino on pije bezkofeinsku kavu iz vlastite kapsule.",
+    "hints": [
+      {
+        "title": "Bris tipke aparata za kavu",
+        "text": "Na tipki za dupli espresso pronađen je bijeli kristalni trag sedativa pomiješan s masnoćom kreme za ruke od lavande."
+      },
+      {
+        "title": "Ispis ulazaka na portu",
+        "text": "Prva osoba koja je ušla u redakciju u 07:45 bila je novinarka s plavom akreditacijom."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Ivana Matić",
+        "role": "Istraživačka novinarka",
+        "avatar": "woman1",
+        "color": "#3b82f6",
+        "initial": "Došla sam prva u 07:45, ali sam odmah otišla u arhivu u podrumu. Imam akreditaciju plave boje.",
+        "clues": [
+          "Ja sam uredniku i dostavila dokumente o 'Sivoj mreži', nemam nikakav motiv zaustaviti objavu.",
+          "Zbog alergije ne koristim nikakve parfimirane kreme za ruke."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Luka Perić",
+        "role": "Grafički urednik",
+        "avatar": "man1",
+        "color": "#f59e0b",
+        "initial": "Stigao sam u 08:15 i vidio urednika kako već pije kavu. Pozdravio sam ga s vrata.",
+        "clues": [
+          "Pijem isključivo zeleni čaj iz termosice koju nosim od kuće.",
+          "Urednik mi je sinoć poslao poruku da članak ide na naslovnicu bez obzira na prijetnje."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Petar Horvat",
+        "role": "Zamjenik glavnog urednika",
+        "avatar": "man2",
+        "color": "#ef4444",
+        "initial": "Ušao sam u 08:00, ali aparat za kavu nije radio pa ga nisam ni taknuo. Odmah sam sjeo za svoje računalo.",
+        "clues": [
+          "Zbog suhe kože zimi stalno mažem ruke kremom od lavande.",
+          "Ako taj članak izađe, propast će sponzorski ugovor koji sam ja dogovorio prošli tjedan."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Maja Jurić",
+        "role": "Tajnica redakcije",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Došla sam u 08:25 i našla ga kako leži preko tipkovnice. Odmah sam pozvala hitnu pomoć.",
+        "clues": [
+          "Jučer popodne sam očistila aparat za kavu i napunila spremnik vodom.",
+          "Na stolu je nedostajao USB stick na kojem su bile kopije ugovora."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 3,
+    "title": "Krađa u antikvarijatu Grič",
+    "story": "Iz zaključane vitrine antikvarijata nestala je srednjovjekovna karta Zagreba na kojoj su rukom upisane koordinate starih tunela. Staklo nije razbijeno, a na pultu je ostao mokar otisak cipele.",
+    "culprit": "s1",
+    "explanation": "Viktor je tvrdio da cijeli dan nije izlazio iz radionice u stražnjem dijelu, no na njegovim cipelama pronađena je crvena glina iz parka Grič, a u džepu rezervni ključ vitrine.",
+    "hints": [
+      {
+        "title": "Analiza blata s poda",
+        "text": "Otisak potplata broj 43 sadrži specifičnu crvenkastu zemlju kakva se trenutno nalazi samo na raskopanom dijelu šetališta Grič."
+      },
+      {
+        "title": "Forenzički pregled brave",
+        "text": "Vitrina je otključana originalnim ključem bez ikakvih ogrebotina, između 13:00 i 13:20."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Viktor Kralj",
+        "role": "Restaurator knjiga",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Od jutra nisam izašao iz stražnje radionice. Nosim cipele broj 43, ali su potpuno suhe.",
+        "clues": [
+          "Priznajem da sam u 13:05 skočio preko parka Grič po sendvič, ali nisam prilazio vitrini.",
+          "Samo vlasnik i ja znamo gdje stoji rezervni ključ od vitrine."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Elena Božić",
+        "role": "Povjesničarka umjetnosti",
+        "avatar": "woman1",
+        "color": "#a855f7",
+        "initial": "Bila sam u antikvarijatu u 12:30 i fotografirala kartu za svoj znanstveni rad. Tad je još bila unutra.",
+        "clues": [
+          "Nosim čizme broj 38 i došla sam taksijem ravno pred ulaz.",
+          "Netko mi je jučer nudio novac ako mu pošaljem fotografiju te karte, ali sam odbila."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Davor Knežević",
+        "role": "Vlasnik antikvarijata",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "U 13:00 sam otišao u banku preko puta. Kada sam se vratio u 13:25, karta je nestala.",
+        "clues": [
+          "Moj ključ od vitrine cijelo je vrijeme bio na privjesku u mom džepu.",
+          "Ta karta navodno pokazuje ulaz u podzemno skladište 'Sive mreže'."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Sara Radić",
+        "role": "Dostavljačica pošte",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Ubacila sam preporučeno pismo kroz otvor na vratima u 13:15 jer je trgovina bila zaključana.",
+        "clues": [
+          "Nosim radne tenisice broj 40 s gumenim rebrastim potplatom.",
+          "Kroz staklo sam vidjela sjenu u stražnjem dijelu lokala."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 4,
+    "title": "Sabotaža na klizalištu Tomislavac",
+    "story": "Uoči večernje revije na ledu pukla je glavna rashladna cijev ispod južne tribine, a u kontrolnoj sobi pronađen je prerezani kabel senzora tlaka. Sumnja pada na ljude s pristupom strojarnici.",
+    "culprit": "s4",
+    "explanation": "Goran je tvrdio da nije imao alat kod sebe i da nije ulazio u kontrolnu sobu, no na izolaciji prerezanog kabela pronađeni su tragovi bakrene prašine s njegovih kliješta za oštrenje klizaljki.",
+    "hints": [
+      {
+        "title": "Mikroskopski trag na kabelu",
+        "text": "Rez na kabelu napravljen je nazubljenim kliještima koja su na gumi ostavila sitne strugotine bakra i brušenog čelika."
+      },
+      {
+        "title": "Vrijeme pada tlaka",
+        "text": "Senzor je prerezan točno u 17:40, dok su ostali radnici bili na pauzi."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Filip Lončar",
+        "role": "Tehničar rashladnog sustava",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Provjerio sam tlak u 17:15 i sve je bilo savršeno. U 17:40 bio sam u kućici za prodaju karata.",
+        "clues": [
+          "Moji izolirani odvijači i kliješta zaključani su u mom ormariću od 17:20.",
+          "Ako se revija otkaže, gubim bonus za ovaj mjesec."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Tea Novak",
+        "role": "Voditeljica klizačkog kluba",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "U 17:40 zagrijavala sam djecu uz ogradu na sjevernoj strani klizališta.",
+        "clues": [
+          "Večeras je trebao doći strani investitor koji želi kupiti zemljište uz klizalište.",
+          "Nisam ni znala gdje se nalazi kontrolna soba strojarnice."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Mislav Rukavina",
+        "role": "Zaštitar",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Obilazio sam vanjsku ogradu oko paviljona. Vidio sam samo Gorana kako ide prema južnoj tribini.",
+        "clues": [
+          "Nemam ključ od strojarnice, imam samo daljinski za rasvjetu.",
+          "Primijetio sam crni kombi parkiran iza paviljona bez registarskih oznaka."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Goran Grgić",
+        "role": "Brusač klizaljki",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Cijelo popodne sam bio u svojoj kućici za brušenje. Nisam ni prišao kontrolnoj sobi, a nemam ni kliješta.",
+        "clues": [
+          "Za ravnanje rubova klizaljki koristim specijalna nazubljena kliješta s bakrenom glavom.",
+          "Dobio sam anonimnu ponudu da večerašnja priredba propadne kako bi sponzor odustao."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 5,
+    "title": "Nestali recept iz ljekarne Kaptol",
+    "story": "Iz sefa najstarije zagrebačke ljekarne ukradena je rukom pisana formula biljnog seruma iz 1924. godine. Na metalnim vratima sefa ostao je svijetleći otisak prsta pod UV svjetlom.",
+    "culprit": "s2",
+    "explanation": "Ana je tvrdila da nije dirala sef i da je cijeli dan radila za blagajnom, ali UV skener je na kvaki sefa otkrio tragove cinkove masti koju je samo ona pripremala tog jutra.",
+    "hints": [
+      {
+        "title": "UV trag na kvaki sefa",
+        "text": "Otisak kažiprsta na kvaki sadrži visoku koncentraciju cinkovog oksida i ribljeg ulja iz svježe miješane masti."
+      },
+      {
+        "title": "Otvaranje sefa",
+        "text": "Sef je otvoren ispravnom kombinacijom u 14:10 bez uporabe sile."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Dr. Stjepan Barišić",
+        "role": "Vlasnik ljekarne",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Od 13:30 do 14:30 bio sam na ručku s dobavljačem. Kombinaciju sefa znam samo ja, ali sam je zapisao u rokovnik.",
+        "clues": [
+          "Moj rokovnik stoji u otključanoj ladici u stražnjem laboratoriju.",
+          "Taj stari serum sadrži rijetki sastojak koji 'Siva mreža' koristi za prikrivanje toksina."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Ana Vidović",
+        "role": "Magistra farmacije",
         "avatar": "woman1",
         "color": "#ef4444",
-        "initial": "Navratila sam oko 16:12 ostaviti račune na pultu, ali kako Ante nije bio unutra, samo sam ih spustila i odmah izašla.",
+        "initial": "Nisam ni ušla u stražnju prostoriju sa sefom. Cijelo poslijepodne izdavala sam lijekove na recept.",
         "clues": [
-          "Prije dolaska u antikvarijat bila sam u pošti slati preporučena pisma i pečatiti omotnice.",
-          "Nisam prilazila pisaćem stolu niti sam znala da u šalici za olovke stoji nekakav ključ."
+          "Jutros sam u laboratoriju ručno miješala cinkovu mast za jednog pacijenta.",
+          "Trebam hitno novac za otplatu stambenog kredita."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Karlo Tomašević",
+        "role": "Farmaceutski tehničar",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Složio sam kutije u skladištu i otišao na pauzu u 14:00. Nisam znao da sef uopće postoji.",
+        "clues": [
+          "Nosim pamučne rukavice dok slažem robu u skladištu.",
+          "Vidio sam Anu kako u 14:05 ulazi u sobu sa sefom dok je ljekarna bila prazna."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Lucija Blažević",
+        "role": "Čistačica",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Dolazim čistiti tek u 19:00 nakon zatvaranja. U 14:10 bila sam kod kuće.",
+        "clues": [
+          "Jučer sam primijetila da je dr. Barišić ostavio svoj plavi rokovnik otvoren na stolu.",
+          "Nikad ne diram lijekove ni masti u laboratoriju."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 6,
+    "title": "Tajna pošiljka na Glavnom kolodvoru",
+    "story": "U garderobnom ormariću broj 14 na Glavnom kolodvoru pronađen je prazan kofer s dvostrukim dnom i papir s pečatom 'Sive mreže'. Netko je uzeo sadržaj neposredno prije dolaska policije.",
+    "culprit": "s3",
+    "explanation": "Kristijan je tvrdio da nije imao ključ ormarića i da je samo čekao vlak za Split, no na lokotu ormarića pronađen je trag strojne masti s njegove biciklističke rukavice, a u njegovom džepu karta za gradski tramvaj, ne za vlak.",
+    "hints": [
+      {
+        "title": "Trag na metalu ormarića",
+        "text": "Na ručki ormarića broj 14 pronađen je grafitni prah pomiješan sa strojnim uljem za lanac bicikla."
+      },
+      {
+        "title": "Snimka s perona",
+        "text": "Osoba u tamnoj jakni otvorila je ormarić u 19:50 i brzo izašla prema Trgu kralja Tomislava."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Dora Novak",
+        "role": "Blagajnica na kolodvoru",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Radila sam na šalteru broj 3 cijelu smjenu. Nisam izdavala zamjenske ključeve za ormariće.",
+        "clues": [
+          "Ormarić broj 14 unajmljen je još jutros preko automata.",
+          "U 19:45 prodala sam kartu za Split čovjeku u svijetlom kaputu."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Željko Marić",
+        "role": "Putnik u svijetlom kaputu",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Čekao sam noćni vlak za Split na 2. peronu. Nisam prilazio garderobnim ormarićima.",
+        "clues": [
+          "Imam uredno kupljenu kartu za spavaća kola i prtljagu uz sebe.",
+          "Vidio sam mladića s biciklističkim rukavicama kako žuri iz hodnika s ormarićima."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Kristijan Vuković",
+        "role": "Kurir dostavne službe",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Došao sam na kolodvor ispratiti prijatelja na vlak za Split. Nemam ključ nikakvog ormarića.",
+        "clues": [
+          "Cijeli dan vozim bicikl po gradu i nosim rukavice s tragovima ulja od lanca.",
+          "Dobio sam poruku da pokupim paket iz ormarića 14 i ostavim ga u kafiću preko puta."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Sanja Kovačević",
+        "role": "Konobarica u kolodvorskom kafiću",
+        "avatar": "woman2",
+        "color": "#a855f7",
+        "initial": "U 19:50 posluživala sam goste na terasi. Vidjela sam samo da je netko ostavio crnu omotnicu na šanku.",
+        "clues": [
+          "Ne vozim bicikl i ne napuštam lokal tijekom smjene.",
+          "Na omotnici je bio nacrtan isti simbol križa u krugu kao u koferu."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 7,
+    "title": "Pljačka u galeriji Klovićevi dvori",
+    "story": "Tijekom zatvorene izložbe nestala je minijaturna brončana skulptura. Alarm se nije oglasio jer je netko prekrio infracrveni senzor prozirnim lakom.",
+    "culprit": "s1",
+    "explanation": "Mirna je tvrdila da nije imala ništa pri sebi osim torbice s mobitelom, no UV lampa je na njezinim noktima i na senzoru otkrila identičan fluorescentni prozirni lak.",
+    "hints": [
+      {
+        "title": "Analiza premaza na senzoru",
+        "text": "Infracrveni senzor premazan je brzosušećim akrilnim lakom za nokte s mikročesticama sedefa."
+      },
+      {
+        "title": "Nestanak skulpture",
+        "text": "Skulptura je uklonjena s postolja tijekom nestanka struje u dvorani u 21:10."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Mirna Pavlović",
+        "role": "Likovna kritičarka",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Stajala sam uz prozor i razgovarala s kustosom. Nemam nikakvu kozmetiku u torbici.",
+        "clues": [
+          "Moji nokti su premazani svježim prozirnim lakom sa sedefastim sjajem.",
+          "U velikoj dugovima sam i dobila sam narudžbu za tu brončanu figuricu."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Igor Horvat",
+        "role": "Kustos izložbe",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "U 21:10 otišao sam do razvodne kutije vidjeti zašto su se ugasila svjetla u zapadnom krilu.",
+        "clues": [
+          "Osigurač nije iskočio sam od sebe, netko ga je ručno spustio.",
+          "Prije gašenja svjetla vidio sam Mirnu kako stoji tik uz senzor."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Borna Jukić",
+        "role": "Fotograf",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Bio sam u dvorištu i mijenjao objektiv na fotoaparatu kada je nestalo struje.",
+        "clues": [
+          "Sve moje fotografije imaju točno vrijeme snimanja i pokazuju da sam bio vani.",
+          "Primijetio sam da je ulaz u podrum galerije bio otključan."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Petra Lovrić",
+        "role": "Hostesa",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Dijelila sam kataloge na glavnom ulazu i nitko nije izašao iz zgrade s velikim paketom.",
+        "clues": [
+          "Skulptura je visoka samo 15 centimetara i lako stane u veću žensku torbu.",
+          "Ne nosim lak na noktima zbog pravila protokola galerije."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 8,
+    "title": "Hakerski upad u Gradsku banku",
+    "story": "U 02:15 s internog servera banke prebačeni su podaci o tajnim sefovima na vanjsku adresu povezanu sa 'Sivom mrežom'. Upad je izvršen s fizičkog terminala unutar zgrade.",
+    "culprit": "s4",
+    "explanation": "Damir je tvrdio da te noći nije bio u zgradi i da je spavao kod kuće, ali na tipkovnici terminala pronađen je trag energetskog napitka s okusom manga kakav samo on pije i čija je limenka nađena u njegovom košu.",
+    "hints": [
+      {
+        "title": "Trag na tipkovnici terminala",
+        "text": "Između tipki Enter i Shift pronađena je ljepljiva kapljica energetskog pića s aromom tropskog manga."
+      },
+      {
+        "title": "Dnevnik pristupa",
+        "text": "Sustav je otključan administratorskom šifrom u 02:12 preko pomoćnog ulaza iz garaže."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Martina Babić",
+        "role": "Voditeljica IT sigurnosti",
+        "avatar": "woman1",
+        "color": "#3b82f6",
+        "initial": "Ja sam u 02:30 dobila alarm na mobitel i odmah blokirala daljnji prijenos podataka.",
+        "clues": [
+          "Moja kartica za garažu bila je kod kuće, došla sam taksijem tek u 02:45.",
+          "Napadač je znao točnu strukturu baze koju poznaje samo troje ljudi."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Zoran Kovač",
+        "role": "Noćni čuvar",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "U 02:10 obilazio sam trezor u podrumu. Kamera u garaži se na dvije minute zamrznula.",
+        "clues": [
+          "Pijem samo kavu iz automata, nikad energetska pića.",
+          "Na parkiralištu sam osjetio miris svježih ispušnih plinova iako nitko nije bio prijavljen."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Hana Šimunović",
+        "role": "Analitičarka rizika",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Otišla sam s posla u 18:00 i cijelu večer bila na večeri s prijateljima.",
+        "clues": [
+          "Nemam administratorske ovlasti za server sobu.",
+          "Damir me jučer ispitivao koji klijenti koriste anonimne sefove."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Damir Radić",
+        "role": "Sistemski administrator",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Cijelu noć sam spavao kod kuće. Uostalom, nikad ne pijem nikakve sokove ni energetska pića.",
+        "clues": [
+          "Ispod mog radnog stola stoji paket limenki energetskog napitka s okusom manga.",
+          "Kriptovalute uplaćene na moj račun jutros su stigle iz nepoznatog izvora."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 9,
+    "title": "Incident u botaničkom stakleniku",
+    "story": "U zatvorenom tropskom paviljonu Botaničkog vrta ukradena je rijetka otrovna orhideja čiji se ekstrakt ne može otkriti standardnim toksikološkim testovima.",
+    "culprit": "s2",
+    "explanation": "Branko je tvrdio da nije ulazio u tropski paviljon i da nije dirao biljke, no na rukavu njegove jakne UV skener je otkrio žuti pelud upravo te vrste orhideje.",
+    "hints": [
+      {
+        "title": "UV analiza peludi",
+        "text": "Na vunenoj tkanini pronađena su zrna fluorescentnog žutog peluda endemske orhideje koja raste samo u zaključanom stakleniku."
+      },
+      {
+        "title": "Oštećenje na bravi",
+        "text": "Lokot na stakleniku obijen je metalnom polugom oko 15:30 tijekom gustog snijega."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Prof. Lidija Varga",
+        "role": "Voditeljica vrta",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Bila sam u uredu na drugom kraju vrta i pisala godišnje izvješće. Samo ja imam ključ tog staklenika.",
+        "clues": [
+          "Orhideju sam pregledala u 14:00 i bila je u punom cvatu.",
+          "Prošli tjedan odbila sam prodati pelcer jednom privatnom laboratoriju."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Branko Mlinarić",
+        "role": "Vanjski suradnik za grijanje",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Popravljao sam cijevi u kotlovnici vani. Uopće nisam ulazio u tropski paviljon.",
+        "clues": [
+          "Nosim tamnoplavu vunenu jaknu s mrljom žutog praha na desnom rukavu.",
+          "U mom kombiju pronađena je metalna poluga sa tragovima zelene boje sa staklenika."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Katarina Dujmović",
+        "role": "Studentica biologije",
+        "avatar": "woman2",
+        "color": "#a855f7",
+        "initial": "Skupljala sam uzorke mahovine na otvorenom dijelu vrta do 15:00, a zatim otišla na fakultet.",
+        "clues": [
+          "Imam kartu od tramvaja otkucanu u 15:12.",
+          "Vidjela sam Branka kako u 15:25 nosi kutiju iz smjera staklenika."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Stjepan Kovačić",
+        "role": "Vrtlar",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Čistio sam snijeg sa staza kod glavnog ulaza. Nitko od posjetitelja nije ušao cijelo popodne.",
+        "clues": [
+          "Vrt je bio zatvoren za javnost zbog poledice.",
+          "Primijetio sam da vrata kotlovnice nisu bila zaključana."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 10,
+    "title": "Krivotvorina u aukcijskoj kući",
+    "story": "Neposredno prije dražbe utvrđeno je da je originalna slika Vlahe Bukovca zamijenjena svježom kopijom. Slika je bila pod nadzorom u trezoru do 18:00.",
+    "culprit": "s3",
+    "explanation": "Nika je tvrdila da nije imala kontakt sa slikom i da se bavi samo katalogom, ali UV svjetlo je na okviru krivotvorine otkrilo otisak s tragom terpentina i kadmij-žute boje kakvu ona koristi u svom ateljeu.",
+    "hints": [
+      {
+        "title": "UV pregled okvira",
+        "text": "Na stražnjoj strani okvira nalazi se svježi trag uljane kadmij-žute boje i terpentina."
+      },
+      {
+        "title": "Zamjena platna",
+        "text": "Okvir je otvaran između 17:30 i 17:50 u sobi za pripremu."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Robert Galić",
+        "role": "Direktor aukcijske kuće",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Dočekivao sam VIP goste u predvorju od 17:15. Ova krađa mi uništava ugled tvrtke.",
+        "clues": [
+          "Original je trebao kupiti strani kolekcionar povezan sa 'Sivom mrežom'.",
+          "Nikad u životu nisam slikao uljanim bojama."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Antonija Bošnjak",
+        "role": "Procjeniteljica",
+        "avatar": "woman1",
+        "color": "#3b82f6",
+        "initial": "Pregledala sam sliku u 17:00 i bila je original. Nakon toga sam otišla napisati uvodni govor.",
+        "clues": [
+          "Kopija je izvanredna, naslikana je u zadnjih nekoliko dana.",
+          "Osjetila sam miris terpentina u hodniku pokraj Nikinog ureda."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Nika Šimić",
+        "role": "Grafička dizajnerica kataloga",
+        "avatar": "woman2",
+        "color": "#ef4444",
+        "initial": "Radila sam isključivo na računalu i slagala katalog. Sliku nisam ni dodirnula.",
+        "clues": [
+          "U slobodno vrijeme slikam replike starih majstora uljanim bojama na bazi kadmija.",
+          "U 17:35 bila sam sama u sobi za pripremu pod izlikom da provjeravam rasvjetu."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Vedran Kovač",
+        "role": "Transportni radnik",
+        "avatar": "man1",
+        "color": "#10b981",
+        "initial": "Unio sam sliku iz trezora u sobu za pripremu u 16:50 i više se nisam vraćao.",
+        "clues": [
+          "Nosim debele kožne radne rukavice pri rukovanju umjetninama.",
+          "Vidio sam Niku kako nosi veliku kartonsku mapu prema izlazu za osoblje."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 11,
+    "title": "Nestali dosje u sudskom arhivu",
+    "story": "Iz podrumskog arhiva Općinskog suda nestao je spis o pranju novca iz 2019. godine u kojem se prvi put spominje ime vođe 'Sive mreže'.",
+    "culprit": "s1",
+    "explanation": "Krunoslav je tvrdio da nije silazio u podrum i da nema pristup arhivu, ali je u svojoj izjavi spomenuo da je polica broj 7 bila prazna — informaciju koju policija još nikome nije objavila.",
+    "hints": [
+      {
+        "title": "Trag na metalnoj polici",
+        "text": "Prašina na polici broj 7 obrisana je rukavom od tamnog tvida oko 11:30."
+      },
+      {
+        "title": "Zapisnik o pristupu",
+        "text": "Nitko se nije upisao u knjigu ulazaka u arhiv između 11:00 i 12:00."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Krunoslav Jurić",
+        "role": "Odvjetnički vježbenik",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Bio sam samo u pisarnici u prizemlju. Nisam silazio u podrum, a ni ne znam zašto je polica broj 7 bila prazna.",
+        "clues": [
+          "Nosim sako od tamnog smeđeg tvida.",
+          "Moj ured zastupa tvrtku koja se spominje u tom starom spisu."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Marija Horvat",
+        "role": "Arhivistica",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Otišla sam na pauzu u 11:15 i greškom ostavila vrata arhiva otključana na dvadeset minuta.",
+        "clues": [
+          "Kad sam se vratila u 11:35, odmah sam primijetila da nedostaje plava fascikla.",
+          "Nikome nisam rekla s koje točno police je spis nestao."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Domagoj Babić",
+        "role": "Sudski dostavljač",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Raznosio sam poštu po sudnicama na drugom katu od 10:30 do 12:15.",
+        "clues": [
+          "Imam potpise sudaca za svaku dostavu s točnim vremenom.",
+          "Vidio sam Krunoslava kako se penje iz podruma s debelom plavom mapom ispod sakoa."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Jasna Kralj",
+        "role": "Zapisničarka",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Cijelo prijepodne bila sam na raspravi u sobi 204.",
+        "clues": [
+          "Zapisnik s rasprave potvrđuje moju prisutnost bez prekida.",
+          "Prije tjedan dana netko je nudio mito za uvid u taj predmet."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 12,
+    "title": "Kvar na žičari Sljeme",
+    "story": "Gondola broj 8 zaustavila se na pola puta zbog namjernog ubacivanja metalnog klina u pogonski mehanizam gornje postaje. U njoj se nalazio ključni svjedok protiv 'Sive mreže'.",
+    "culprit": "s4",
+    "explanation": "Siniša je tvrdio da nije bio blizu pogonskog kotača i da samo prodaje karte, no na klinu su pronađeni otisci prstiju s tintom s pečata za dnevne karte koje samo on ovjerava.",
+    "hints": [
+      {
+        "title": "Analiza metalnog klina",
+        "text": "Na čeličnom klinu pronađen je trag ljubičaste tinte za gumene pečate i sitne čestice papira."
+      },
+      {
+        "title": "Vrijeme ubacivanja klina",
+        "text": "Mehanizam je blokiran u 14:22, minutu nakon što je gondola 8 krenula s donje postaje."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Alen Perković",
+        "role": "Strojarski tehničar",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Bio sam na donjoj postaji i pomagao putnicima pri ulasku u gondole.",
+        "clues": [
+          "Ja sam i upozorio svjedoka da sjedne u gondolu 8 jer sam mislio da je najsigurnija.",
+          "Klin koji je zaglavio zupčanik ne pripada našem alatu."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Tihana Kovač",
+        "role": "Voditeljica smjene",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "U 14:22 bila sam u kontrolnoj kabini i odmah aktivirala pomoćni dizelski motor da spustim ljude.",
+        "clues": [
+          "Zahvaljujući brzoj reakciji nitko nije ozlijeđen.",
+          "Vidjela sam Sinišu kako izlazi iz prostora pogonskog kotača minutu prije zastoja."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Mladen Vukić",
+        "role": "Ugostitelj na Sljemenu",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Istovarivao sam robu iz dostavnog vozila iza restorana na gornjoj postaji.",
+        "clues": [
+          "Nemam pristup tehničkom prostoru žičare.",
+          "Primijetio sam da se jedan muškarac u crnoj kapi raspitivao kad stiže gondola 8."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Siniša Barić",
+        "role": "Blagajnik na gornjoj postaji",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Nisam izlazio iz svoje kućice za karte. Uostalom, danas uopće nismo koristili ljubičasti pečat.",
+        "clues": [
+          "Na stolu u mojoj kućici stoji jastučić s ljubičastom tintom za ovjeru povratnih karata.",
+          "Dobio sam zadatak zadržati svjedoka na vrhu dok ne padne mrak."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 13,
+    "title": "Ponoćni sastanak u tunelu Grič",
+    "story": "Policija je u tunelu Grič pronašla napušteni kofer s krivotvorenim putovnicama i tragovima krvi na podu. Nitko nije prijavio ozljedu, ali četvero ljudi je bilo u blizini ulaza.",
+    "culprit": "s2",
+    "explanation": "Iva je tvrdila da je cijelu večer bila na probi zbora i da nije ni prišla tunelu, no UV skener je na zavoju njenog kaputa pronašao kapljice svježe krvi koje se podudaraju s tragom u tunelu, a na ruci ima svježu posjekotinu.",
+    "hints": [
+      {
+        "title": "UV detekcija krvi",
+        "text": "Krvava mrlja u tunelu pripada rijetkoj krvnoj grupi AB negativno, a kapljice vode prema izlazu na Radićevu."
+      },
+      {
+        "title": "Vrijeme prolaska",
+        "text": "Senzor pokreta u zatvorenom dijelu tunela aktiviran je u 22:40."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Matija Špoljarić",
+        "role": "Čuvar gradskih objekata",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Zaključao sam glavne rešetke tunela u 21:00 i otišao u obilazak Gornjeg grada.",
+        "clues": [
+          "Sporedni ulaz iz dvorišta u Radićevoj bio je provaljen pajserom.",
+          "Moja krvna grupa je 0 pozitivna."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Iva Tomić",
+        "role": "Prevoditeljica",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Bila sam na probi do 22:30 i ravno otišla kući. Nisam ni prišla tunelu.",
+        "clues": [
+          "Na lijevom dlanu imam svježu posjekotinu koju sam navodno dobila režući kruh.",
+          "Prevodila sam tajne dokumente za kurire 'Sive mreže' i trebala preuzeti krivotvorene putovnice."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Lovro Pavić",
+        "role": "Vlasnik suvenirnice",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Zatvarao sam radnju u Radićevoj u 22:45 kad sam vidio ženu kako istrčava iz dvorišta držeći se za ruku.",
+        "clues": [
+          "Imala je tamni kaput i žurila prema Trgu bana Jelačića.",
+          "Odmah sam nazvao policiju jer je ostavila krvavi trag na kvaki."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Ema Kovačić",
+        "role": "Konobarica u Radićevoj",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Čistila sam terasu lokala u 22:40. Nisam ulazila u mračni prolaz prema tunelu.",
+        "clues": [
+          "Nemam nikakvih ozljeda na rukama.",
+          "Poznajem Ivu iz viđenja jer je ranije dolazila u lokal s nepoznatim strancima."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 14,
+    "title": "Nestali kriptirani disk u Institutu",
+    "story": "Iz zaključanog laboratorija za kibernetiku nestao je tvrdi disk s algoritmom za probijanje enkripcije. Na radnom stolu ostao je trag tople kave i otisak prsta s prašinom krede.",
+    "culprit": "s3",
+    "explanation": "Dr. Vedran je tvrdio da nije bio u laboratoriju cijelo poslijepodne, ali je samo on držao predavanje s kredom na ploči u 16:00, a UV skener je na kućištu računala otkrio tragove zelene krede.",
+    "hints": [
+      {
+        "title": "UV analiza praha na stolu",
+        "text": "Na bočnoj stranici računala pronađeni su tragovi bezprašne zelene školske krede."
+      },
+      {
+        "title": "Isključivanje servera",
+        "text": "Disk je fizički izvađen iz kućišta u 16:55, pet minuta prije dolaska večernjeg čuvara."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Mag. Laura Krpan",
+        "role": "Voditeljica projekta",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Otišla sam na sastanak u ministarstvo u 15:30. Algoritam je bio spreman za predaju državi.",
+        "clues": [
+          "U mom laboratoriju koristimo isključivo bijelu ploču i markere.",
+          "Netko iz 'Sive mreže' pokušao je kupiti taj algoritam prošli mjesec."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Tin Horvat",
+        "role": "Asistent na projektu",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Radio sam u susjednoj sobi do 16:45, a onda otišao u knjižnicu.",
+        "clues": [
+          "Vidio sam dr. Vedrana kako u 16:50 ulazi u laboratorij s odvijačem u ruci.",
+          "Nemam ključ od glavnog kućišta računala."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Dr. Vedran Blažić",
+        "role": "Gostujući profesor",
+        "avatar": "man2",
+        "color": "#ef4444",
+        "initial": "Nisam ni prišao laboratoriju cijelo poslijepodne. Nakon predavanja otišao sam ravno kući.",
+        "clues": [
+          "Na mom predavanju u dvorani B pisao sam zelenom kredom po staroj ploči.",
+          "Zbog kockarskih dugova pristao sam izvući disk za naručitelja."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Josipa Marić",
+        "role": "Tehnička tajnica",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Zaključala sam hodnik u 17:05 misleći da su svi otišli. Nisam gledala unutar sobe.",
+        "clues": [
+          "Pijem isključivo čaj i ne ulazim u server salu.",
+          "Primijetila sam da je rezervni ključ kućišta nestao s ploče."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 15,
+    "title": "Otmica psa na Jarunu",
+    "story": "Tijekom jutarnje šetnje uz jezero Jarun nestao je nagrađivani pas tragač u čijoj je ogrlici bio skriven mikročip s kontaktima doušnika policije.",
+    "culprit": "s1",
+    "explanation": "Neno je tvrdio da nije ni vidio psa i da je cijelo jutro trčao po nasipu, no UV skener je na njegovim tenisicama otkrio tragove svježe pseće hrane s ribljim uljem kakvom je pas namamljen u kombi.",
+    "hints": [
+      {
+        "title": "UV trag na stazi",
+        "text": "Uz tragove guma kombija pronađene su mrvice specijalne hrane s lososom koje fluoresciraju pod UV svjetlom."
+      },
+      {
+        "title": "Vrijeme nestanka",
+        "text": "Vlasnik je izgubio psa iz vida na dvije minute u 07:35 kod otoka Trešnjevka."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Neno Babić",
+        "role": "Trener pasa",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Trčao sam sam po nasipu bez ikakve opreme. Nisam vidio ni psa ni kombi.",
+        "clues": [
+          "Na mojim tenisicama i u džepu trenirke nalaze se mrvice hrane od lososa.",
+          "Znao sam za mikročip u ogrlici jer sam prošli tjedan mijenjao remen."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Klara Novak",
+        "role": "Vlasnica psa",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Pas je otrčao za grmlje u 07:35 i samo sam čula zalupavanje kliznih vrata kombija.",
+        "clues": [
+          "Ogrlica je imala skriveni pretinac koji mi je povjerio brat iz policije.",
+          "Moj pas ne prilazi strancima osim ako mu ne ponude hranu od lososa."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Darko Kovačić",
+        "role": "Ribič na jezeru",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Sjedio sam uz vodu od 06:00. Vidio sam muškarca u sivoj trenirci kako ubacuje psa u bijeli kombi.",
+        "clues": [
+          "Koristim isključivo kukuruz i gliste za mamac, ne suhu hranu.",
+          "Zapisao sam prva tri broja registracije kombija."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Maja Horvat",
+        "role": "Kajak trenerica",
+        "avatar": "woman2",
+        "color": "#3b82f6",
+        "initial": "Bila sam na vodi u čamcu u 07:35 i dozivala veslače megafonom.",
+        "clues": [
+          "S vode se jasno vidjelo da je muškarac s nasipa namamio psa poslasticom.",
+          "Nisam izlazila na obalu do 08:30."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 16,
+    "title": "Trovanje u vinariji Plešivica",
+    "story": "Na privatnoj degustaciji pjenušca pozlilo je stranom posredniku koji je trebao otkriti identitet bankara 'Sive mreže'. Netko je u njegovu čašu ulio kapi biljnog otrova.",
+    "culprit": "s4",
+    "explanation": "Borna je tvrdio da nije prilazio stolu s čašama i da je bio u podrumu, no na bočici s etiketom berbe pronađen je trag voćnog balzama za usne s okusom trešnje kakav samo on koristi.",
+    "hints": [
+      {
+        "title": "UV trag na grliću boce",
+        "text": "Na posebnoj boci iz koje je točeno samo žrtvi nalazi se trag crvenkastog balzama za usne s aromom trešnje."
+      },
+      {
+        "title": "Trenutak točenja",
+        "text": "Čaša je napunjena u 20:15 dok su svi gledali otvaranje arhivske bačve."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Stjepan Jagunić",
+        "role": "Vlasnik vinarije",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Otvarao sam bačvu pred gostima u 20:15. Ova situacija mi je uništila promociju godine.",
+        "clues": [
+          "Bocu sam donio iz podruma potpuno zatvorenu originalnom kapicom.",
+          "Ne koristim nikakvu kozmetiku."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Helena Kovač",
+        "role": "Sommelierka",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Posluživala sam stol na drugom kraju dvorane. Nisam ni vidjela tu posebnu bocu.",
+        "clues": [
+          "Pravila mog posla zabranjuju bilo kakve mirise ili balzame tijekom degustacije.",
+          "Vidjela sam Bornu kako se mota oko šanka s čašama u 20:12."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Luka Šimić",
+        "role": "Novinar vinskog časopisa",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Snimao sam otvaranje bačve mobitelom. Na snimci se vidi da sam stajao u prvom redu.",
+        "clues": [
+          "Video zapis potvrđuje moj položaj od 20:10 do 20:20.",
+          "Žrtva mi je prije večere šapnula da se boji jednog od organizatora."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Borna Vukić",
+        "role": "Organizator događaja",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Bio sam u podrumu po dodatne čaše od 20:05 do 20:25. Nikad ne koristim balzam za usne.",
+        "clues": [
+          "U mom džepu nalazi se tubica crvenog balzama od trešnje zbog ispucalih usana.",
+          "Moj račun u inozemstvu puni upravo bankar kojeg je žrtva htjela razotkriti."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 17,
+    "title": "Nestali ključ na Zvjezdarnici",
+    "story": "Iz ureda na Zvjezdarnici na Popovom tornju ukraden je sefovski ključ i bilježnica s radio-frekvencijama preko kojih 'Siva mreža' šalje šifrirane poruke.",
+    "culprit": "s2",
+    "explanation": "Maja je tvrdila da nije mogla ući u ured jer nije imala ključ, no UV skener je na kvaki otkrio otiske s puderom za leće kontaktnih naočala, a na njezinom kaputu ostala je hrđa s požarnih stuba.",
+    "hints": [
+      {
+        "title": "Trag na prozorskoj dasci",
+        "text": "Prozor ureda otvoren je izvana preko požarnih stuba, a na dasci je ostao trag crvene hrđe i plave vune."
+      },
+      {
+        "title": "Vrijeme krađe",
+        "text": "Signal s odašiljača prekinut je točno u 23:05."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Dr. Krešimir Novak",
+        "role": "Astronom",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Bio sam u kupoli i pratio komet od 22:30 do ponoći. Moj ured je bio zaključan.",
+        "clues": [
+          "Teleskop bilježi svaki moj pomak u sustavu s točnim vremenom.",
+          "Slučajno sam jučer uhvatio čudne kodirane signale na našoj opremi."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Maja Horvat",
+        "role": "Novinarka znanstvene rubrike",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Otišla sam sa Zvjezdarnice u 22:15 jer je počelo sniježiti. Nosim plavi vuneni kaput, ali se nisam penjala po stubama.",
+        "clues": [
+          "Na leđima mog plavog kaputa nalazi se svježa mrlja crvene hrđe.",
+          "Radim za urednika koji je povezan sa 'Sivom mrežom' i tražio je da uklonim te zapise."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Ivan Babić",
+        "role": "Domar tornja",
+        "avatar": "man1",
+        "color": "#f59e0b",
+        "initial": "Gledao sam utakmicu u portirnici u prizemlju. Nitko nije prošao pokraj mene nakon 22:20.",
+        "clues": [
+          "Vanjske požarne stube vode ravno do prozora astronomovog ureda.",
+          "Nosim isključivo crnu radnu jaknu od poliestera."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Petra Šimić",
+        "role": "Studentica fizike",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Bila sam u kupoli s dr. Novakom i zapisivala mjerenja cijelu večer.",
+        "clues": [
+          "Dr. Novak nije napuštao teleskop ni na minutu.",
+          "Čula sam šum na krovu oko 23:00, ali sam mislila da je vjetar."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 18,
+    "title": "Pljačka zlatarnice u Ilici",
+    "story": "U rano jutro prije otvaranja iz zlatarnice u Ilici nestale su zlatne poluge s utisnutim serijskim brojevima. Nema tragova provale, ali sef je ostao otvoren.",
+    "culprit": "s1",
+    "explanation": "Mario je tvrdio da se nije probudio do 08:30 i da nema ključ od zlatarnice, no UV skener je na tipkovnici alarma pronašao otisak s uljem za motorne pile, a on je rano ujutro cijepao drva u dvorištu iza radnje.",
+    "hints": [
+      {
+        "title": "UV trag na tipkovnici alarma",
+        "text": "Na tipkama alarma pronađeno je bio-ulje za lanac motorne pile i sitna piljevina hrasta."
+      },
+      {
+        "title": "Deaktivacija alarma",
+        "text": "Alarm je isključen ispravnim kodom u 06:48, dvanaest minuta prije dolaska prodavačice."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Mario Kovač",
+        "role": "Susjed iz dvorišta",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Spavao sam do 08:30 i nisam izlazio iz stana. Nemam pojma ni o kakvom alarmu.",
+        "clues": [
+          "Susjedi su me čuli kako već u 06:15 pilim drva u dvorištu.",
+          "Vlasnik zlatarnice mi je prošli tjedan dao kod alarma da provjerim cijevi kad je bio na putu."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Dijana Horvat",
+        "role": "Prodavačica",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Došla sam na posao u 07:00, vidjela otvorena vrata sefa i odmah pozvala policiju.",
+        "clues": [
+          "Tramvajska karta pokazuje da sam u 06:48 bila tek na Črnomercu.",
+          "Zlatne poluge su bile pripremljene za taljenje u radionici 'Sive mreže'."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Zlatko Babić",
+        "role": "Vlasnik zlatarnice",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Bio sam u Splitu na sajmu nakita. Saznao sam za pljačku tek kad me Dijana nazvala.",
+        "clues": [
+          "Imam hotelski račun iz Splita od jutros.",
+          "Priznajem da sam Mariju dao šifru prošli mjesec zbog puknuća cijevi."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Vesna Jurić",
+        "role": "Pekarica iz susjednog lokala",
+        "avatar": "woman2",
+        "color": "#3b82f6",
+        "initial": "Od 04:00 pečem peciva u pekari. Čula sam motornu pilu u dvorištu oko 06:20.",
+        "clues": [
+          "Na mojim rukama ima samo brašna, nikakvog motornog ulja.",
+          "Vidjela sam Marija kako nosi teški ruksak iz prolaza zlatarnice u 06:55."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 19,
+    "title": "Tajna poruka u kazalištu HNK",
+    "story": "Tijekom pauze opere iz garderobe prvaka drame ukraden je njegov osobni dnevnik u kojem je zapisao tko financira kazališne turneje preko fiktivnih računa.",
+    "culprit": "s3",
+    "explanation": "Tena je tvrdila da cijelu večer nije napuštala garderobu za kostime u podrumu, no UV skener je na kvaki glumčeve garderobe otkrio tragove šminke s ljubičastim šljokicama koju nosi samo njezina plesna skupina.",
+    "hints": [
+      {
+        "title": "UV trag na kvaki garderobe",
+        "text": "Na kvaki vrata pronađen je trag scenskog pudera s ljubičastim UV šljokicama."
+      },
+      {
+        "title": "Nestanak dnevnika",
+        "text": "Dnevnik je nestao tijekom druge pauze između 21:10 i 21:25."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Hrvoje Vrdoljak",
+        "role": "Prvak drame",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Bio sam na pozornici do 21:10, a onda u foajeu davao intervju za televiziju.",
+        "clues": [
+          "Televizijska kamera snimila me tijekom cijele pauze.",
+          "U dnevniku su bili datumi uplata koje je 'Siva mreža' prala kroz sponzorstva."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Slavko Perić",
+        "role": "Inspicijent",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Stajao sam uz pult na lijevoj strani pozornice i pripremao kulise za treći čin.",
+        "clues": [
+          "Ne nosim scensku šminku niti imam pristupa garderobama na katu.",
+          "Vidio sam Tenu kako žuri niz stube s prvog kata u 21:20."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Tena Kovačević",
+        "role": "Plesačica baletnog ansambla",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Nisam se maknula iz podruma cijelu večer. Uostalom, mi večeras uopće nismo koristili ljubičastu šminku.",
+        "clues": [
+          "Na mom licu i dlanovima nalaze se ostaci ljubičastog UV pudera s probe.",
+          "Moj brat je jedan od računovođa čije se ime nalazilo u tom dnevniku."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Marijana Babić",
+        "role": "Garderobijerka",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Peglala sam kostime u stražnjoj sobi i čula da su se vrata garderobe broj 4 tiho zatvorila.",
+        "clues": [
+          "Nosim pamučne rukavice dok radim s povijesnim kostimima.",
+          "U košu za smeće na katu našla sam maramicu s ljubičastim šljokicama."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 20,
+    "title": "Krađa u muzeju Mimara",
+    "story": "Iz vitrine s antičkim novcem nestao je zlatnik cara Dioklecijana. Staklo je izrezano dijamantnim rezačem, a na podu je ostao trag bijelog pudera.",
+    "culprit": "s4",
+    "explanation": "Luka je tvrdio da nije bio u dvorani s novcem i da nema nikakav rezač, no UV lampa je na njegovim hlačama otkrila sitne staklene opiljke i talk s lateks rukavica koje je koristio.",
+    "hints": [
+      {
+        "title": "UV analiza praha na podu",
+        "text": "Bijeli prah sastoji se od medicinskog talka iz lateks rukavica i mikroskopske staklene prašine."
+      },
+      {
+        "title": "Rezanje stakla",
+        "text": "Krug u staklu izrezan je oko 16:40 kada je grupa turista odvukla pažnju čuvaru."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Sanja Horvat",
+        "role": "Turistički vodič",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Vodila sam grupu od dvadeset ljudi kroz dvoranu u 16:40 i objašnjavala povijest amfora.",
+        "clues": [
+          "Cijelo vrijeme stajala sam ispred grupe i svi me mogu potvrditi.",
+          "Primijetila sam da se jedan muškarac izdvojio iz grupe i stao iza stupa."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Josip Kralj",
+        "role": "Muzejski čuvar",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Pazio sam da turisti ne dodiruju kipove. Nisam čuo nikakvo pucanje stakla.",
+        "clues": [
+          "Dijamantni rezač gotovo je nečujan kad se koristi s kapljicom ulja.",
+          "Ne nosim lateks rukavice."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Nataša Vukić",
+        "role": "Kustosica zbirke",
+        "avatar": "woman2",
+        "color": "#3b82f6",
+        "initial": "Bila sam u uredu na katu i unosila nove eksponate u digitalni katalog.",
+        "clues": [
+          "Zlatnik vrijedi preko sto tisuća eura na crnom tržištu.",
+          "Računalo bilježi moju aktivnost bez prekida od 15:00 do 17:30."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Luka Matić",
+        "role": "Staklar na održavanju",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Došao sam samo izmjeriti prozor u hodniku u 15:00 i otišao. Nemam nikakve lateks rukavice ni rezač kod sebe.",
+        "clues": [
+          "Na nogavicama mojih hlača nalazi se staklena prašina i bijeli prah talka.",
+          "U mom alatu uvijek nosim profesionalni dijamantni rezač za staklo."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 21,
+    "title": "Nestali svjedok u hotelu Dubrovnik",
+    "story": "Ključni svjedok protiv 'Sive mreže' nestao je iz svoje sobe na 6. katu, a na stolu je ostala poruka napisana na papiru s vodenim žigom. Policija sumnja na otmicu ili bijeg uz pomoć iznutra.",
+    "culprit": "s2",
+    "explanation": "Dario je tvrdio da nije ulazio u sobu i da ne zna što piše u poruci, ali je u svojoj izjavi spomenuo da je poruka napisana zelenom tintom — detalj koji policija još nikome nije rekla.",
+    "hints": [
+      {
+        "title": "Analiza rukopisa",
+        "text": "Poruka je napisana drhtavom rukom pod prisilom, zelenom tintom iz hotelske kemijske olovke."
+      },
+      {
+        "title": "Izlazak kroz garažu",
+        "text": "Teretni lift spušten je sa 6. kata u podzemnu garažu u 19:15."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Inspektor Kovač",
+        "role": "Policijski pratitelj",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Otišao sam dolje na recepciju preuzeti večeru u 19:10. Kad sam se vratio u 19:20, soba je bila prazna.",
+        "clues": [
+          "Nisam nikome rekao kakvom je olovkom napisana poruka na stolu.",
+          "Svjedok se bojao da netko iz hotela dojavljuje njegovo kretanje."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Dario Novak",
+        "role": "Recepcioner",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Cijelo vrijeme sam bio za pultom u predvorju. Nemam pojma tko je napisao tu poruku zelenom tintom.",
+        "clues": [
+          "Ja sam izdao duplikat kartice za 6. kat čovjeku u crnom odijelu u 19:05.",
+          "Dobio sam veliku novčanu uplatu da dojavim kada policajac napusti kat."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Ivana Babić",
+        "role": "Sobarica",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Pospremila sam susjednu sobu u 18:30 i završila smjenu u 19:00.",
+        "clues": [
+          "Moj odlazak zabilježen je na kartici na izlazu u 19:01.",
+          "Vidjela sam Darija kako razgovara na mobitel u stražnjem uredu i gleda kamere."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Mislav Horvat",
+        "role": "Vozač dostave",
+        "avatar": "man1",
+        "color": "#f59e0b",
+        "initial": "Donio sam vrećicu s hranom na recepciju u 19:12 i predao je policajcu.",
+        "clues": [
+          "Nisam se ni penjao u lift niti ulazio u garažu.",
+          "Na izlazu sam vidio crni kombi kako velikom brzinom izlazi iz podzemne garaže."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 22,
+    "title": "Sabotaža na radijskoj postaji",
+    "story": "Tijekom emisije uživo u kojoj su se čitala imena tvrtki povezanih sa 'Sivom mrežom' prekinut je signal jer je netko zalio miksetu vodljivom tekućinom.",
+    "culprit": "s1",
+    "explanation": "Filip je tvrdio da nije bio u režiji i da pije samo običnu vodu, no UV skener je na mikseti otkrio slanu otopinu izotoničnog napitka kakvu on nosi u svojoj sportskoj boci.",
+    "hints": [
+      {
+        "title": "Analiza tekućine u mikseti",
+        "text": "Kratki spoj izazvala je plava izotonična tekućina bogata elektrolitima i limunskom kiselinom."
+      },
+      {
+        "title": "Prekid programa",
+        "text": "Signal je pao u 20:33 dok su se u studiju puštale reklame."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Filip Šarić",
+        "role": "Ton majstor",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Izašao sam iz režije u 20:30 na balkon. Uostalom, pijem isključivo običnu vodu iz slavine.",
+        "clues": [
+          "U mom ruksaku stoji poluprazna boca plavog izotoničnog napitka.",
+          "Jedna od prozvanih tvrtki u emisiji pripada mom ujaku."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Ana Marić",
+        "role": "Voditeljica emisije",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Bila sam u zvučno izoliranom studiju iza stakla i pripremala papire za nastavak emisije.",
+        "clues": [
+          "Nisam mogla doći do miksete bez izlaska kroz dvostruka vrata.",
+          "Vidjela sam Filipa kako se naginje nad pult s bocom u ruci prije nego što je nestalo tona."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Bojan Kovač",
+        "role": "Gost emisije",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Sjedio sam nasuprot voditeljici u studiju i čekao da završe reklame.",
+        "clues": [
+          "Ja sam donio popis tvrtki i želio sam da javnost sve čuje.",
+          "Na stolu ispred mene bila je samo staklena čaša s vodom."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Petra Babić",
+        "role": "Urednica vijesti",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Pisala sam vijesti za 21:00 u susjednoj redakciji.",
+        "clues": [
+          "Kamera u hodniku potvrđuje da nisam ulazila u režiju.",
+          "Pokušala sam prebaciti program na rezervni odašiljač čim je pao signal."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 23,
+    "title": "Krađa u tvornici satova",
+    "story": "Iz prototipnog odjela ukraden je nacrt novog mehanizma i zlatni džepni sat koji služi kao šifra za bankovni trezor 'Sive mreže'.",
+    "culprit": "s3",
+    "explanation": "Miroslav je tvrdio da nije mogao otvoriti ladicu s nacrtima jer nema ključ, no UV skener je na bravi ladice otkrio tragove specijalnog ulja za urarske pincete koje koristi samo on.",
+    "hints": [
+      {
+        "title": "UV trag na bravi ladice",
+        "text": "Na metalu brave pronađeno je sintetičko urarsko ulje niske viskoznosti koje se koristi samo za fine mehanizme."
+      },
+      {
+        "title": "Vrijeme krađe",
+        "text": "Nacrt je nestao tijekom evakuacije zbog lažnog protupožarnog alarma u 11:40."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Vlatka Horvat",
+        "role": "Glavna inženjerka",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Kad se oglasio alarm, izašla sam s ostalima na dvorište. Moj ključ je uvijek kod mene.",
+        "clues": [
+          "Netko je namjerno razbio staklo na protupožarnom javljaču u hodniku.",
+          "Džepni sat je bio pohranjen u istoj ladici kao i nacrt."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Zvonimir Jurić",
+        "role": "Portir",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Brojao sam radnike na dvorištu tijekom alarma. Primijetio sam da je Miroslav izašao zadnji, tek nakon tri minute.",
+        "clues": [
+          "Nemam pristup prototipnom odjelu.",
+          "Alarm je bio lažan, nigdje nije bilo dima."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Miroslav Kovačić",
+        "role": "Majstor urar",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Zadržao sam se u toaletu kad je počeo alarm. Nisam ni ušao u ured glavne inženjerke.",
+        "clues": [
+          "Svoje alate i pincete podmazujem specijalnim sintetičkim urarskim uljem.",
+          "Znao sam obiti jednostavnu bravu ladice pomoću dvije urarske igle."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Katarina Babić",
+        "role": "Računovotkinja",
+        "avatar": "woman2",
+        "color": "#3b82f6",
+        "initial": "Bila sam u prizemlju i izašla na dvorište čim sam čula sirenu.",
+        "clues": [
+          "Nisam bila na katu gdje je prototipni odjel cijeli tjedan.",
+          "Primijetila sam da je Miroslav jutros primio sumnjiv poziv iz inozemstva."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 24,
+    "title": "Tajna večera na Gornjem gradu",
+    "story": "U privatnom salonu restorana na Gornjem gradu nestala je USB kartica sa snimkom sastanka članova 'Sive mreže'. Kartica je bila u džepu kaputa u garderobi.",
+    "culprit": "s2",
+    "explanation": "Silvija je tvrdila da nije ni prišla garderobi i da je cijelu večer sjedila za stolom, no UV skener je na podstavi kaputa otkrio tragove njenog parfema s vanilijom i cimetom.",
+    "hints": [
+      {
+        "title": "UV trag na podstavi kaputa",
+        "text": "Unutrašnji džep kaputa ima svježe tragove uljnog parfema s notama cimeta i madagaskarske vanilije."
+      },
+      {
+        "title": "Pretraga garderobe",
+        "text": "Svjetlo u hodniku pokraj garderobe ugašeno je na minutu u 21:50."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Odvjetnik Matić",
+        "role": "Vlasnik kaputa",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Ostavio sam kaput na vješalici u 20:00. Kad smo krenuli kući u 22:30, džep je bio prazan.",
+        "clues": [
+          "Na kartici je bila snimka koja dokazuje tko stoji iza prijetnji svjedocima.",
+          "Ne koristim ženske slatke parfeme."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Silvija Horvat",
+        "role": "Poslovna savjetnica",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Nisam se dizala od stola cijelu večer. Uostalom, uopće ne nosim parfem zbog migrena.",
+        "clues": [
+          "Moj šal miriše intenzivno na vaniliju i cimet, a u 21:50 išla sam u toalet pokraj garderobe.",
+          "Na snimci s te kartice nalazim se i ja u razgovoru s bankarom."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Goran Babić",
+        "role": "Konobar salona",
+        "avatar": "man1",
+        "color": "#10b981",
+        "initial": "Posluživao sam glavno jelo u 21:50 i bio pred svim gostima u salonu.",
+        "clues": [
+          "Svi gosti potvrđuju da sam u 21:50 točio vino za stolom.",
+          "Primijetio sam da se Silvija zadržala u hodniku dulje nego što je uobičajeno."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Davor Šimić",
+        "role": "Investitor",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Sjedio sam pokraj odvjetnika Matića i razgovarao o novom projektu.",
+        "clues": [
+          "Nisam izlazio iz salona ni jednom tijekom večere.",
+          "Znao sam da Matić ima važne dokaze, ali nisam znao gdje ih drži."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 25,
+    "title": "Incident u tiskari novina",
+    "story": "Uoči tiskanja nedjeljnog izdanja netko je uništio tiskarsku ploču s velikim feljtonom o 'Sivoj mreži' pomoću jake kiseline.",
+    "culprit": "s4",
+    "explanation": "Krešo je tvrdio da nije bio u pogonu i da nije dirao kemikalije, no UV skener je na njegovim radnim cipelama otkrio bijele mrlje od nagrizajuće kiseline iz bakropisnog odjela.",
+    "hints": [
+      {
+        "title": "Analiza oštećenja ploče",
+        "text": "Aluminijska ploča nagrizena je dušičnom kiselinom koja je kapnula i na pod ispred stroja."
+      },
+      {
+        "title": "Vrijeme sabotaže",
+        "text": "Ploča je postavljena u 23:10, a oštećenje je otkriveno u 23:25."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Marija Vukić",
+        "role": "Voditeljica pripreme tiska",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Predala sam ispravnu ploču u 23:10 i otišla u ured potpisati nalog.",
+        "clues": [
+          "U mom uredu nema nikakvih kiselina, sve se radi digitalno.",
+          "Srećom imamo sigurnosnu kopiju na serveru pa ćemo samo kasniti sat vremena."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Stjepan Novak",
+        "role": "Strojarski operater",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Otišao sam po novu rolu papira u skladište u 23:12. Kad sam se vratio, ploča se dimila.",
+        "clues": [
+          "Vidio sam Krešu kako brzo izlazi iz pogona prema garderobi.",
+          "Moje cipele su potpuno čiste bez ikakvih mrlja."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Ivana Kovač",
+        "role": "Lektorica",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Pregledavala sam probni otisak u redakciji na katu i uopće nisam silazila u tiskaru.",
+        "clues": [
+          "Kamera na stubištu potvrđuje da nisam silazila dolje.",
+          "Taj članak razotkriva tko stoji iza kupnje gradskih nekretnina."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Krešo Babić",
+        "role": "Skladištar kemikalija",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Bio sam u garderobi od 23:00 i spremao se kući. Nisam ni prišao tiskarskom stroju.",
+        "clues": [
+          "Na vrhovima mojih radnih cipela nalaze se svježe bijele mrlje od dušične kiseline.",
+          "Jedini imam ključ ormarića u kojem se čuvaju jake kiseline."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 26,
+    "title": "Nestali kovčeg na aerodromu",
+    "story": "Iz VIP salona Zračne luke Franjo Tuđman nestala je diplomatska torba kurira koji je trebao predati dokaze europskom tužiteljstvu.",
+    "culprit": "s1",
+    "explanation": "Nives je tvrdila da nije napuštala pult i da nije dirala tuđu prtljagu, no UV skener je na ručki pronađene prazne torbe u toaletu otkrio tragove kreme za ruke s mirisom kokosa kakvu ona drži na pultu.",
+    "hints": [
+      {
+        "title": "UV trag na ručki torbe",
+        "text": "Na kožnoj ručki pronađen je masni otisak s prirodnim uljem kokosa i shea maslacem."
+      },
+      {
+        "title": "Nestanak torbe",
+        "text": "Torba je nestala u 06:20 dok je kurir stajao u redu za kavu."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Nives Horvat",
+        "role": "Djelatnica VIP salona",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Stajala sam iza pulta cijelo jutro i provjeravala karte. Ne koristim nikakve kreme na poslu.",
+        "clues": [
+          "Ispod mog pulta stoji otvorena tubica kreme za ruke od kokosa.",
+          "Dobila sam poruku da uzmem torbu i ostavim je u kabini toaleta za čistača."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Marko Vukić",
+        "role": "Kurir",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Okrenuo sam leđa na pola minute da uzmem espresso i torba je nestala.",
+        "clues": [
+          "U torbi su bili bankovni izvodi 'Sive mreže' iz Züricha.",
+          "Srećom imam šifriranu kopiju u oblaku."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Željko Kovač",
+        "role": "Carinski službenik",
+        "avatar": "man2",
+        "color": "#10b981",
+        "initial": "Pregledavao sam putnike na izlazu B i nisam ulazio u VIP salon.",
+        "clues": [
+          "Svi moji pregledi zabilježeni su u sustavu s točnim vremenom.",
+          "Primijetio sam da je čistač brzo izašao iz toaleta s crnom vrećom."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Petra Babić",
+        "role": "Putnica za Bruxelles",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Čitala sam novine u fotelji uz prozor i vidjela djelatnicu salona kako prolazi s crnom torbom prema toaletu.",
+        "clues": [
+          "Mislila sam da mu nosi torbu jer ju je zaboravio.",
+          "Moja karta pokazuje da sam se ukrcala u 06:35."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 27,
+    "title": "Prekid struje u Državnom arhivu",
+    "story": "U večernjim satima netko je isključio glavnu sklopku u Državnom arhivu na Marulićevom trgu i iz čitaonice odnio kutiju sa starim zemljišnim knjigama.",
+    "culprit": "s3",
+    "explanation": "Zlatko je tvrdio da nije silazio u podrum do glavne sklopke i da se boji mraka, no UV lampa je na njegovoj ruci otkrila fluorescentni prah kojim je zaštitar premazao ručku sklopke.",
+    "hints": [
+      {
+        "title": "UV prašak na sklopki",
+        "text": "Ručka glavne sklopke bila je premazana nevidljivim UV prahom koji se prenosi na kožu pri dodiru."
+      },
+      {
+        "title": "Nestanak kutije",
+        "text": "Svjetla su bila ugašena od 18:40 do 18:44."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Dr. Marina Šimić",
+        "role": "Povjesničarka",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Proučavala sam te zemljišne knjige u čitaonici kad je nestalo struje. Netko mi ih je doslovno istrgnuo sa stola.",
+        "clues": [
+          "U tim knjigama vidi se kako su vrijedne parcele prepisivane na lažna imena.",
+          "Na mojim rukama nema nikakvog UV praha."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Franjo Babić",
+        "role": "Dežurni u čitaonici",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Upalio sam svjetiljku na mobitelu čim je pao mrak i povikao svima da ostanu na mjestima.",
+        "clues": [
+          "Čuo sam brze korake prema izlazu u dvorište.",
+          "Nisam dirao glavnu sklopku u podrumu."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Zlatko Kovač",
+        "role": "Istraživač",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Sjedio sam u kutu čitaonice i nisam se micao. Nisam ni znao gdje je podrum sa sklopkom.",
+        "clues": [
+          "Pod UV lampom moj desni dlan svijetli jarko zeleno od praha sa sklopke.",
+          "Angažiran sam da uklonim dokaze o spornom zemljištu na rubu grada."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Tereza Novak",
+        "role": "Knjižničarka",
+        "avatar": "woman2",
+        "color": "#f59e0b",
+        "initial": "Bila sam na katu u spremištu i spuštala se stubama kad su se svjetla ponovno upalila.",
+        "clues": [
+          "Vidjela sam Zlatka kako se penje iz podruma minutu prije nego što je nestalo struje.",
+          "Moje ruke su potpuno čiste pod UV svjetlom."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 28,
+    "title": "Klopka u skladištu na Žitnjaku",
+    "story": "Policija je dobila dojavu o skladištu u kojem 'Siva mreža' skriva ukradene umjetnine, ali je netko pola sata ranije dojavio kriminalcima da isprazne halu. Ostala je samo jedna zapaljena pepeljara.",
+    "culprit": "s2",
+    "explanation": "Luka je tvrdio da nije imao mobitel kod sebe i da nije nikoga zvao, no u pepeljari su pronađeni ostaci spaljenog papira s ispisom broja njegovog službenog faksa, a on jedini ima šifru za dojavu akcije.",
+    "hints": [
+      {
+        "title": "UV rekonstrukcija pepela",
+        "text": "Na rubu nagorenog papira vidljiv je dio zaglavlja policijskog faksa s oznakom postaje Centar."
+      },
+      {
+        "title": "Vrijeme pražnjenja",
+        "text": "Kamioni su napustili skladište u 21:00, točno 25 minuta nakon izdavanja naloga za pretres."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Kapetan Horvat",
+        "role": "Voditelj akcije",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Potpisao sam nalog u 20:35 i podijelio ga samo trojici najbližih suradnika.",
+        "clues": [
+          "Netko od nas je krtica koja radi za 'Sivu mrežu'.",
+          "Moj primjerak naloga cijelo je vrijeme bio u mom džepu."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Luka Babić",
+        "role": "Operativni analitičar",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Bio sam u uredu i pripremao karte prilaza. Nisam nikome ništa javljao niti koristio faks.",
+        "clues": [
+          "U mom uredu stoji uređaj za faks s kojeg je poslan tajni poziv u 20:38.",
+          "Godinama sam otplaćivao dugove primajući novac od 'Sive mreže'."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Sanja Kovačić",
+        "role": "Inspektorica na terenu",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Već u 20:20 bila sam u neoznačenom vozilu blizu Žitnjaka i vidjela da su kamioni naglo upalili svjetla u 21:00.",
+        "clues": [
+          "Ja sam i otkrila lokaciju tog skladišta.",
+          "Nisam bila ni blizu policijskog faksa u postaji."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Davor Jurić",
+        "role": "Vozač specijalne jedinice",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Čekao sam u garaži s timom spreman za polazak na znak kapetana.",
+        "clues": [
+          "Nitko od mojih ljudi nije znao adresu skladišta dok nismo krenuli.",
+          "Primijetio sam da je Luka bio izuzetno nervozan prije polaska."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 29,
+    "title": "Šifra u sefu odvjetničkog ureda",
+    "story": "Nakon uhićenja krtice iz policije, istražitelji su upali u odvjetnički ured koji vodi financije 'Sive mreže'. Netko je pokušao obrisati podatke s glavnog računala prije dolaska tima.",
+    "culprit": "s4",
+    "explanation": "Nika je tvrdila da nije ni taknula tipkovnicu i da je bila u sobi za sastanke, no UV skener je na tipki Delete pronašao tragove crvenog ruža za usne kakav ona nosi nakon što je grizla olovku.",
+    "hints": [
+      {
+        "title": "UV trag na tipkovnici",
+        "text": "Na tipki Delete i mišu pronađen je trag mat crvenog ruža za usne prenesen s vrha kemijske olovke."
+      },
+      {
+        "title": "Pokretanje brisanja",
+        "text": "Program za trajno brisanje diska pokrenut je u 14:12, dvije minute prije nego što je policija ušla."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Odvjetnik Šarić",
+        "role": "Partner u uredu",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Bio sam u sudnici na drugom kraju grada od 13:00. Ovdje se vodi samo legalno savjetovanje.",
+        "clues": [
+          "Svi moji pozivi i boravak na sudu su službeno zabilježeni.",
+          "Ne koristim ruž za usne."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Tomislav Kovač",
+        "role": "IT tehničar ureda",
+        "avatar": "man1",
+        "color": "#3b82f6",
+        "initial": "Bio sam na ručku izvan zgrade od 13:45 do 14:20. Srećom sam jutros napravio automatsku sigurnosnu kopiju.",
+        "clues": [
+          "Brisanje nije uspjelo uništiti server u oblaku.",
+          "Na mojim rukama nema nikakve kozmetike."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Mirjana Babić",
+        "role": "Čistačica",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Brisala sam prozore u hodniku kad je ušla policija. Nisam ulazila u ured partnera.",
+        "clues": [
+          "Nosim gumene rukavice dok čistim.",
+          "Vidjela sam Niku kako u 14:10 istrčava iz ureda partnera s olovkom u ruci."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Nika Horvat",
+        "role": "Tajnica partnera",
+        "avatar": "woman1",
+        "color": "#ef4444",
+        "initial": "Sjedila sam u sobi za sastanke i pila kavu. Nisam ni ušla u ured niti taknula računalo.",
+        "clues": [
+          "Nosim jarko crveni ruž i imam naviku gristi vrh olovke dok razmišljam.",
+          "Dobila sam uputu da pokrenem program za brisanje ako vidim policiju na ulazu."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 30,
+    "title": "Bijeg s privatnog heliodroma",
+    "story": "Uoči završnog uhićenja, glavni računovođa 'Sive mreže' pokušao je poletjeti helikopterom s krova poslovnog tornja, ali je let otkazan zbog praznog spremnika goriva. Netko je ispustio gorivo da spriječi bijeg — ili da prikrije tragove.",
+    "culprit": "s1",
+    "explanation": "Branimir je tvrdio da nije bio na krovu i da je radio u garaži, no UV lampa je na njegovoj jakni otkrila tragove kerozina koji fluorescira plavičasto, a u džepu mu je pronađen ključ ventila spremnika.",
+    "hints": [
+      {
+        "title": "UV detekcija kerozina",
+        "text": "Na rukavima jakne i cipelama pronađene su kapljice zrakoplovnog goriva koje snažno svijetle pod UV svjetlom."
+      },
+      {
+        "title": "Ispuštanje goriva",
+        "text": "Ventil spremnika otvoren je u 19:30, pola sata prije dolaska putnika."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Branimir Vukić",
+        "role": "Glavni računovođa",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Bio sam u garaži i spremao se otići autom. Nisam ni bio na heliodromu cijeli dan.",
+        "clues": [
+          "Ispustio sam gorivo kako bih okrivio pilota i dobio na vremenu da spalim bilježnicu sa šiframa.",
+          "Na mojim rukavima nalaze se jasni tragovi kerozina."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Kapetan Jurić",
+        "role": "Pilot helikoptera",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Došao sam na krov u 19:50 i vidio da je kazaljka goriva na nuli, iako je jutros bio pun.",
+        "clues": [
+          "Nemam nikakvog interesa sabotirati vlastiti let.",
+          "Osjetio sam snažan miris kerozina kod stubišta koje vodi prema uredima."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Klara Šimić",
+        "role": "Koordinatorica letova",
+        "avatar": "woman1",
+        "color": "#10b981",
+        "initial": "Radila sam u dispečerskom uredu u prizemlju i prijavila let kontroli zračne plovidbe.",
+        "clues": [
+          "Nisam izlazila na krov tijekom večeri.",
+          "Branimir me cijelo popodne zvao i pitao koliko vremena treba da se isprazni spremnik."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Mladen Kovač",
+        "role": "Zaštitar tornja",
+        "avatar": "man2",
+        "color": "#f59e0b",
+        "initial": "Provjeravao sam ulaz na krov u 19:00 i sve je bilo uredno.",
+        "clues": [
+          "Branimir jedini od uprave ima ključ pomoćnih vrata za krov.",
+          "Moja uniforma nema nikakvih tragova goriva."
+        ]
+      }
+    ]
+  },
+  {
+    "month": 1,
+    "day": 31,
+    "title": "Finale: Razotkrivanje vođe 'Sive mreže'",
+    "story": "Svi tragovi iz siječnja vode do zatvorene lože u vili na Tuškancu gdje se četvero najmoćnijih ljudi sastaje kako bi podijelilo preostali novac. Jedan od njih je misteriozni vođa poznat samo kao 'Orion'.",
+    "culprit": "s3",
+    "explanation": "Viktor je tvrdio da nikad nije koristio kodno ime 'Orion' i da ne poznaje ostale poslove mreže, no UV skener je na njegovom pečatnjaku otkrio ugravirani simbol zviježđa Orion identičan onome sa svih zaplijenjenih dokumenata u siječnju.",
+    "hints": [
+      {
+        "title": "UV analiza pečatnog prstena",
+        "text": "U unutrašnjosti zlatnog pečatnjaka s tragom crvenog voska ugraviran je simbol triju zvijezda u nizu — potpis 'Oriona'."
+      },
+      {
+        "title": "Transakcija u ponoć",
+        "text": "Glavni račun mreže aktiviran je s privatnog uređaja u loži točno u 23:45."
+      }
+    ],
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Helena Kralj",
+        "role": "Vlasnica galerija",
+        "avatar": "woman1",
+        "color": "#a855f7",
+        "initial": "Priznajem da sam kupovala slike preko posrednika, ali nikad nisam znala tko stoji na vrhu organizacije.",
+        "clues": [
+          "Sve uplate slala sam po uputama koje su stizale zapečaćene crvenim voskom.",
+          "Ne nosim nikakvo prstenje na rukama."
+        ]
+      },
+      {
+        "id": "s2",
+        "name": "Davorin Babić",
+        "role": "Bivši bankar",
+        "avatar": "man2",
+        "color": "#3b82f6",
+        "initial": "Vodio sam račune jer sam bio ucijenjen. Vođa je uvijek nosio prsten s grbom zviježđa.",
+        "clues": [
+          "Čovjek koji mi je davao naredbe uvijek je nosio zlatni pečatnjak na desnoj ruci.",
+          "Večeras smo pozvani da zatvorimo sve račune prije dolaska policije."
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Viktor Novak",
+        "role": "Filantrop i kolekcionar",
+        "avatar": "man1",
+        "color": "#ef4444",
+        "initial": "Ja sam ovdje samo kao gost na večeri. Nikad nisam čuo za 'Oriona' niti koristim voštane pečate.",
+        "clues": [
+          "Na desnoj ruci nosim obiteljski zlatni pečatnjak s tragovima crvenog voska.",
+          "Svi tragovi od 1. do 30. siječnja vodili su izravno do mojih zaklada."
+        ]
+      },
+      {
+        "id": "s4",
+        "name": "Marta Šarić",
+        "role": "Odvjetnica",
+        "avatar": "woman2",
+        "color": "#10b981",
+        "initial": "Pripremala sam ugovore za prijenos imovine, ali sve naredbe dobivala sam isključivo od Viktora.",
+        "clues": [
+          "Viktor je u 23:45 sjedio u kutu lože i unosio šifre na svom tabletu.",
+          "Spremna sam svjedočiti i predati sve dokumente."
         ]
       }
     ]

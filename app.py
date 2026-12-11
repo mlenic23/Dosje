@@ -2,136 +2,170 @@ import os
 import json
 import sqlite3
 import hashlib
+import secrets
+from datetime import datetime, date, timedelta
 from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 DB_PATH = "dosje.db"
 
-def init_db():
+
+def get_db():
     conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
-    c.execute("""
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def hash_password(password: str, salt: str) -> str:
+    return hashlib.sha256((salt + password).encode("utf-8")).hexdigest()
+
+
+def init_db():
+    conn = get_db()
+    conn.execute("""
         CREATE TABLE IF NOT EXISTS players (
             nickname TEXT PRIMARY KEY,
-            password_hash TEXT NOT NULL
+            pass_salt TEXT NOT NULL,
+            pass_hash TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
     """)
-    c.execute("""
-        CREATE TABLE IF NOT EXISTS scores (
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS results (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             nickname TEXT NOT NULL,
             day_num INTEGER NOT NULL,
             score INTEGER NOT NULL,
             time_sec INTEGER NOT NULL,
             won INTEGER NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
             UNIQUE(nickname, day_num)
         )
     """)
     conn.commit()
     conn.close()
 
-def hash_pw(pw: str) -> str:
-    return hashlib.sha256(pw.strip().encode("utf-8")).hexdigest()
-
-with open("cases.json", "r", encoding="utf-8") as f:
-    CASES = json.load(f)
 
 @app.route("/")
 def index():
-    return render_template("index.html", cases_json=json.dumps(CASES, ensure_ascii=False))
+    with open("cases.json", "r", encoding="utf-8") as f:
+        cases_data = json.load(f)
+    return render_template("index.html", cases_json=json.dumps(cases_data, ensure_ascii=False))
+
 
 @app.route("/api/auth", methods=["POST"])
 def auth_player():
-    data = request.json or {}
-    nick = (data.get("nickname") or "").strip()[:18]
+    data = request.get_json()
+    nickname = (data.get("nickname") or "").strip()[:18]
     password = (data.get("password") or "").strip()
 
-    if len(nick) < 2:
+    if len(nickname) < 2:
         return jsonify({"ok": False, "error": "Nadimak mora imati barem 2 znaka."}), 400
-    if len(password) < 3:
-        return jsonify({"ok": False, "error": "Lozinka mora imati barem 3 znaka."}), 400
+    if len(password) < 4:
+        return jsonify({"ok": False, "error": "Lozinka mora imati barem 4 znaka."}), 400
 
-    pw_hash = hash_pw(password)
-    conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
-    c.execute("SELECT nickname, password_hash FROM players WHERE LOWER(nickname) = LOWER(?)", (nick,))
-    row = c.fetchone()
+    conn = get_db()
+    row = conn.execute(
+        "SELECT nickname, pass_salt, pass_hash FROM players WHERE LOWER(nickname) = LOWER(?)",
+        (nickname,)
+    ).fetchone()
 
-    if row is None:
-        c.execute("INSERT INTO players (nickname, password_hash) VALUES (?, ?)", (nick, pw_hash))
-        conn.commit()
-        conn.close()
-        return jsonify({"ok": True, "nickname": nick, "created": True})
-    else:
-        db_nick, db_hash = row
-        conn.close()
-        if db_hash != pw_hash:
+    if row:
+        if hash_password(password, row["pass_salt"]) != row["pass_hash"]:
+            conn.close()
             return jsonify({"ok": False, "error": "Pogrešna lozinka za ovaj detektivski nadimak."}), 401
-        return jsonify({"ok": True, "nickname": db_nick, "created": False})
+        canonical_nick = row["nickname"]
+        conn.close()
+        return jsonify({"ok": True, "nickname": canonical_nick, "is_new": False})
+
+    salt = secrets.token_hex(16)
+    p_hash = hash_password(password, salt)
+    conn.execute(
+        "INSERT INTO players (nickname, pass_salt, pass_hash) VALUES (?, ?, ?)",
+        (nickname, salt, p_hash)
+    )
+    conn.commit()
+    conn.close()
+    return jsonify({"ok": True, "nickname": nickname, "is_new": True})
+
 
 @app.route("/api/submit", methods=["POST"])
-def submit_score():
-    data = request.json or {}
-    nick = (data.get("nickname") or "").strip()[:18]
+def submit_result():
+    data = request.get_json()
+    nickname = (data.get("nickname") or "").strip()[:18]
     day_num = int(data.get("day_num", 1))
     score = int(data.get("score", 0))
     time_sec = int(data.get("time_sec", 0))
     won = 1 if data.get("won") else 0
 
-    if not nick:
-        return jsonify({"error": "Nedostaje nadimak"}), 400
+    if not nickname:
+        return jsonify({"ok": False, "error": "Nedostaje nadimak"}), 400
 
-    conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
-    c.execute("""
-        INSERT OR IGNORE INTO scores (nickname, day_num, score, time_sec, won)
+    conn = get_db()
+    conn.execute("""
+        INSERT OR IGNORE INTO results (nickname, day_num, score, time_sec, won)
         VALUES (?, ?, ?, ?, ?)
-    """, (nick, day_num, score, time_sec, won))
+    """, (nickname, day_num, score, time_sec, won))
     conn.commit()
     conn.close()
-    return jsonify({"status": "ok"})
+    return jsonify({"ok": True})
+
 
 @app.route("/api/leaderboard")
 def leaderboard():
     day_num = int(request.args.get("day", 1))
-    conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
+    today = date.today()
+    monday = today - timedelta(days=today.weekday())
+    monday_str = monday.strftime("%Y-%m-%d 00:00:00")
 
-    c.execute("""
-        SELECT nickname, score, time_sec, won
-        FROM scores
-        WHERE day_num = ?
+    conn = get_db()
+    daily = conn.execute("""
+        SELECT nickname, score, time_sec
+        FROM results
+        WHERE day_num = ? AND won = 1
         ORDER BY score DESC, time_sec ASC
-        LIMIT 20
-    """, (day_num,))
-    daily = [{"nickname": r[0], "score": r[1], "time_sec": r[2], "won": bool(r[3])} for r in c.fetchall()]
+        LIMIT 15
+    """, (day_num,)).fetchall()
 
-    c.execute("""
-        SELECT nickname, SUM(score) as total_score, COUNT(*) as games_played
-        FROM scores
+    weekly = conn.execute("""
+        SELECT nickname, SUM(score) as weekly_score, COUNT(*) as games_played
+        FROM results
+        WHERE won = 1 AND created_at >= ?
         GROUP BY nickname
-        ORDER BY total_score DESC
-        LIMIT 20
-    """)
-    overall = [{"nickname": r[0], "total_score": r[1], "games_played": r[2]} for r in c.fetchall()]
+        ORDER BY weekly_score DESC, MIN(time_sec) ASC
+        LIMIT 15
+    """, (monday_str,)).fetchall()
 
+    overall = conn.execute("""
+        SELECT nickname, SUM(score) as total_score, COUNT(*) as games_played
+        FROM results
+        WHERE won = 1
+        GROUP BY nickname
+        ORDER BY total_score DESC, MIN(time_sec) ASC
+        LIMIT 15
+    """).fetchall()
     conn.close()
-    return jsonify({"daily": daily, "overall": overall})
+
+    return jsonify({
+        "daily": [dict(r) for r in daily],
+        "weekly": [dict(r) for r in weekly],
+        "overall": [dict(r) for r in overall]
+    })
+
 
 @app.route("/api/player/<nickname>")
 def player_stats(nickname):
-    conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
-    c.execute("""
+    conn = get_db()
+    rows = conn.execute("""
         SELECT day_num, score, time_sec, won
-        FROM scores
-        WHERE nickname = ?
+        FROM results
+        WHERE LOWER(nickname) = LOWER(?)
         ORDER BY day_num ASC
-    """, (nickname,))
-    history = [{"day_num": r[0], "score": r[1], "time_sec": r[2], "won": bool(r[3])} for r in c.fetchall()]
+    """, (nickname.strip(),)).fetchall()
     conn.close()
-    return jsonify({"nickname": nickname, "history": history})
+    return jsonify({"history": [dict(r) for r in rows]})
+
 
 if __name__ == "__main__":
     init_db()
-    app.run(debug=True)
+    app.run(debug=True, port=5000)

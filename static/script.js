@@ -11,7 +11,120 @@ let pinnedNotes = [];
 let pendingAccuseId = null;
 let accusedSuspectId = null;
 let soundEnabled = true;
-let lbData = { daily: [], overall: [] };
+let lbData = { daily: [], weekly: [], overall: [] };
+let hasActiveCaseOpen = false;
+
+let playerStats = { weeklyScore: 0, weekId: "", streak: 0, lastWinDate: null };
+let freeClueUsedToday = false;
+
+const RANKS = [
+    { name: "Pripravnik", min: 0, perk: "Osnovni uvjeti istrage (iskaz -50, UV -150).", clueCost: 50, hintCost: 150, freeFirstClue: false },
+    { name: "Detektiv", min: 1500, perk: "Popust na ispitivanje: skriveni iskaz stoji 40 bodova.", clueCost: 40, hintCost: 150, freeFirstClue: false },
+    { name: "Inspektor", min: 4000, perk: "Dodatni popust za UVk: iskaz stoji 40, a UV laboratorij 125 bodova.", clueCost: 40, hintCost: 125, freeFirstClue: false },
+    { name: "Načelnik odjela", min: 7000, perk: "Prvi skriveni iskaz u spisu je besplatan, svi ostvareni popusti.", clueCost: 40, hintCost: 125, freeFirstClue: true }
+];
+
+function getRankForScore(pts) {
+    let current = RANKS[0];
+    for (const r of RANKS) {
+        if (pts >= r.min) current = r;
+    }
+    return current;
+}
+
+function getCurrentWeekId() {
+    const now = new Date();
+    const day = now.getDay() || 7;
+    const monday = new Date(now);
+    monday.setDate(now.getDate() - day + 1);
+    return monday.toISOString().split('T')[0];
+}
+
+function getDateIso(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    return d.toISOString().split('T')[0];
+}
+
+function getCurrentRank() {
+    return getRankForScore(playerStats.weeklyScore);
+}
+
+function getMetaStorageKey() {
+    return `dosje_meta_${(currentNick || "guest").toLowerCase()}`;
+}
+
+function loadPlayerMeta() {
+    const currentWeek = getCurrentWeekId();
+    const today = getDateIso(0);
+    const yesterday = getDateIso(-1);
+    const raw = localStorage.getItem(getMetaStorageKey());
+
+    if (!raw) {
+        playerStats = { weeklyScore: 0, weekId: currentWeek, streak: 0, lastWinDate: null };
+        savePlayerMeta();
+        return;
+    }
+
+    const parsed = JSON.parse(raw);
+
+    if (parsed.weekId !== currentWeek) {
+        playerStats.weeklyScore = 0;
+        playerStats.weekId = currentWeek;
+    } else {
+        playerStats.weeklyScore = parsed.weeklyScore || 0;
+        playerStats.weekId = parsed.weekId;
+    }
+
+    if (parsed.lastWinDate !== today && parsed.lastWinDate !== yesterday) {
+        playerStats.streak = 0;
+        playerStats.lastWinDate = parsed.lastWinDate;
+    } else {
+        playerStats.streak = parsed.streak || 0;
+        playerStats.lastWinDate = parsed.lastWinDate;
+    }
+
+    savePlayerMeta();
+}
+
+function savePlayerMeta() {
+    localStorage.setItem(getMetaStorageKey(), JSON.stringify(playerStats));
+}
+
+function updateProgressAfterCase(won, earnedScore, dayOfMonth) {
+    const todayNum = new Date().getDate();
+    if (dayOfMonth !== todayNum) return;
+
+    const todayIso = getDateIso(0);
+    const yesterdayIso = getDateIso(-1);
+
+    if (!won) {
+        playerStats.streak = 0;
+        playerStats.lastWinDate = todayIso;
+    } else {
+        if (playerStats.lastWinDate !== todayIso) {
+            playerStats.streak = (playerStats.lastWinDate === yesterdayIso) ? playerStats.streak + 1 : 1;
+            playerStats.lastWinDate = todayIso;
+        }
+        playerStats.weeklyScore += earnedScore;
+    }
+
+    savePlayerMeta();
+    updateHudBadges();
+}
+
+function updateHudBadges() {
+    const rank = getCurrentRank();
+    const sEl = document.getElementById("hudStreak");
+    const rEl = document.getElementById("hudRank");
+    if (sEl) sEl.textContent = `${playerStats.streak}`;
+    if (rEl) rEl.textContent = rank.name;
+}
+
+const MONTHS_HR = [
+    "SIJEČANJ", "VELJAČA", "OŽUJAK", "TRAVANJ", "SVIBANJ", "LIPANJ",
+    "SRPANJ", "KOLOVOZ", "RUJAN", "LISTOPAD", "STUDENI", "PROSINAC"
+];
 
 const SOUND_ON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
 const SOUND_OFF_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
@@ -87,73 +200,51 @@ function getStorageKey(dayNum) {
     return `dosje_played_${safeUser}_${dayNum}`;
 }
 
+function getCaseForDayOfMonth(dayOfMonth) {
+    if (!CASES || !CASES.length) return null;
+    const currentMonth = new Date().getMonth() + 1;
+    const byMonthAndDay = CASES.find(c => Number(c.month) === currentMonth && Number(c.day) === dayOfMonth);
+    if (byMonthAndDay) return byMonthAndDay;
+
+    const direct = CASES.find(c => Number(c.day) === dayOfMonth);
+    if (direct) return direct;
+    return CASES[(dayOfMonth - 1) % CASES.length];
+}
+
+function formatDateStr(dayOfMonth, monthIndex, year) {
+    const dd = String(dayOfMonth).padStart(2, '0');
+    const mm = String(monthIndex + 1).padStart(2, '0');
+    return `${dd}.${mm}.${year}.`;
+}
+
 function getCaseDate(c) {
-    if (c && c.date) return c.date;
-    const dayNum = c ? Number(c.day) : 1;
-    const base = new Date(2026, 11, 1);
-    base.setDate(base.getDate() + (dayNum - 1));
-    const dd = String(base.getDate()).padStart(2, '0');
-    const mm = String(base.getMonth() + 1).padStart(2, '0');
-    const yyyy = base.getFullYear();
-    return `${dd}.${mm}.${yyyy}.`;
+    const now = new Date();
+    const dayNum = c ? Number(c.day) : now.getDate();
+    return formatDateStr(dayNum, now.getMonth(), now.getFullYear());
 }
 
-function toggleCaseDropdown(e) {
-    e.stopPropagation();
-    document.getElementById("caseDropdown").classList.toggle("open");
-}
+function showLoginBox() {
+    document.getElementById("landingHero").classList.add("hidden");
+    document.getElementById("authBox").classList.remove("hidden");
 
-document.addEventListener("click", () => {
-    const dd = document.getElementById("caseDropdown");
-    if (dd) dd.classList.remove("open");
-});
-
-function renderCaseDropdown() {
-    const menu = document.getElementById("caseDropdownMenu");
-    menu.innerHTML = "";
-    CASES.forEach(c => {
-        const dateLabel = getCaseDate(c);
-        const saved = localStorage.getItem(getStorageKey(c.day));
-        let dotClass = "";
-        if (saved) {
-            const p = JSON.parse(saved);
-            dotClass = p.won ? "won" : "lost";
-        }
-        const item = document.createElement("div");
-        item.className = "custom-option" + (currentCase && currentCase.day == c.day ? " selected" : "");
-        item.innerHTML = `
-            <span>${dateLabel}</span>
-            <span class="opt-status-dot ${dotClass}"></span>
-        `;
-        item.onclick = (e) => {
-            e.stopPropagation();
-            document.getElementById("caseDropdown").classList.remove("open");
-            loadDay(c.day);
-        };
-        menu.appendChild(item);
-    });
-    if (currentCase) {
-        document.getElementById("selectedCaseDate").textContent = getCaseDate(currentCase);
+    const savedNick = localStorage.getItem("dosje_nick");
+    if (savedNick && !document.getElementById("authNickInput").value) {
+        document.getElementById("authNickInput").value = savedNick;
     }
+
+    document.getElementById("authNickInput").focus();
 }
-
-const AVATARS = {
-    man1: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><path d="M9 4l3-2 3 2"/></svg>`,
-    man2: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><rect x="8" y="6" width="8" height="3" rx="1"/></svg>`,
-    woman1: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><path d="M6 12c0-5 2-8 6-8s6 3 6 8"/></svg>`,
-    woman2: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><circle cx="12" cy="3" r="1.5"/></svg>`
-};
-
-const PIN_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
 
 function init() {
     updateSoundUI();
-    const savedNick = localStorage.getItem("dosje_nick");
-    if (savedNick) {
-        enterGameAs(savedNick);
-    } else {
-        document.getElementById("authGate").classList.remove("hidden");
-    }
+    closeCalendar();
+    hideLoginBox();
+    document.getElementById("landingScreen").classList.remove("hidden");
+}
+
+function hideLoginBox() {
+    document.getElementById("authBox").classList.add("hidden");
+    document.getElementById("landingHero").classList.remove("hidden");
 }
 
 async function submitAuth() {
@@ -183,39 +274,36 @@ async function submitAuth() {
             errBox.textContent = data.error || "Neuspješna prijava.";
             errBox.style.display = "block";
             btn.disabled = false;
-            btn.textContent = "Uđi u istragu";
+            btn.textContent = "Otvori kalendar spisa";
             return;
         }
 
         localStorage.setItem("dosje_nick", data.nickname);
         document.getElementById("authPassInput").value = "";
         btn.disabled = false;
-        btn.textContent = "Uđi u istragu";
+        btn.textContent = "Otvori kalendar spisa";
         await enterGameAs(data.nickname);
     } catch (e) {
         errBox.textContent = "Greška u povezivanju sa serverom.";
         errBox.style.display = "block";
         btn.disabled = false;
-        btn.textContent = "Uđi u istragu";
+        btn.textContent = "Otvori kalendar spisa";
     }
 }
 
 async function enterGameAs(nick) {
     currentNick = nick;
     document.getElementById("navNick").textContent = nick;
-    document.getElementById("authGate").classList.add("hidden");
+    document.getElementById("landingScreen").classList.add("hidden");
 
     try {
         const res = await fetch(`/api/player/${encodeURIComponent(nick)}`);
         const data = await res.json();
         if (data && Array.isArray(data.history)) {
-            const dbDays = new Set(data.history.map(h => Number(h.day_num)));
-
-            // 1. Preuzmi iz baze u localStorage ako fali lokalno
             data.history.forEach(h => {
                 const key = getStorageKey(h.day_num);
                 if (!localStorage.getItem(key)) {
-                    const cObj = CASES.find(x => x.day == h.day_num);
+                    const cObj = getCaseForDayOfMonth(h.day_num);
                     localStorage.setItem(key, JSON.stringify({
                         won: h.won,
                         score: h.score,
@@ -225,113 +313,22 @@ async function enterGameAs(nick) {
                     }));
                 }
             });
-
-            // 2. Pošalji iz localStorage u bazu ako fali u bazi
-            for (const c of CASES) {
-                const localRaw = localStorage.getItem(getStorageKey(c.day));
-                if (localRaw && !dbDays.has(Number(c.day))) {
-                    const p = JSON.parse(localRaw);
-                    await fetch("/api/submit", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            nickname: nick,
-                            day_num: c.day,
-                            score: p.score,
-                            time_sec: p.seconds || 0,
-                            won: p.won
-                        })
-                    });
-                }
-            }
         }
     } catch (e) {}
 
-    await refreshPlayerHeaderStats(nick);
-    loadDay(1);
+    loadPlayerMeta();
+    updateHudBadges();
+    openCalendar(true);
 }
-
-//streak
-const FIRE_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>`;
-
-function getDetectiveRank(winsCount, totalScore) {
-    if (winsCount >= 8 || totalScore >= 7000) return "Šef odjela";
-    if (winsCount >= 5 || totalScore >= 4000) return "Glavni istražitelj";
-    if (winsCount >= 2 || totalScore >= 1500) return "Inspektor";
-    return "Pripravnik";
-}
-
-function calculateStreak(history) {
-    if (!Array.isArray(history) || !history.length) return 0;
-    const sorted = [...history].sort((a, b) => Number(a.day_num) - Number(b.day_num));
-    let streak = 0;
-    for (const item of sorted) {
-        if (item.won) {
-            streak++;
-        } else {
-            streak = 0;
-        }
-    }
-    return streak;
-}
-
-function renderPlayerBadges(history) {
-    const safeHistory = Array.isArray(history) ? history : [];
-    const winsCount = safeHistory.filter(h => h.won).length;
-    const totalScore = safeHistory.reduce((sum, h) => sum + Number(h.score || 0), 0);
-    const rank = getDetectiveRank(winsCount, totalScore);
-    const streak = calculateStreak(safeHistory);
-
-    const streakHtml = streak > 0
-        ? `<span class="streak-badge" title="Niz uzastopnih točnih uhićenja">${FIRE_SVG} ${streak}</span>`
-        : "";
-
-    return `<span class="rank-badge">${rank}</span>${streakHtml}`;
-}
-
-async function refreshPlayerHeaderStats(nick) {
-    if (!nick) return [];
-    const nickEl = document.getElementById("navNick");
-    try {
-        const res = await fetch(`/api/player/${encodeURIComponent(nick)}`);
-        const data = await res.json();
-        const history = Array.isArray(data.history) ? data.history : [];
-        if (nickEl) {
-            nickEl.innerHTML = `${nick} <span class="nav-badges">${renderPlayerBadges(history)}</span>`;
-        }
-        return history;
-    } catch (e) {
-        if (nickEl) nickEl.textContent = nick;
-        return [];
-    }
-}
-
-
-// stoperica
-const SPEED_BONUS_LIMIT_SEC = 120; // 2 minute
-const SPEED_BONUS_POINTS = 50;
-
-function formatTime(sec) {
-    const safeSec = Math.max(0, Number(sec) || 0);
-    const mins = Math.floor(safeSec / 60);
-    const rem = safeSec % 60;
-    return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
-}
-
-function updateTimerUI() {
-    const el = document.getElementById("timerDisplay");
-    if (!el) return;
-    el.textContent = formatTime(seconds);
-    el.classList.toggle("urgent", !gameOver && seconds > SPEED_BONUS_LIMIT_SEC);
-}
-
 
 function logoutPlayer() {
     closeModal("nickModal");
+    closeCalendar();
     clearInterval(timerInterval);
     localStorage.removeItem("dosje_nick");
     currentNick = null;
     gameOver = false;
+    hasActiveCaseOpen = false;
     pinnedNotes = [];
     accusedSuspectId = null;
     renderPinned();
@@ -340,12 +337,110 @@ function logoutPlayer() {
     document.getElementById("authNickInput").value = "";
     document.getElementById("authPassInput").value = "";
     document.getElementById("authError").style.display = "none";
-    document.getElementById("authGate").classList.remove("hidden");
+    hideLoginBox();
+    document.getElementById("landingScreen").classList.remove("hidden");
 }
 
-function loadDay(dayNum) {
-    currentCase = CASES.find(c => c.day == dayNum);
-    renderCaseDropdown();
+function openCalendar(isInitialAfterLogin = false) {
+    const overlay = document.getElementById("calendarOverlay");
+    const closeBtn = document.getElementById("closeCalendarBtn");
+    closeBtn.style.display = hasActiveCaseOpen && !isInitialAfterLogin ? "inline-flex" : "none";
+    renderMonthlyCalendar();
+    overlay.classList.remove("hidden");
+}
+
+function closeCalendar() {
+    document.getElementById("calendarOverlay").classList.add("hidden");
+}
+
+function renderMonthlyCalendar() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const todayDate = now.getDate();
+
+    document.getElementById("calendarMonthTitle").textContent = `${MONTHS_HR[month]} ${year}.`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const grid = document.getElementById("calendarGrid");
+    grid.innerHTML = "";
+
+    for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-cell empty";
+        grid.appendChild(empty);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement("div");
+        const saved = localStorage.getItem(getStorageKey(d));
+        let statusClass = "locked";
+        let statusText = "ZAKLJUČANO";
+        let clickable = false;
+
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            statusClass = parsed.won ? "won" : "lost";
+            statusText = parsed.won ? `${parsed.score} BOD` : "NEUSPJEŠNO";
+            clickable = true;
+        } else if (d === todayDate) {
+            statusClass = "today";
+            statusText = "OTVORI SPIS";
+            clickable = true;
+        } else if (d < todayDate) {
+            statusClass = "locked";
+            statusText = "PROPUŠTENO";
+        } else {
+            statusClass = "locked";
+            statusText = "USKORO";
+        }
+
+        cell.className = `cal-cell ${statusClass}`;
+        cell.innerHTML = `
+            <span class="cal-day-num">${d}.</span>
+            <span class="cal-day-status">${statusText}</span>
+        `;
+
+        if (clickable) {
+            cell.onclick = () => {
+                closeCalendar();
+                loadDay(d);
+            };
+        }
+
+        grid.appendChild(cell);
+    }
+}
+
+const AVATARS = {
+    man1: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><path d="M9 4l3-2 3 2"/></svg>`,
+    man2: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><rect x="8" y="6" width="8" height="3" rx="1"/></svg>`,
+    woman1: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><path d="M6 12c0-5 2-8 6-8s6 3 6 8"/></svg>`,
+    woman2: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><circle cx="12" cy="3" r="1.5"/></svg>`
+};
+
+const PIN_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
+
+function updateTimerUI() {
+    const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const secs = String(seconds % 60).padStart(2, '0');
+    const el = document.getElementById("timerDisplay");
+    if (el) el.textContent = `${mins}:${secs}`;
+}
+
+function loadDay(dayOfMonth) {
+    const baseCase = getCaseForDayOfMonth(dayOfMonth);
+    currentCase = { ...baseCase, day: dayOfMonth };
+    hasActiveCaseOpen = true;
+
+    const now = new Date();
+    const dateLabel = formatDateStr(dayOfMonth, now.getMonth(), now.getFullYear());
+    document.getElementById("selectedCaseDate").textContent = dateLabel;
+    document.getElementById("miniCalLabel").textContent = dateLabel;
+
     pinnedNotes = [];
     accusedSuspectId = null;
     renderPinned();
@@ -354,7 +449,7 @@ function loadDay(dayNum) {
     document.getElementById("caseStory").textContent = currentCase.story;
     const board = document.getElementById("evidenceBoard");
 
-    const savedState = localStorage.getItem(getStorageKey(dayNum));
+    const savedState = localStorage.getItem(getStorageKey(dayOfMonth));
     if (savedState) {
         const parsed = JSON.parse(savedState);
         gameOver = true;
@@ -365,6 +460,7 @@ function loadDay(dayNum) {
         unlockedHints = currentCase.hints.map((_, i) => i);
         clearInterval(timerInterval);
         updateScoreUI();
+        updateTimerUI();
         renderHints();
         renderSuspects();
         board.classList.add("solved");
@@ -378,6 +474,7 @@ function loadDay(dayNum) {
     unlockedClues = {};
     unlockedHints = [];
     suspectMarks = {};
+    freeClueUsedToday = false;
     currentCase.suspects.forEach(s => {
         unlockedClues[s.id] = [];
         suspectMarks[s.id] = 'neutral';
@@ -402,11 +499,12 @@ function loadDay(dayNum) {
 
 function updateScoreUI() {
     document.getElementById("scoreDisplay").textContent = score;
-    document.getElementById("scoreBar").style.width = `${(score / 1000) * 100}%`;
+    document.getElementById("scoreBar").style.width = `${Math.min(100, (score / 1000) * 100)}%`;
 }
 
 function renderHints() {
     const box = document.getElementById("hintsContainer");
+    const hintCost = getCurrentRank().hintCost;
     box.innerHTML = "";
     currentCase.hints.forEach((h, idx) => {
         const isOpen = unlockedHints.includes(idx);
@@ -418,7 +516,7 @@ function renderHints() {
                     <span class="hint-code">UZORAK #0${idx+1} • FORENZIČKI TRAG</span>
                     <span class="hint-title">${h.title}</span>
                 </div>
-                ${!isOpen && !gameOver ? `<button class="btn-decrypt" onclick="unlockHint(${idx})">OTPEČATI (-150)</button>` : ""}
+                ${!isOpen && !gameOver ? `<button class="btn-decrypt" onclick="unlockHint(${idx})">OTPEČATI (-${hintCost})</button>` : ""}
             </div>
             ${isOpen 
                 ? `<div style="font-size:0.81rem; color:#f5efe6; line-height:1.42; animation: fadeUp 0.25s ease;">${h.text}</div>`
@@ -463,7 +561,10 @@ function renderPinned() {
 
 function renderSuspects() {
     const grid = document.getElementById("suspectsContainer");
+    const rank = getCurrentRank();
+    const nextClueCost = (rank.freeFirstClue && !freeClueUsedToday) ? 0 : rank.clueCost;
     grid.innerHTML = "";
+
     currentCase.suspects.forEach((s, index) => {
         const revealedList = Array.isArray(unlockedClues[s.id]) ? unlockedClues[s.id] : [];
         const mark = suspectMarks[s.id] || 'neutral';
@@ -501,13 +602,14 @@ function renderSuspects() {
                         <strong>Iskaz #${i+2}:</strong> "${clueText}"
                     </div>`;
             } else {
+                const btnLabel = nextClueCost === 0 ? "Otkrij (BESPLATNO)" : `Otkrij (-${nextClueCost})`;
                 cluesHtml += `
                     <div class="redacted-clue">
                         <div class="redacted-bars">
                             <div class="redacted-line" style="width: 92%;"></div>
                             <div class="redacted-line" style="width: 68%;"></div>
                         </div>
-                        <button class="btn-reveal-inline" onclick="unlockClue('${s.id}', ${i})">Otkrij (-50)</button>
+                        <button class="btn-reveal-inline" onclick="unlockClue('${s.id}', ${i})">${btnLabel}</button>
                     </div>`;
             }
         });
@@ -553,19 +655,24 @@ function renderSuspects() {
 }
 
 function unlockClue(suspectId, clueIndex) {
-    if (gameOver || score < 50) return;
+    const rank = getCurrentRank();
+    const cost = (rank.freeFirstClue && !freeClueUsedToday) ? 0 : rank.clueCost;
+    if (gameOver || score < cost) return;
     if (unlockedClues[suspectId].includes(clueIndex)) return;
+
     playSound('clue');
-    score -= 50;
+    if (cost === 0) freeClueUsedToday = true;
+    score -= cost;
     unlockedClues[suspectId].push(clueIndex);
     updateScoreUI();
     renderSuspects();
 }
 
 function unlockHint(idx) {
-    if (gameOver || score < 150) return;
+    const cost = getCurrentRank().hintCost;
+    if (gameOver || score < cost) return;
     playSound('hint');
-    score -= 150;
+    score -= cost;
     unlockedHints.push(idx);
     updateScoreUI();
     renderHints();
@@ -588,16 +695,16 @@ function confirmAccuse() {
 
     playSound('jail');
     const won = suspectId === currentCase.culprit;
-    let earnedSpeedBonus = false;
+    let speedBonus = false;
     if (!won) {
         score = 0;
         setTimeout(() => playSound('lose'), 220);
         document.getElementById("mainContainer").classList.add("shake-screen");
         setTimeout(() => document.getElementById("mainContainer").classList.remove("shake-screen"), 450);
     } else {
-        if (seconds <= SPEED_BONUS_LIMIT_SEC && score < 1000) {
-            score = Math.min(1000, score + SPEED_BONUS_POINTS);
-            earnedSpeedBonus = true;
+        if (seconds < 120) {
+            score += 50;
+            speedBonus = true;
         }
         setTimeout(() => playSound('win'), 250);
         if (typeof confetti === "function") {
@@ -605,13 +712,11 @@ function confirmAccuse() {
         }
     }
 
-    updateTimerUI();
-
     localStorage.setItem(getStorageKey(currentCase.day), JSON.stringify({
-        won, score, seconds, earnedSpeedBonus, unlockedClues, accusedId: suspectId
+        won, score, seconds, unlockedClues, accusedId: suspectId
     }));
 
-    renderCaseDropdown();
+    updateProgressAfterCase(won, score, currentCase.day);
     updateScoreUI();
     unlockedHints = currentCase.hints.map((_, i) => i);
     renderHints();
@@ -619,7 +724,7 @@ function confirmAccuse() {
 
     setTimeout(() => {
         document.getElementById("evidenceBoard").classList.add("solved");
-        showResultBanner(won, suspectId);
+        showResultBanner(won, suspectId, speedBonus);
     }, 550);
 
     if (currentNick) {
@@ -627,101 +732,83 @@ function confirmAccuse() {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({ nickname: currentNick, day_num: currentCase.day, score, time_sec: seconds, won })
-        }).then(() => refreshPlayerHeaderStats(currentNick));
+        });
     }
 }
 
-function showResultBanner(won, accusedId) {
+function showResultBanner(won, accusedId, speedBonus = false) {
     const resBox = document.getElementById("resultBox");
     resBox.style.display = "block";
     resBox.className = "result-box" + (won ? "" : " lost");
 
-    const savedRaw = localStorage.getItem(getStorageKey(currentCase.day));
-    const savedObj = savedRaw ? JSON.parse(savedRaw) : {};
-    const timeStr = formatTime(seconds);
-    const bonusText = won
-        ? (savedObj.earnedSpeedBonus
-            ? `Vrijeme istrage: ${timeStr} • Ostvaren vremenski bonus +${SPEED_BONUS_POINTS} bodova (unutar 02:00).`
-            : `Vrijeme istrage: ${timeStr} • Bonus +${SPEED_BONUS_POINTS} bodova vrijedi za rješavanje unutar 02:00 uz utrošene bodove.`)
-        : `Vrijeme istrage: ${timeStr} • Pogrešna optužba poništava bodove slučaja.`;
-
     const culpritObj = currentCase.suspects.find(x => x.id === currentCase.culprit);
     document.getElementById("resVerdict").textContent = won
-        ? "ISPRAVNA OPTUŽBA"
+        ? (speedBonus ? "ISPRAVNA OPTUŽBA (+50 BONUS BRZINE)" : "ISPRAVNA OPTUŽBA")
         : "POGREŠNA OPTUŽBA";
 
     document.getElementById("resTitle").textContent = `Krivac je ${culpritObj.name}`;
-    document.getElementById("resScoreNum").textContent = `${score}/1000`;
-    document.getElementById("resDesc").innerHTML = `${currentCase.explanation}<div class="result-bonus-note">${bonusText}</div>`;
+    document.getElementById("resScoreNum").textContent = `${score}`;
+    document.getElementById("resDesc").textContent = currentCase.explanation;
 }
 
 function shareResult() {
     const totalClues = Object.values(unlockedClues).reduce((a, b) => a + (Array.isArray(b) ? b.length : b), 0);
-    const text = `DOSJE (${getCaseDate(currentCase)}) — ${currentNick}\nBodovi: ${score}/1000\nIskaza: ${totalClues} | Laboratorij: ${unlockedHints.length}`;
+    const rank = getCurrentRank();
+    const text = `DOSJE (${getCaseDate(currentCase)}) — ${currentNick} [${rank.name}]\nBodovi: ${score} | Niz: ${playerStats.streak}d\nIskaza: ${totalClues} | Laboratorij: ${unlockedHints.length}`;
     navigator.clipboard.writeText(text);
     alert("Rezultat kopiran u međuspremnik.");
 }
 
 function openProfileModal() {
     if (!currentNick) {
-        document.getElementById("authGate").classList.remove("hidden");
+        document.getElementById("landingScreen").classList.remove("hidden");
         return;
     }
     document.getElementById("profileNickTitle").textContent = currentNick;
     document.getElementById("profileActiveNick").textContent = currentNick;
+
+    const rank = getCurrentRank();
+    const nextRank = RANKS.find(r => r.min > playerStats.weeklyScore);
+    const nextInfo = nextRank
+        ? `Do čina ${nextRank.name}: još ${nextRank.min - playerStats.weeklyScore} tjednih bodova`
+        : `Dosegnut najviši tjedni čin!`;
+
+    const rankInfoEl = document.getElementById("profileRankInfo");
+    if (rankInfoEl) {
+        rankInfoEl.innerHTML = `
+            <div style="background:rgba(12,9,7,0.75); border:1px solid var(--border-warm); border-radius:8px; padding:10px 12px; font-size:0.78rem;">
+                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <span><strong style="color:#fbbf24;">${rank.name}</strong> (${playerStats.weeklyScore})</span>
+                </div>
+                <div style="color:#e7dec8; margin-top:5px;">Pogodnost: ${rank.perk}</div>
+                <div style="color:var(--text-dim); font-size:0.72rem; margin-top:4px;">${nextInfo}</div>
+            </div>
+        `;
+    }
+
     document.getElementById("nickModal").style.display = "flex";
 
     const box = document.getElementById("playerHistoryBox");
-    box.innerHTML = `<p class="history-empty">Učitavanje arhive...</p>`;
+    box.innerHTML = "<p style='color:#786c5e; font-size:0.84rem;'>Učitavanje arhive...</p>";
 
     fetch(`/api/player/${encodeURIComponent(currentNick)}`)
         .then(r => r.json())
         .then(data => {
-            const history = Array.isArray(data.history) ? data.history : [];
-            const winsCount = history.filter(h => h.won).length;
-            const totalScore = history.reduce((sum, h) => sum + Number(h.score || 0), 0);
-            const rank = getDetectiveRank(winsCount, totalScore);
-            const streak = calculateStreak(history);
-
-            document.getElementById("profileNickTitle").innerHTML =
-                `${currentNick} <span class="nav-badges">${renderPlayerBadges(history)}</span>`;
-
-            const summaryHtml = `
-                <div class="profile-stats-bar">
-                    <div class="profile-stat-card">
-                        <div class="profile-stat-label">Čin</div>
-                        <div class="profile-stat-value">${rank}</div>
-                    </div>
-                    <div class="profile-stat-card">
-                        <div class="profile-stat-label">Ukupno bodova</div>
-                        <div class="profile-stat-value">${totalScore}</div>
-                    </div>
-                    <div class="profile-stat-card">
-                        <div class="profile-stat-label">Niz pobjeda</div>
-                        <div class="profile-stat-value ${streak > 0 ? "streak-hot" : ""}">
-                            ${streak > 0 ? `${FIRE_SVG} ${streak}` : "0"}
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            if (!history.length) {
-                box.innerHTML = `${summaryHtml}<p class="history-empty">Još nema spremljenih rezultata za ovaj nadimak.</p>`;
+            if (!data.history.length) {
+                box.innerHTML = "<p style='color:#786c5e; font-size:0.84rem;'>Još nema spremljenih rezultata za ovaj nadimak.</p>";
                 return;
             }
-
-            const rows = history.map(h => {
-                const cObj = CASES.find(x => x.day == h.day_num);
-                const dateStr = cObj ? getCaseDate(cObj) : `Spis #${h.day_num}`;
+            const now = new Date();
+            let rows = data.history.map(h => {
+                const dateStr = formatDateStr(h.day_num, now.getMonth(), now.getFullYear());
                 return `
                     <div class="history-row">
-                        <span class="history-date">${dateStr}</span>
-                        <span class="history-score">${h.score} BODOVA</span>
+                        <span style="color:#e7dec8; font-weight:700;">${dateStr}</span>
+                        <span style="color:#fbbf24; font-weight:800;">${h.score} BODOVA</span>
                     </div>
                 `;
             }).join("");
-
-            box.innerHTML = `${summaryHtml}<div class="panel-label history-section-label"><span>RIJEŠENI DOSJEI</span><span>${history.length} UKUPNO</span></div><div class="history-grid">${rows}</div>`;
+            box.innerHTML = `<div class="panel-label" style="margin-top:6px;"><span>RIJEŠENI DOSJEI</span><span>${data.history.length} UKUPNO</span></div><div class="history-grid">${rows}</div>`;
         });
 }
 
@@ -738,9 +825,10 @@ function openLeaderboard() {
 
 function switchLbTab(tab) {
     document.getElementById("tabDaily").className = tab === "daily" ? "lb-tab-btn active" : "lb-tab-btn";
+    document.getElementById("tabWeekly").className = tab === "weekly" ? "lb-tab-btn active" : "lb-tab-btn";
     document.getElementById("tabOverall").className = tab === "overall" ? "lb-tab-btn active" : "lb-tab-btn";
     const container = document.getElementById("lbContent");
-    const list = lbData[tab];
+    const list = lbData[tab] || [];
     const myNick = (currentNick || "").toLowerCase();
 
     if (!list.length) {
@@ -748,16 +836,20 @@ function switchLbTab(tab) {
         return;
     }
 
-container.innerHTML = list.map((r, i) => {
+    container.innerHTML = list.map((r, i) => {
         const rankClass = i === 0 ? "top-1" : (i === 1 ? "top-2" : (i === 2 ? "top-3" : ""));
         const isMe = myNick && r.nickname.toLowerCase() === myNick;
-        const pointsText = tab === "daily" ? `${r.score} BOD` : `${r.total_score} BOD`;
-        const timeBadgeHtml = tab === "daily" && typeof r.time_sec === "number"
-            ? `<span class="lb-time-pill" title="Vrijeme rješavanja">${formatTime(r.time_sec)}</span>`
-            : "";
-        const subInfo = tab === "overall"
-            ? `<div class="lb-meta">Riješeno dosjea: ${r.games_played}</div>`
-            : "";
+        let pointsText = `${r.score} BOD`;
+        let subInfo = "";
+
+        if (tab === "weekly") {
+            const wRank = getRankForScore(r.weekly_score);
+            pointsText = `${r.weekly_score} BOD`;
+            subInfo = `<span style="font-size:0.7rem; color:#fbbf24; display:block;">${wRank.name} • Riješeno: ${r.games_played}</span>`;
+        } else if (tab === "overall") {
+            pointsText = `${r.total_score} BOD`;
+            subInfo = `<span style="font-size:0.7rem; color:var(--text-dim); display:block;">Riješeno dosjea: ${r.games_played}</span>`;
+        }
 
         return `
             <div class="lb-row ${rankClass} ${isMe ? 'is-me' : ''}">
@@ -768,10 +860,7 @@ container.innerHTML = list.map((r, i) => {
                         ${subInfo}
                     </div>
                 </div>
-                <div class="lb-right">
-                    ${timeBadgeHtml}
-                    <div class="lb-score-pill">${pointsText}</div>
-                </div>
+                <div class="lb-score-pill">${pointsText}</div>
             </div>
         `;
     }).join("");
@@ -779,6 +868,10 @@ container.innerHTML = list.map((r, i) => {
 
 function closeModal(id) {
     document.getElementById(id).style.display = "none";
+}
+
+function openHelpModal() {
+    document.getElementById("helpModal").style.display = "flex";
 }
 
 const LEGAL_DOCS = {
